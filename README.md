@@ -1,5 +1,3 @@
-# Olivia Zhen
-
 Hi, I'm Olivia. I study computational data science and finance at the University of Sydney. When I reach out to a company, I like to bring a piece of work with me, so I build a model around a question its industry cares about. These are the projects so far.
 
 [Website](https://oliviazhen.github.io/portfolio/) · [LinkedIn](https://linkedin.com/in/oliviazhen/)
