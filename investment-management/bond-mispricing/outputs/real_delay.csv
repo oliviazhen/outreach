@@ -1,0 +1,13 @@
+period,days held,start,trades,months,average bp,median bp,won %,t
+design,5,signal day,439,158,0.336,0.197,61.731,3.641
+design,5,next day,439,158,0.278,0.09,56.492,3.937
+design,21,signal day,439,158,0.809,0.64,68.565,6.255
+design,21,next day,439,158,0.638,0.441,62.415,4.797
+design,63,signal day,439,158,1.53,1.166,74.715,6.208
+design,63,next day,439,158,1.411,1.08,70.615,5.846
+test,5,signal day,853,155,0.092,0.041,55.569,4.111
+test,5,next day,851,155,0.091,0.045,56.404,4.016
+test,21,signal day,851,155,0.234,0.134,61.34,5.026
+test,21,next day,848,155,0.203,0.123,60.849,4.785
+test,63,signal day,843,154,0.43,0.242,65.599,5.888
+test,63,next day,843,154,0.405,0.226,64.057,5.705

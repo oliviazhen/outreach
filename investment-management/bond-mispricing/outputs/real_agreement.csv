@@ -1,0 +1,9 @@
+period,group,share %,trades,months,average bp,median bp,won %,t
+design,all signals,100.0,439.0,158,1.411,1.08,70.615,5.846
+design,models agree,84.055,369.0,157,1.537,1.192,71.545,6.315
+design,models disagree,15.945,70.0,40,0.743,0.704,65.714,1.354
+design,agree minus disagree,,,39,1.915,,,3.209
+test,all signals,100.0,843.0,154,0.405,0.226,64.057,5.705
+test,models agree,54.513,457.0,149,0.552,0.287,68.271,5.402
+test,models disagree,45.487,386.0,131,0.231,0.144,59.067,2.578
+test,agree minus disagree,,,126,0.341,,,3.075

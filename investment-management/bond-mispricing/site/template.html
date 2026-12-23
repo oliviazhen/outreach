@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you trust a cheap bond?</title>
+<meta name="claude:search" content="Interactive research page on whether apparent mispricings in Australian government bonds can be trusted. Visitors decide whether to make four real trades, then see results by check, a cost slider, a chart of current bonds and a full academic paper. Dark teal and green, light type, spacious.">
+<style>
+__FONTS__
+  :root { --deep:#1d3443; --ink:#1b2d38; --ink2:#50636e; --muted:#75868f; --line:#d9e1e4; --band:#f3f6f6;
+          --go:#1f8a5b; --lit:#6fd0a2; --hi:#c9ebd9; --bad:#b9482f; --old:#9db0b9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Lato, "Helvetica Neue", Arial, sans-serif; color:var(--ink); line-height:1.6; font-size:17px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 32px; }
+  body > header { background:var(--deep); color:#fff; padding:88px 0 72px; }
+  .hero { display:grid; grid-template-columns:1fr 1.15fr; gap:72px; align-items:center; }
+  h1 { font-size:62px; line-height:1.08; margin:0 0 24px; font-weight:300; letter-spacing:-.015em; }
+  .lede { color:#c6d4da; margin:0; font-size:20px; line-height:1.6; max-width:460px; }
+  .hero figcaption { color:#9fb3bd; font-size:14px; margin-top:12px; }
+  figure { margin:0; }
+  section { padding:96px 0; }
+  section.band { background:var(--band); }
+  .sh { display:grid; grid-template-columns:1fr 1.15fr; gap:24px 72px; align-items:start; margin-bottom:52px; }
+  h2 { font-size:38px; line-height:1.18; margin:0; font-weight:300; letter-spacing:-.01em; text-wrap:balance; }
+  h3 { font-size:18px; margin:0 0 6px; font-weight:700; }
+  .read { color:var(--ink2); margin:8px 0 0; font-size:18px; }
+  mark { color:var(--ink); font-weight:700; background:linear-gradient(transparent 58%, var(--hi) 58%, var(--hi) 94%, transparent 94%); padding:0 2px; }
+  .small { font-size:15px; color:var(--ink2); margin:0; }
+  button { font:inherit; font-weight:700; font-size:16px; border-radius:3px; padding:12px 26px; cursor:pointer; border:1px solid var(--deep); background:transparent; color:var(--deep); min-height:48px; transition:background .15s, color .15s; }
+  button.main, button:hover { background:var(--deep); color:#fff; }
+  :focus-visible { outline:3px solid var(--lit); outline-offset:2px; }
+  svg { display:block; max-width:100%; height:auto; }
+  #c-hero svg { width:100%; }
+  svg text { font-family:inherit; }
+  /* game */
+  .game { border-top:1px solid var(--ink); }
+  .ghead { padding:28px 0 32px; display:flex; justify-content:space-between; gap:24px; align-items:flex-start; }
+  .ghead h3 { font-size:28px; font-weight:400; line-height:1.25; margin:0 0 4px; }
+  .ghead p { margin:0; color:var(--ink2); font-size:16px; }
+  .steps { display:flex; gap:6px; padding-top:14px; flex:none; }
+  .steps i { width:34px; height:3px; background:var(--line); }
+  .steps i.on { background:var(--deep); }
+  .clues { display:grid; grid-template-columns:repeat(3,1fr); gap:56px; padding-bottom:36px; }
+  .clue h3 { font-size:17px; margin-bottom:16px; display:flex; justify-content:space-between; gap:8px; }
+  .mark { font-size:14px; font-weight:700; white-space:nowrap; }
+  .yes { color:var(--go); } .no { color:var(--bad); }
+  .act { border-top:1px solid var(--line); padding:24px 0 0; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .act p { margin:0 auto 0 0; font-size:20px; }
+  .reveal { border-top:1px solid var(--line); padding:36px 0; display:grid; grid-template-columns:1fr 1.15fr; gap:72px; align-items:center; }
+  .reveal .out { font-size:56px; font-weight:300; line-height:1.05; margin:0 0 6px; font-variant-numeric:tabular-nums; }
+  .reveal p { margin:0; }
+  /* three tests */
+  .three { display:grid; grid-template-columns:repeat(3,1fr); gap:56px; }
+  .three > div { border-top:1px solid var(--ink); padding-top:20px; }
+  .three .small { min-height:72px; margin-bottom:18px; }
+  input[type=range] { width:100%; accent-color:var(--go); height:32px; margin:0; }
+  .main2 { max-width:860px; }
+  .key { display:flex; gap:24px; font-size:15px; color:var(--ink2); margin:0 0 12px; flex-wrap:wrap; }
+  .key i { display:inline-block; width:12px; height:12px; border-radius:2px; margin-right:8px; vertical-align:-1px; }
+  .today { display:grid; grid-template-columns:1.7fr 1fr; gap:64px; align-items:start; }
+  .kv { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); font-size:16px; }
+  .kv b { font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
+  .dot { cursor:pointer; }
+  /* paper */
+  .pages { background:#e4eaec; height:88vh; min-height:640px; overflow-y:auto; padding:28px; }
+  .pages img { display:block; width:100%; max-width:980px; height:auto; margin:0 auto 20px; background:#fff; box-shadow:0 1px 6px rgba(29,52,67,.16); }
+  .flow { display:none; font-family:Libertinus, "Times New Roman", serif; font-size:18px; line-height:1.5; }
+  .flow > * { max-width:660px; margin-left:auto; margin-right:auto; }
+  .flow header { text-align:center; }
+  .flow h3.title { font-size:28px; line-height:1.25; font-weight:600; margin:0 0 14px; text-wrap:balance; }
+  .flow .author, .flow .date { margin:0; }
+  .flow .abstract { text-align:justify; hyphens:auto; font-size:16.5px; margin:24px 28px 0; }
+  .flow .abstract-title { font-weight:600; text-align:center; margin-bottom:4px; }
+  .flow .keys { font-size:16.5px; padding:0 28px; margin-top:12px; margin-bottom:0; }
+  .flow h3:not(.title) { font-size:21px; font-weight:600; margin-top:36px; margin-bottom:10px; }
+  .flow h4 { font-size:18px; font-weight:600; margin-top:26px; margin-bottom:8px; }
+  .flow .header-section-number { margin-right:.7em; }
+  .flow > p { text-align:justify; hyphens:auto; margin-top:0; margin-bottom:0; }
+  .flow > p + p { text-indent:1.4em; }
+  .flow .eq { display:grid; grid-template-columns:1fr auto; align-items:center; gap:12px; margin:14px 0; text-indent:0; overflow-x:auto; }
+  .flow figure { margin-top:30px; margin-bottom:30px; }
+  .flow figure p { margin:0; }
+  .flow .pair { display:flex; flex-wrap:wrap; gap:20px 24px; justify-content:center; }
+  .flow .pair img { flex:0 1 316px; min-width:0; width:316px; height:auto; }
+  .flow .one img { display:block; width:400px; max-width:100%; height:auto; margin:0 auto; }
+  .flow figcaption { font-size:15.5px; line-height:1.4; margin-top:12px; text-align:left; color:var(--ink); }
+  .flow .tw { margin-top:28px; margin-bottom:30px; overflow-x:auto; }
+  .flow table { width:auto; min-width:min(100%, 440px); margin:0 auto; border-collapse:collapse; font-size:16px; line-height:1.35; font-variant-numeric:lining-nums tabular-nums; border-top:1.5px solid var(--ink); border-bottom:1.5px solid var(--ink); }
+  .flow caption { font-size:15.5px; line-height:1.4; text-align:left; padding-bottom:10px; }
+  .flow th { font-weight:400; padding:3px 10px; vertical-align:bottom; } .flow td { padding:2px 10px; }
+  .flow thead tr:last-child th { border-bottom:1px solid var(--ink); padding-bottom:5px; } .flow tbody tr:first-child td { padding-top:6px; } .flow tbody tr:last-child td { padding-bottom:6px; }
+  .flow .references { font-size:16px; line-height:1.4; }
+  .flow .csl-entry { display:grid; grid-template-columns:2.4em 1fr; margin-bottom:7px; }
+  .flow .csl-left-margin { text-align:left; } .flow .csl-right-inline { overflow-wrap:anywhere; }
+  .flow a { color:inherit; text-decoration:none; }
+  a.pdf { color:var(--go); font-weight:700; }
+  footer { background:var(--deep); color:#b9c9d1; padding:48px 0; font-size:15px; }
+  footer p { margin:0 0 6px; max-width:760px; }
+  .tip { position:fixed; pointer-events:none; background:var(--deep); color:#fff; font-size:14px; padding:6px 10px; border-radius:3px; opacity:0; z-index:9; max-width:260px; }
+  @media (max-width:860px) {
+    .wrap { padding:0 24px; } body > header { padding:56px 0 48px; } section { padding:64px 0; }
+    h1 { font-size:42px; } h2 { font-size:30px; } .lede { font-size:18px; }
+    .hero, .sh, .clues, .three, .reveal, .today { grid-template-columns:minmax(0,1fr); }
+    .hero { gap:44px; } .sh { margin-bottom:36px; } .clues, .three { gap:36px; } .reveal, .today { gap:28px; }
+    .three .small { min-height:0; } .ghead h3 { font-size:24px; } .steps i { width:18px; }
+    .act p { flex-basis:100%; } .act button { flex:1; }
+    .pages { display:none; } .flow { display:block; height:82vh; overflow-y:auto; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); padding:32px 20px 40px; background:#fff; }
+  }
+  @media (max-width:560px) {
+    .flow { font-size:17px; padding:28px 4px 36px; }
+    .flow > p, .flow .abstract { text-align:left; } .flow .abstract, .flow .keys { margin-left:0; margin-right:0; padding:0; }
+    .flow table { font-size:13.5px; width:100%; min-width:0; } .flow th, .flow td { padding-left:4px; padding-right:4px; white-space:nowrap; }
+    .flow caption { white-space:normal; } .flow .eq { font-size:14.5px; gap:6px; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap hero">
+  <div>
+    <h1>Can you trust a cheap bond?</h1>
+    <p class="lede">A model says a government bond is mispriced. The bond might be wrong, or the model might be. Three checks help tell them apart.</p>
+  </div>
+  <figure><div id="c-hero"></div><figcaption>Australian government bonds by maturity, and the curve that prices them</figcaption></figure>
+</div></header>
+
+<section id="game"><div class="wrap">
+  <div class="sh"><h2>Would you make this trade?</h2><p class="read">These four signals are real, taken from <mark>34 years</mark> of daily Australian bond yields. Read the clues, decide, then see what happened over the next three months. Gaps are in basis points: 1bp is 0.01% of yield.</p></div>
+  <div class="game" id="gamebox" aria-live="polite"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="sh"><h2>The signal is real. It just doesn't pay for itself.</h2><p class="read" id="threeread"></p></div>
+  <div class="three">
+    <div><h3>Is it real?</h3><p class="small">Gaps that all four models agree on earn more than twice as much as gaps they disagree on.</p><div id="c-real"></div></div>
+    <div><h3>Is it worth trading?</h3><p class="small">Move the slider to set the gap between buying and selling prices.</p>
+      <input type="range" id="spread" min="0" max="2" step="0.05" value="1" aria-label="Bid-ask spread in basis points"><p class="small" id="sprlab" style="min-height:0"></p><div id="c-cost"></div></div>
+    <div><h3>Is it still working?</h3><p class="small">Before 2013, half of a gap closed in about three months. Since then, most of it is still open after six.</p><div id="c-path"></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh"><h2>The checks picked better trades in years they had never seen</h2><p class="read" id="scoreread"></p></div>
+  <div class="main2"><div class="key"><span><i style="background:var(--old)"></i>1992 to 2012, used to set the checks</span><span><i style="background:var(--go)"></i>2013 to 2026, the real test</span></div><div id="c-score"></div>
+  <p class="small" style="margin-top:14px">Average profit per trade before costs, by number of checks passed.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="sh"><h2 id="todayhead"></h2><p class="read" id="todayread"></p></div>
+  <div class="today"><div id="c-today"></div><div id="d-today" aria-live="polite"></div></div>
+</div></section>
+
+<section id="paper"><div class="wrap">
+  <div class="sh"><h2>The paper</h2></div>
+  <div class="pages" tabindex="0" role="img" aria-label="Pages of the paper.">__PAGES__</div>
+  <article class="flow" tabindex="0">__PAPER__</article>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Olivia Zhen, Bachelor of Advanced Computing and Commerce, University of Sydney.</p>
+  <p>Independent student research. Not affiliated with or endorsed by any company or the Reserve Bank of Australia. Not investment advice.</p>
+  <p>Source: Reserve Bank of Australia 2026, table F16. Gaps, trades and checks are the author's own calculations.</p>
+</div></footer>
+<div class="tip" id="tip"></div>
+
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const sg = (v, d = 1) => { const a = Math.abs(v).toFixed(d); return (+a === 0 ? "" : v > 0 ? "+" : "−") + a; };
+const bp = (v, d = 1) => sg(v, d) + "bp";
+const MOD = { ns: "Nelson-Siegel", sv: "Svensson", spline: "Spline", near: "Neighbours" };
+const C = { deep: "#1d3443", ink2: "#4c606c", muted: "#6f818b", line: "#dfe6e9", go: "#1f8a5b", bad: "#b9482f", old: "#9db0b9" };
+const txt = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s || 15}" fill="${o.f || C.ink2}" text-anchor="${o.a || "start"}" font-weight="${o.w || 400}">${s}</text>`;
+/* Charts are drawn at the exact width of the space they sit in (up to a limit), so their text is always the size it says. */
+const room = (el, max) => Math.min(Math.max(Math.floor(el.clientWidth), 240), max);
+const clueRoom = () => { const w = $("gamebox").clientWidth; return Math.min(innerWidth > 860 ? Math.floor((w - 112) / 3) : w, 460); };
+const tip = $("tip");
+function tips(el) {
+  el.querySelectorAll("[data-tip]").forEach(n => {
+    n.onmousemove = e => { tip.textContent = n.dataset.tip; tip.style.opacity = 1; tip.style.left = Math.min(e.clientX + 12, innerWidth - 270) + "px"; tip.style.top = e.clientY - 38 + "px"; };
+    n.onmouseleave = () => tip.style.opacity = 0;
+  });
+}
+$("threeread").innerHTML = D.threeread; $("scoreread").innerHTML = D.scoreread; $("todayhead").textContent = D.todayhead; $("todayread").innerHTML = D.todayread;
+
+/* ---------- opening picture: the latest yields and the fitted curve, all real ---------- */
+(function () {
+  const b = [...D.today.bonds].sort((p, q) => p.years - q.years), W = 560, H = 300, mx = b.at(-1).years, fit = b.map(q => q.yield - q.gaps.sv / 100);
+  const all = fit.concat(b.map(q => q.yield)), lo = Math.min(...all), hi = Math.max(...all), x = v => 6 + v / mx * (W - 16), y = v => 16 + (hi - v) / (hi - lo) * (H - 40);
+  const p = fit.map((v, i) => [x(b[i].years), y(v)]);
+  const sl = p.map((_, i) => { const a = p[Math.max(i - 1, 0)], c = p[Math.min(i + 1, p.length - 1)]; return (c[1] - a[1]) / (c[0] - a[0]); });
+  let d = "M" + p[0].map(v => v.toFixed(1));                 // a smooth line through the fitted yields, following their slope
+  for (let i = 0; i < p.length - 1; i++) { const [q, r] = [p[i], p[i + 1]], h = (r[0] - q[0]) / 3; d += `C${[q[0] + h, q[1] + h * sl[i], r[0] - h, r[1] - h * sl[i + 1], r[0], r[1]].map(v => v.toFixed(1))}`; }
+  $("c-hero").innerHTML = `<svg width="${W}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bond yields rising with maturity along a smooth curve"><line x1="0" x2="${W}" y1="${H - 2}" y2="${H - 2}" stroke="#4d6573"/>
+    <path d="${d}" fill="none" stroke="#6fd0a2" stroke-width="1.5"/>${b.map(q => `<line x1="${x(q.years)}" x2="${x(q.years)}" y1="${y(q.yield) + 6}" y2="${H - 2}" stroke="#36505f"/><circle cx="${x(q.years)}" cy="${y(q.yield)}" r="4.5" fill="${q.signal ? "#6fd0a2" : "#1d3443"}" stroke="#fff" stroke-width="1.5"/>`).join("")}</svg>`;
+})();
+
+/* ---------- the game ---------- */
+let round = 0, score = 0, chosen;
+function modelBars(g) {
+  const m = Math.max(5, ...Object.values(g).map(Math.abs)), W = clueRoom(), span = (W - 196) / 2, mid = 148 + span, k = span / m;
+  let s = `<svg width="${W}" viewBox="0 0 ${W} 132" role="img" aria-label="Gap according to each model"><line x1="${mid}" x2="${mid}" y1="0" y2="118" stroke="${C.muted}"/>`;
+  Object.entries(g).forEach(([n, v], i) => {
+    const y = 6 + i * 29, w = Math.max(Math.abs(v) * k, 1.5);
+    s += txt(0, y + 15, MOD[n]) + `<rect x="${v >= 0 ? mid : mid - w}" y="${y}" width="${w}" height="20" rx="3" fill="${C.deep}"/>`;
+    s += txt(v >= 0 ? mid + w + 5 : mid - w - 5, y + 15, sg(v), { a: v >= 0 ? "start" : "end", w: 700, f: C.deep });
+  });
+  return s + `</svg>`;
+}
+function costBars(c) {
+  const W = clueRoom(), m = Math.max(c.expected, c.cost, 2.5), k = (W - 64) / m;
+  const row = (y, l, v, f) => txt(0, y, l) + `<rect x="0" y="${y + 7}" width="${Math.max(v * k, 2)}" height="20" rx="3" fill="${f}"/>` + txt(Math.max(v * k, 2) + 7, y + 22, v.toFixed(1) + "bp", { w: 700, f: C.deep });
+  return `<svg width="${W}" viewBox="0 0 ${W} 132" role="img" aria-label="Expected gain against cost">${row(16, "Expected gain", c.expected, C.deep)}${row(76, "Cost to trade", c.cost, C.old)}</svg>`;
+}
+function histLine(h) {
+  const W = clueRoom(), H = 118, m = Math.max(3, ...h.map(Math.abs)) * 1.1, x = i => i / (h.length - 1) * (W - 6), y = v => H / 2 - v / m * (H / 2 - 6);
+  return `<svg width="${W}" viewBox="0 0 ${W} 140" role="img" aria-label="Average gap over the past six months"><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="${C.muted}"/>${txt(W, H / 2 + (h.at(-1) < 0 ? -7 : 18), "No gap", { s: 14, a: "end" })}
+    <path d="M${h.map((v, i) => x(i).toFixed(1) + "," + y(v).toFixed(1)).join("L")}" fill="none" stroke="${C.deep}" stroke-width="2"/><circle cx="${x(h.length - 1)}" cy="${y(h.at(-1))}" r="4.5" fill="${C.deep}"/>
+    ${txt(0, 132, "6 months ago")}${txt(W, 132, "Signal day", { a: "end" })}</svg>`;
+}
+function pathChart(c) {
+  const g = $("gamebox").clientWidth, p = c.path, W = innerWidth > 860 ? Math.floor((g - 72) * 1.15 / 2.15) : Math.min(g, 620), H = 240, L = 40, R = 14, T = 14, B = 30, hi = Math.max(3, ...p) * 1.12, lo = Math.min(-1, ...p) * 1.12;
+  const x = i => L + i / (p.length - 1) * (W - L - R), y = v => T + (hi - v) / (hi - lo) * (H - T - B), col = c.net > 0 ? C.go : C.bad;
+  return `<svg width="${W}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Profit of the trade day by day">
+    <line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="${C.muted}"/>${txt(L - 8, y(0) + 5, "0", { a: "end" })}
+    <line x1="${L}" x2="${W - R}" y1="${y(c.cost)}" y2="${y(c.cost)}" stroke="${C.muted}" stroke-dasharray="4 4"/>${txt(L + 4, y(c.cost) - 6, "Needed to cover costs")}
+    <path d="M${p.map((v, i) => x(i).toFixed(1) + "," + y(v).toFixed(1)).join("L")}" fill="none" stroke="${col}" stroke-width="2.5"/><circle cx="${x(p.length - 1)}" cy="${y(p.at(-1))}" r="5" fill="${col}"/>
+    ${txt(L, H - 6, "Trade starts")}${txt(W - R, H - 6, "3 months later", { a: "end" })}</svg>`;
+}
+function show(choice) {
+  chosen = choice;
+  const box = $("gamebox");
+  if (round >= D.cases.length) {
+    box.innerHTML = `<div class="ghead"><h3>You called ${score} of ${D.cases.length} correctly</h3></div><div class="act"><p style="font-size:17px;max-width:620px">These four were picked to show one lesson each. The averages below, across every signal, are the evidence.</p><button class="main" id="again">Play again</button></div>`;
+    $("again").onclick = () => { round = score = 0; show(); };
+    return;
+  }
+  const c = D.cases[round], done = choice !== undefined, cheap = c.side > 0;
+  const mk = ok => done ? `<span class="mark ${ok ? "yes" : "no"}">${ok ? "✓ Passed" : "✕ Failed"}</span>` : "";
+  let s = `<div class="ghead"><div><h3>${c.bond} bond looks ${cheap ? "cheap" : "expensive"}</h3><p>${c.date}. The trade: ${cheap ? "buy" : "sell"} it, hedged with the bonds either side.</p></div><div class="steps" role="img" aria-label="Signal ${round + 1} of ${D.cases.length}">${D.cases.map((_, i) => `<i class="${i <= round ? "on" : ""}"></i>`).join("")}</div></div>
+    <div class="clues"><div class="clue"><h3>Do four models agree?${mk(c.real)}</h3>${modelBars(c.gaps)}</div>
+    <div class="clue"><h3>Is the gap big enough?${mk(c.worth)}</h3>${costBars(c)}</div>
+    <div class="clue"><h3>Has the gap been moving?${mk(c.working)}</h3>${histLine(c.history)}</div></div>`;
+  if (!done) s += `<div class="act"><p>Would you make the trade?</p><button data-c="1">Yes, trade it</button><button data-c="0">No, leave it</button></div>`;
+  else {
+    const right = (choice === 1) === (c.net > 0);
+    s += `<div class="reveal"><div><p class="out" style="color:${c.net > 0 ? C.go : C.bad}">${bp(c.net)}</p><p class="small" style="margin-bottom:18px">after costs (${bp(c.gross)} before)</p><p><b>${right ? "Good call." : "Not this time."}</b> ${c.lesson}</p></div><div>${pathChart(c)}</div></div>
+      <div class="act"><p></p><button class="main" id="next">${round + 1 < D.cases.length ? "Next signal" : "See your score"}</button></div>`;
+  }
+  box.innerHTML = s;
+  box.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { const v = +b.dataset.c; if ((v === 1) === (c.net > 0)) score++; show(v); $("next").focus({ preventScroll: true }); });
+  if (done) $("next").onclick = () => { round++; show(); $("game").scrollIntoView(); };
+}
+
+/* ---------- three tests ---------- */
+function hbars(el, rows, o = {}) {
+  const W = room(el, 460), hi = o.hi ?? Math.max(...rows.map(r => r.v)), lo = o.lo ?? 0, L = 0, k = (W - 76) / (hi - lo), z = L + (0 - lo) * k + (lo < 0 ? 0 : 0);
+  let s = `<svg width="${W}" viewBox="0 0 ${W} ${rows.length * 56}" role="img">`;
+  rows.forEach((r, i) => {
+    const y = i * 56, w = Math.max(Math.abs(r.v) * k, 1.5);
+    s += txt(0, y + 15, r.l) + `<rect x="${r.v >= 0 ? z : z - w}" y="${y + 22}" width="${w}" height="22" rx="3" fill="${r.c}" ${r.t ? `data-tip="${r.t}"` : ""}/>`;
+    s += txt((r.v >= 0 ? z + w : z) + 7, y + 38, bp(r.v, 2), { w: 700, f: C.deep });
+  });
+  if (lo < 0) rows.forEach((_, i) => s += `<line x1="${z}" x2="${z}" y1="${i * 56 + 20}" y2="${i * 56 + 46}" stroke="${C.muted}"/>`);
+  el.innerHTML = s + "</svg>"; tips(el);
+}
+const real = () => hbars($("c-real"), [
+  { l: "Models agree, since 2013", v: D.real.test[0], c: C.go, t: D.real.nt[0] + " trades" }, { l: "Models disagree, since 2013", v: D.real.test[1], c: C.go, t: D.real.nt[1] + " trades" },
+  { l: "Models agree, 1992 to 2012", v: D.real.design[0], c: C.old, t: D.real.nd[0] + " trades" }, { l: "Models disagree, 1992 to 2012", v: D.real.design[1], c: C.old, t: D.real.nd[1] + " trades" }]);
+function costs() {
+  const s = +$("spread").value, c = 2 * s;
+  $("sprlab").innerHTML = `Spread <b>${s.toFixed(2)}bp</b>, so a round trip costs <b>${c.toFixed(1)}bp</b>`;
+  hbars($("c-cost"), [{ l: "All signals, since 2013", v: D.cost.all - c, c: D.cost.all > c ? C.go : C.bad }, { l: "Two or three checks passed", v: D.cost.high - c, c: D.cost.high > c ? C.go : C.bad }], { lo: -4, hi: 1.6 });
+  $("c-cost").insertAdjacentHTML("beforeend", `<p class="small" style="min-height:0">Break-even spread: ${(D.cost.all / 2).toFixed(2)}bp for all signals, ${(D.cost.high / 2).toFixed(2)}bp for the best ones.</p>`);
+}
+$("spread").oninput = costs;
+function closing() {
+  const p = D.path, W = room($("c-path"), 520), H = 236, L = 46, R = 12, T = 14, B = 44, x = d => L + d / 126 * (W - L - R), y = v => T + (100 - v) / 100 * (H - T - B);
+  const line = (k, c) => `<path d="M${p.days.map((d, i) => x(d).toFixed(1) + "," + y(p[k][i]).toFixed(1)).join("L")}" fill="none" stroke="${c}" stroke-width="2.5"/>`;
+  let s = `<svg width="${W}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of a gap still open over time">`;
+  [0, 50, 100].forEach(v => s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? C.line : C.muted}"/>` + txt(L - 6, y(v) + 5, v + "%", { a: "end", s: 14 }));
+  s += line("design", C.old) + line("test", C.go) + txt(W - R, y(p.test.at(-1)) - 26, "Since 2013", { a: "end", w: 700, f: C.go }) + txt(W - R, y(p.design.at(-1)) + 22, "1992 to 2012", { a: "end", w: 700, f: C.ink2 });
+  s += txt(L, H - 24, "0", { s: 14 }) + txt(x(63), H - 24, "3 months", { a: "middle", s: 14 }) + txt(W - R, H - 24, "6 months", { a: "end", s: 14 }) + txt(L, H - 5, "Share of the gap still open", { s: 14 });
+  $("c-path").innerHTML = s + "</svg>";
+}
+
+/* ---------- score chart ---------- */
+function scores() {
+  const r = D.score, W = room($("c-score"), 860), small = W < 560, H = small ? 260 : 320, bar = Math.min(80, Math.floor(W / 3 * 0.4)), T = 26, B = 44, n = r.length, bw = W / n, hi = Math.max(...r.flatMap(q => [q.d, q.t])) * 1.08, lo = Math.min(0, ...r.map(q => q.d)) * 1.6, y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  let s = `<svg width="${W}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Average profit by number of checks passed">`;
+  r.forEach((q, i) => {
+    const cx = i * bw + bw / 2;
+    [[q.d, C.old, -bar - 2, q.nd], [q.t, C.go, 2, q.nt]].forEach(([v, c, dx, k]) => {
+      s += `<rect x="${cx + dx}" y="${Math.min(y(v), y(0))}" width="${bar}" height="${Math.max(Math.abs(y(v) - y(0)), 1.5)}" rx="4" fill="${c}" data-tip="${k} trades"/>` + txt(cx + dx + bar / 2, v >= 0 ? y(v) - 8 : y(v) + 18, small ? sg(v, 2) : bp(v, 2), { a: "middle", w: 700, f: C.deep, s: small ? 14 : 16 });
+    });
+    s += txt(cx, H - 8, small && !i ? "None passed" : q.l, { a: "middle", s: small ? 14 : 16, f: C.deep });
+  });
+  s += `<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="${C.muted}"/>`;
+  $("c-score").innerHTML = s + "</svg>"; tips($("c-score"));
+}
+
+/* ---------- today ---------- */
+let pick = D.today.bonds.findIndex(b => b.signal); if (pick < 0) pick = 0;
+function today() {
+  const b = D.today.bonds, W = room($("c-today"), 760), H = W < 560 ? 290 : 350, L = 44, R = 12, T = 14, B = 40, m = Math.max(3.2, ...b.map(q => Math.abs(q.gaps.sv))) * 1.1, mx = Math.max(...b.map(q => q.years));
+  const x = v => L + v / mx * (W - L - R), y = v => T + (m - v) / (2 * m) * (H - T - B);
+  let s = `<svg width="${W}" viewBox="0 0 ${W} ${H}"><rect x="${L}" y="${y(2)}" width="${W - L - R}" height="${y(-2) - y(2)}" fill="#e6edef"/><line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="${C.muted}"/>`;
+  [-2, 0, 2].forEach(v => s += txt(L - 8, y(v) + 5, sg(v, 0), { a: "end" }));
+  [5, 10, 20, 30].filter(v => v < mx).forEach(v => s += txt(x(v), H - 20, v, { a: "middle" }));
+  s += txt(W - R, H - 2, "Years until the bond matures", { a: "end" }) + txt(L + 6, T + 10, "Cheap") + txt(L + 6, H - B - 6, "Expensive");
+  b.forEach((q, i) => { const on = i === pick; s += `<g class="dot" data-i="${i}" tabindex="0" role="button" aria-label="${q.bond}, gap ${bp(q.gaps.sv)}" data-tip="${q.bond}: ${bp(q.gaps.sv)}"><circle cx="${x(q.years)}" cy="${y(q.gaps.sv)}" r="14" fill="transparent"/><circle cx="${x(q.years)}" cy="${y(q.gaps.sv)}" r="${on ? 8 : 6}" fill="${q.signal ? C.bad : C.deep}" stroke="#fff" stroke-width="2"/>${on ? `<circle cx="${x(q.years)}" cy="${y(q.gaps.sv)}" r="12" fill="none" stroke="${C.deep}" stroke-width="2"/>` : ""}</g>`; });
+  $("c-today").innerHTML = s + "</svg>";
+  const q = b[pick], mk = ok => `<b class="${ok ? "yes" : "no"}">${ok ? "✓ Passed" : "✕ Failed"}</b>`;
+  $("d-today").innerHTML = `<h3 style="font-size:21px;font-weight:400">${q.bond}</h3><p class="small" style="margin-bottom:14px">Yield ${q.yield.toFixed(2)}%. ${q.signal ? "A signal: it looks " + (q.side > 0 ? "cheap." : "expensive.") : "Gap under 2bp, so not a signal."}</p>${modelBars(q.gaps)}
+    ${q.signal ? `<div class="kv"><span>Models agree</span>${mk(q.real)}</div><div class="kv"><span>Expected gain ${bp(q.expected)}, cost 2bp</span>${mk(q.worth)}</div><div class="kv"><span>Same side ${q.same_way}% of 6 months</span>${mk(q.working)}</div>` : ""}`;
+  $("c-today").querySelectorAll(".dot").forEach(g => { const f = () => { pick = +g.dataset.i; tip.style.opacity = 0; today(); }; g.onclick = f; g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } }; });
+  tips($("c-today"));
+}
+function draw() { show(chosen); real(); costs(); closing(); scores(); today(); }
+draw();
+let seen = innerWidth, wait;
+addEventListener("resize", () => { if (innerWidth === seen) return; clearTimeout(wait); wait = setTimeout(() => { seen = innerWidth; draw(); }, 120); });
+
+</script>
+</body>
+</html>

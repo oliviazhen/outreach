@@ -1,0 +1,4 @@
+model,average squared error,rank correlation,error vs size of gap %,t (better than size of gap),t (better than average only)
+average only,3.363,,-16.418,,
+size of gap,4.024,0.095,0.0,,
+size + three checks,2.938,0.179,-26.982,6.363,3.584

@@ -16,6 +16,7 @@ Hi, I'm Olivia. I study computational data science and finance at the University
 
 ## Investment management
 
+- **[Bond mispricing](investment-management/bond-mispricing):** tests whether three checks can tell when a government bond that looks cheap really is, using 85 Australian bonds since 1992.
 - **[Trend speed](investment-management/trend-speed):** compares five trend-following speeds across 12 markets to see which drove the 2024–25 drawdown and recovery.
 
 *Independent student work, not affiliated with any company. Not investment advice.*

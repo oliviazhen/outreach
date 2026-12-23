@@ -1,0 +1,17 @@
+{
+  "fixed_on": "2026-12-23, using trades up to June 2012 only, before any later result was calculated",
+  "design": ["1992-07-01", "2012-06-30"],
+  "test": ["2013-01-01", "2026-12-31"],
+  "signal": "Svensson gap of 2bp or more, either way",
+  "signal_model": "sv",
+  "signal_bp": 2.0,
+  "hold_days": 63,
+  "check_1_real": "All four models agree on the direction of the gap",
+  "check_2_worth_trading": "Average gap x the share that similar gaps have closed in the past > round-trip cost",
+  "check_3_still_working": "Not stuck: the average gap pointed the same way on fewer than 90% of the past 126 trading days",
+  "stuck_share": 0.9,
+  "stuck_days": 126,
+  "min_past_trades": 100,
+  "cost_bp": {"low": 1.0, "medium": 2.0, "high": 4.0},
+  "main_test": "Do trades passing all three checks earn more after medium costs than all signals, and does adding the checks predict profit better than signal size alone?"
+}

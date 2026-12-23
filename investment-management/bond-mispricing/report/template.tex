@@ -1,0 +1,265 @@
+\documentclass[sigconf,nonacm,screen]{acmart}
+\usepackage{booktabs}
+\usepackage{balance}
+\captionsetup{font=small,labelfont=normalfont,textfont=normalfont}
+\captionsetup[table]{skip=5pt}
+\captionsetup[figure]{skip=6pt}
+\settopmatter{printacmref=false,printfolios=true}
+\graphicspath{{./}}
+
+\begin{document}
+
+\title{Can You Trust a Trading Signal? Model Agreement, Cost and Persistence in Government Bond Mispricing}
+
+\author{Olivia Zhen}
+\affiliation{%
+  \institution{University of Sydney}
+  \city{Sydney}
+  \country{Australia}}
+
+\begin{abstract}
+Fitted yield curves are widely used to find government bonds that look cheap or expensive, but an apparent mispricing may reflect the
+shape of the model instead of the price of the bond. We study whether three checks, computed before a trade is made, can
+separate the two: whether models with different functional forms agree, whether the expected gain exceeds the cost of trading, and
+whether the gap has been moving or has stayed on one side of the curve. Using daily yields on @@nbonds@@ Australian Treasury Bonds from 1992 to 2026, we convert each
+gap into a hedged, self-financing trade. The checks are fixed on trades up to June 2012 and evaluated once on trades from 2013 onwards. Over the evaluation period
+the signal is statistically strong ($t=@@t_all@@$) but earns only @@g_all@@ basis points per trade against an assumed cost of 2. Trades passing at least two
+checks earn @@g_hi@@ basis points, compared with @@g_lo@@ for the remainder. The checks improve selection out of sample, yet the
+gain covers costs only when the bid-ask spread is below about @@be_hi@@ basis points. Statistical significance is therefore a poor guide to whether a signal can be relied on.
+\end{abstract}
+
+\keywords{relative value, yield curve models, model uncertainty, backtesting, concept drift}
+
+\maketitle
+
+\section{Introduction}
+
+A relative value investor in government bonds does not need a view on the direction of interest rates. The investor needs a
+model of what each bond should yield, buys the bonds that yield more than the model implies, and sells those that yield less. The
+quality of the trade therefore rests on the quality of the model. If the model is misspecified, a correctly priced
+bond will appear mispriced, and no amount of additional data will reveal the error.
+
+This concern has been stated formally by \citet{ryan2025models}, who argue that uncertainty about the functional form of a model can matter more
+than uncertainty about its parameters. The same problem appears elsewhere in finance and machine learning. Backtests that select among many candidate strategies overstate later performance
+\citep{bailey2014deflated}, published return predictors weaken after publication \citep{mclean2016does}, and predictive models degrade when the process generating the
+data changes \citep{gama2014survey}. In each setting the past evidence looks convincing, and the difficulty lies in deciding beforehand whether to act on it.
+
+We examine that decision in a setting where it can be tested directly. Each day we fit four yield curve models with different functional forms to the
+Australian Treasury Bond market and record the gap between the market yield of every bond and the yield each model implies. A sufficiently large gap is treated as a
+signal and converted into a trade that is hedged against parallel moves in yields and requires no net funding. We then ask how well three properties of the signal, all known when the trade is opened,
+predict whether it is profitable.
+
+The paper makes three contributions. First, it evaluates model agreement, cost and persistence jointly as filters for bond mispricing signals, using rules fixed on an earlier period. Second, it extends the study of
+curve-based trading signals to Australia, which is absent from the closest prior work. Third, it documents a case in which a signal
+remains highly significant for more than a decade while earning about a fifth of its assumed trading cost.
+
+\section{Related Work}
+
+\citet{hu2013noise} show that deviations of US Treasury yields from a fitted curve widen when arbitrage capital is scarce, and the Reserve Bank of Australia
+applies the same measure to the domestic market \citep{rba2020market}. The study closest to ours is by \citet{fontaine2017measuring}, who trade deviations from a Svensson curve and from a portfolio
+of comparable bonds in eight countries. They find that between one-third and two-thirds of the curve-based signals are false positives. Their strategy
+incorporates bid-ask spreads but, as they note, not realistic funding constraints. We differ in using disagreement among several models as the filter, and in fixing that filter before the evaluation period.
+
+A second literature considers why signals fail. \citet{harvey2016and} argue that the number of strategies already tried calls for a $t$-statistic of at least 3 for a new factor. \citet{chen2023zeroing} estimate that the average equity anomaly earns almost nothing
+after trading costs and publication effects. \citet{falck2021why} predict the decay of equity anomalies from characteristics known in advance and report that in-sample statistical strength is only a weak predictor.
+\citet{arnott2019backtesting} set out a research protocol intended to limit such errors, which informs the design used here.
+
+Finally, detecting that a model has stopped working is studied as concept drift in machine learning \citep{gama2014survey} and as forecast breakdown in econometrics \citep{giacomini2009detecting}. Our third check is a
+simple test of this kind, applied to an individual bond instead of a whole model.
+
+\section{Problem Formulation}
+
+Let $y_{i,t}$ denote the market yield of bond $i$ on day $t$ and let $\hat{y}^{(m)}_{i,t}$ be the yield implied by model $m \in \mathcal{M}$. The gap is
+\begin{equation}
+  g^{(m)}_{i,t} = y_{i,t} - \hat{y}^{(m)}_{i,t},
+\end{equation}
+measured in basis points (bp, 0.01\%), so that a positive gap indicates a bond that looks cheap. One model $m^{\ast}$ generates signals. A signal occurs when
+$|g^{(m^{\ast})}_{i,t}| \geq \theta$, and its direction is $s_{i,t} = \operatorname{sign}\, g^{(m^{\ast})}_{i,t}$.
+
+Let $\pi_{i,t}$ be the profit, before costs, of a hedged trade in direction $s_{i,t}$ held for $h$ days, and let $c$ be the cost of opening and closing it. The question is whether
+a set of binary checks $q_k(i,t)$, each depending only on information available on day $t$, identifies signals for which $\pi_{i,t}$ is larger, and in particular whether it identifies signals for which $\pi_{i,t} > c$.
+
+\section{Data}
+
+We use table F16 of the Reserve Bank of Australia, which reports daily yields for individual Treasury Bonds. Joining the current table with two historical files gives @@ndays@@ trading days between July 1992 and
+December 2026 and @@nbonds@@ nominal bonds. Inflation-indexed bonds are excluded because their yields are not comparable. We remove @@nspikes@@ observations in which a single bond moved by more than 15\,bp
+relative to the market and reversed the next day. Bonds with less than one year to maturity are also excluded, since they trade more like cash instruments.
+
+The source of the yields changes during the sample. Until May 2013 they are averages from a survey of bond dealers, and from then on they are the Reserve Bank's own assessments of closing yields. As this
+change falls close to the start of our evaluation period, we return to it in Section~\ref{sec:discussion}.
+
+\section{Method}
+
+\subsection{Fair Value Models}
+
+The set $\mathcal{M}$ contains four models. The first two are the parametric curves of \citet{nelson1987parsimonious} and \citet{svensson1994estimating}, which describe the zero-coupon rate $z(\tau)$ at maturity $\tau$ with one and two
+humps respectively. The third is a natural cubic spline in maturity. Each is estimated daily from bond prices by minimising
+\begin{equation}
+  \sum_i \left( \frac{P_i - \sum_k c_{ik}\, e^{-\tau_{ik} z(\tau_{ik})}}{D_i} \right)^{2},
+\end{equation}
+where $P_i$ is the price including accrued interest, $c_{ik}$ is the payment due at $\tau_{ik}$, and $D_i$ is the price change for a one basis point move in yield. Dividing by $D_i$ expresses
+the errors in units of yield. The fourth model fits a weighted quadratic to the yields of the nearest bonds and excludes the bond being valued, so its estimate cannot be influenced by that bond's own price. Signals are generated by the Svensson
+curve, with $\theta = 2$\,bp, on the last trading day of each month.
+
+\subsection{Trade Construction}
+
+Each bond is hedged with the next shorter bond $a$ and the next longer bond $b$. The hedge weights solve
+\begin{equation}
+  w_a P_a + w_b P_b = P_i, \qquad w_a D_a + w_b D_b = D_i,
+\end{equation}
+so the trade requires no net funding and is insensitive to a parallel shift in yields. Positions are opened on the trading day after the signal, which prevents an error in the recorded yield from producing an
+artificial profit, and are held for $h=63$ trading days. Profits are computed from full prices and coupons and divided by $D_i$, which expresses them in basis points of yield.
+
+Opening and closing a trade crosses one bid-ask spread on the bond and one on the hedge, so the cost is twice the spread. We assume $c=2$\,bp, corresponding to a spread of 1\,bp, which is close to the
+level reported for ten-year bonds before 2020 \citep{anao2024}. Results are also reported in terms of the spread at which a trade breaks even.
+
+\subsection{Trust Checks}
+
+The first check asks whether the signal survives a change of functional form. It is passed when every model agrees on the direction,
+\begin{equation}
+  q_1 = \mathbf{1}\!\left[ \operatorname{sign}\, g^{(m)}_{i,t} = s_{i,t} \;\; \forall\, m \in \mathcal{M} \right].
+\end{equation}
+The second asks whether the expected gain covers the cost. With $\bar{g}_{i,t}$ the average gap across models and $\hat{\beta}_t$ the slope from regressing the profits of completed trades on their average gaps,
+\begin{equation}
+  q_2 = \mathbf{1}\!\left[ \hat{\beta}_t\, s_{i,t}\, \bar{g}_{i,t} > c \right].
+\end{equation}
+Only trades closed before day $t$ enter $\hat{\beta}_t$. The third asks whether the gap is still behaving as a temporary deviation should. It fails when the average gap has remained almost entirely on one side of zero,
+\begin{equation}
+  q_3 = \mathbf{1}\!\left[ \frac{1}{L} \sum_{j=0}^{L-1} \mathbf{1}\big[ \operatorname{sign}\, \bar{g}_{i,t-j} = \operatorname{sign}\, \bar{g}_{i,t} \big] < 0.9 \right],
+\end{equation}
+where $L=126$ trading days. A trade's score is $q_1+q_2+q_3$.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_results.pdf}
+  \caption{(a) Share of the initial gap that remains open after each holding period. (b) Average profit before costs by number of checks passed. The dashed line marks the assumed cost of 2\,bp.}
+  \Description{Two charts. The first shows gaps closing more slowly after 2013. The second shows profits rising with the number of checks passed.}
+  \label{fig:results}
+\end{figure*}
+
+\subsection{Evaluation Protocol}
+
+The threshold, holding period and checks were selected by comparing roughly thirty variants on trades opened up to June 2012, which we call the design period. They were then recorded and applied once to trades
+opened from January 2013, the evaluation period. The intervening six months ensure that no trade spans both. Because trades overlap in time and bonds move together, $t$-statistics are computed from monthly averages with the
+correction of \citet{newey1987simple}.
+
+\section{Results}
+
+\subsection{Signal Strength and Economic Value}
+
+Table~\ref{tab:checks} reports average profits before costs. In the design period the signal earns @@g_d@@\,bp per trade with a $t$-statistic of @@t_d@@. In the evaluation period the $t$-statistic is almost unchanged at @@t_all@@, but the average profit falls
+by @@fall@@\% to @@g_all@@\,bp. The signal is profitable before costs in @@w_t@@\% of trades, and a bid-ask spread of @@be_all@@\,bp would be enough to remove the profit entirely. Opening trades on the signal day instead of the following day raises the average only to
+@@same_t@@\,bp, so the result is not produced by stale prices.
+
+\begin{table}[t]
+\caption{Average profit in basis points before costs, with the number of trades in parentheses.}
+\label{tab:checks}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Design & Evaluation \\
+ & 1992--2012 & 2013--2026 \\
+\midrule
+All signals & @@g_d@@ (@@n_d@@) & @@g_all@@ (@@n_t@@) \\
+\addlinespace
+Models agree & @@c1dp@@ (@@c1dpn@@) & @@c1tp@@ (@@c1tpn@@) \\
+Models disagree & @@c1df@@ (@@c1dfn@@) & @@c1tf@@ (@@c1tfn@@) \\
+\addlinespace
+Expected gain above cost & @@c2dp@@ (@@c2dpn@@) & @@c2tp@@ (@@c2tpn@@) \\
+Expected gain below cost & @@c2df@@ (@@c2dfn@@) & @@c2tf@@ (@@c2tfn@@) \\
+\addlinespace
+Gap moving & @@c3dp@@ (@@c3dpn@@) & @@c3tp@@ (@@c3tpn@@) \\
+Gap stuck & @@c3df@@ (@@c3dfn@@) & @@c3tf@@ (@@c3tfn@@) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Individual Checks}
+
+Each check separates more and less profitable trades in both periods. Disagreement among the models becomes far more common, rising from @@dis_d@@\% of signals in the design period to @@dis_t@@\% in the evaluation period, when more bonds and longer maturities are available and
+the parametric curves have less room to fit them. Comparing trades opened in the same month, signals on which the models agree earn @@ag@@\,bp more than those on which they disagree ($t=@@ag_t@@$). The corresponding difference for gaps that are moving and not stuck
+is @@st@@\,bp, which is weaker evidence ($t=@@st_t@@$).
+
+Figure~\ref{fig:results}(a) shows why persistence matters. In the design period half of a typical gap had closed after about @@half@@ trading days. In the evaluation period @@open@@\% of it remained after 126 days.
+
+\subsection{Combined Checks}
+
+\begin{table}[t]
+\caption{Average profit in basis points by number of checks passed. Net profit is after a cost of 2\,bp.}
+\label{tab:score}
+\small
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Design} & \multicolumn{3}{c}{Evaluation} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+Checks & Trades & Profit & Trades & Profit & Net \\
+\midrule
+0 & @@s0dn@@ & @@s0d@@ & @@s0tn@@ & @@s0t@@ & @@s0c@@ \\
+1 & @@s1dn@@ & @@s1d@@ & @@s1tn@@ & @@s1t@@ & @@s1c@@ \\
+2 & @@s2dn@@ & @@s2d@@ & @@s2tn@@ & @@s2t@@ & @@s2c@@ \\
+3 & @@s3dn@@ & @@s3d@@ & @@s3tn@@ & @@s3t@@ & @@s3c@@ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:score} and Figure~\ref{fig:results}(b) group trades by score. In the evaluation period trades passing at least two checks earn @@g_hi@@\,bp and the remainder earn @@g_lo@@\,bp. Within the same month the difference is @@diff@@\,bp ($t=@@t_diff@@$). The higher-scoring trades
+would break even at a spread of @@be_hi@@\,bp, about three times the level for all signals but still below the assumed 1\,bp. Only @@s3tn@@ trades pass all three checks, which is too few to support a conclusion.
+
+We also compare forecasts of profit estimated on the design period alone. A linear model using the size of the gap and the three checks has a mean squared error @@fe@@\% lower in the evaluation period than a model using the size of the gap only. Part of this
+improvement arises because the size of the gap overstates later profits, but the model with checks also improves on a constant forecast ($t=@@t_const@@$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_case.pdf}
+  \caption{Gap of the 2.75\% April 2024 bond under each model. Negative values indicate that the bond looks expensive. The dotted lines mark the signal in November 2020 and the end of the yield target in November 2021.}
+  \Description{Four lines showing the gap for the April 2024 bond falling well below zero during 2021 and returning towards zero in 2022.}
+  \label{fig:case}
+\end{figure}
+
+\subsection{Sensitivity Analysis}
+
+\begin{table}[t]
+\caption{Average profit in basis points in the evaluation period under alternative choices.}
+\label{tab:robust}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Variant & All & 0--1 checks & 2--3 checks \\
+\midrule
+@@robust@@\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:robust} varies the signal threshold, the model that generates signals, the definition of a stuck gap, the holding period and the sample. Trades passing two or three checks are more profitable than the remainder in every case. After a cost of 2\,bp, only the variant that takes its signals from
+neighbouring bonds breaks even.
+
+\section{Discussion}
+\label{sec:discussion}
+
+The results separate two properties that are easily confused. A $t$-statistic near 6 satisfies any conventional threshold, including the stricter one proposed by \citet{harvey2016and}, and yet the signal cannot be traded profitably at a spread of 1\,bp. Significance here reflects
+a large number of small and consistent gains, not gains that are large relative to cost.
+
+Model agreement improves selection, which supports the emphasis of \citet{ryan2025models} on functional form. It is not sufficient on its own. Figure~\ref{fig:case} shows the bond maturing in April 2024. In November 2020 all four models judged it expensive, and selling it would have lost about
+@@apr@@\,bp over the following three months. The Reserve Bank was purchasing the bond in support of its target for the three-year yield \citep{lucca2022narrow}, so the gap was genuine but had no reason to close. The third check
+flagged the trade, since the average gap had been negative on every day of the preceding six months.
+
+The conclusion depends on the cost faced by the investor. The Australian Office of Financial Management reports two-way prices as tight as 0.1\,bp for large trades in the most liquid bonds \citep{aofm2020liquidity}. An investor with access to spreads below @@be_hi@@\,bp would have
+earned a positive average return on the higher-scoring trades.
+
+Several limitations apply. The change in the source of the yields in 2013 may account for part of the decline in profits and the slower closing of gaps, and the two explanations cannot be separated with these data. Costs are assumed because bid and ask prices are not reported, and
+the cost of borrowing bonds to sell them is omitted. The evidence for higher-scoring trades rests on @@hi_n@@ observations. The trades are also simpler than those of an actual portfolio, which would use futures and swaps and would size positions jointly.
+
+\section{Conclusion and Future Work}
+
+We tested whether model agreement, expected gain relative to cost, and persistence can identify bond mispricing signals that deserve to be trusted. All three help out of sample, and combining them raises the average profit of selected trades from @@g_all@@ to @@g_hi@@\,bp. The
+improvement is not large enough to overcome a typical bid-ask spread, even though the underlying signal is statistically strong throughout.
+
+This study is the first stage of a wider research proposal, which asks whether the same three checks can be applied to trading signals in general. The second stage will test them on approximately 200 published equity signals for which open-source returns are available, since a single
+market cannot establish that the checks generalise. The third will repeat that analysis for Australian equities, and the fourth will study how quickly a failing signal can be detected once it is in use, following the literature on concept drift and forecast breakdown. For the bond market itself,
+the immediate priorities are to replace the assumed costs with observed bid and ask prices and to extend the analysis to state government bonds.
+
+\balance
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

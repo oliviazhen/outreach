@@ -1,0 +1,492 @@
+{
+ "date": "16 December 2026",
+ "closing": 0.39,
+ "bonds": [
+  {
+   "bond": "2.75% November 2028",
+   "years": 1.9,
+   "yield": 4.479,
+   "gaps": {
+    "ns": 1.6,
+    "sv": 1.8,
+    "spline": 1.6,
+    "near": 1.0
+   },
+   "side": 1,
+   "signal": false,
+   "real": true,
+   "expected": 0.6,
+   "worth": false,
+   "same_way": 98,
+   "working": false
+  },
+  {
+   "bond": "3.25% April 2029",
+   "years": 2.3,
+   "yield": 4.39,
+   "gaps": {
+    "ns": -1.9,
+    "sv": -0.1,
+    "spline": -3.6,
+    "near": -1.4
+   },
+   "side": -1,
+   "signal": false,
+   "real": true,
+   "expected": 0.7,
+   "worth": false,
+   "same_way": 30,
+   "working": true
+  },
+  {
+   "bond": "2.75% November 2029",
+   "years": 2.9,
+   "yield": 4.329,
+   "gaps": {
+    "ns": -3.0,
+    "sv": -0.4,
+    "spline": -5.2,
+    "near": -0.0
+   },
+   "side": -1,
+   "signal": false,
+   "real": true,
+   "expected": 0.8,
+   "worth": false,
+   "same_way": 28,
+   "working": true
+  },
+  {
+   "bond": "2.50% May 2030",
+   "years": 3.4,
+   "yield": 4.304,
+   "gaps": {
+    "ns": -3.3,
+    "sv": -1.0,
+    "spline": -5.0,
+    "near": -0.0
+   },
+   "side": -1,
+   "signal": false,
+   "real": true,
+   "expected": 0.9,
+   "worth": false,
+   "same_way": 99,
+   "working": false
+  },
+  {
+   "bond": "1.00% December 2030",
+   "years": 4.0,
+   "yield": 4.305,
+   "gaps": {
+    "ns": -2.3,
+    "sv": -0.7,
+    "spline": -2.9,
+    "near": 0.2
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": 0.6,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "1.50% June 2031",
+   "years": 4.5,
+   "yield": 4.32,
+   "gaps": {
+    "ns": -1.7,
+    "sv": -0.9,
+    "spline": -1.2,
+    "near": 0.4
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": 0.3,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "1.00% November 2031",
+   "years": 4.9,
+   "yield": 4.336,
+   "gaps": {
+    "ns": -1.3,
+    "sv": -1.2,
+    "spline": -0.1,
+    "near": -0.3
+   },
+   "side": -1,
+   "signal": false,
+   "real": true,
+   "expected": 0.3,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "1.25% May 2032",
+   "years": 5.4,
+   "yield": 4.368,
+   "gaps": {
+    "ns": -0.4,
+    "sv": -0.9,
+    "spline": 1.3,
+    "near": -0.4
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": 0.0,
+   "worth": false,
+   "same_way": 94,
+   "working": false
+  },
+  {
+   "bond": "1.75% November 2032",
+   "years": 5.9,
+   "yield": 4.413,
+   "gaps": {
+    "ns": 1.3,
+    "sv": 0.3,
+    "spline": 3.1,
+    "near": 0.8
+   },
+   "side": 1,
+   "signal": false,
+   "real": true,
+   "expected": 0.5,
+   "worth": false,
+   "same_way": 92,
+   "working": false
+  },
+  {
+   "bond": "4.50% April 2033",
+   "years": 6.3,
+   "yield": 4.438,
+   "gaps": {
+    "ns": 1.5,
+    "sv": 0.3,
+    "spline": 3.0,
+    "near": -0.3
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.4,
+   "worth": false,
+   "same_way": 33,
+   "working": true
+  },
+  {
+   "bond": "3.00% November 2033",
+   "years": 6.9,
+   "yield": 4.482,
+   "gaps": {
+    "ns": 1.9,
+    "sv": 0.5,
+    "spline": 2.8,
+    "near": -0.2
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.5,
+   "worth": false,
+   "same_way": 83,
+   "working": true
+  },
+  {
+   "bond": "3.75% May 2034",
+   "years": 7.4,
+   "yield": 4.519,
+   "gaps": {
+    "ns": 2.4,
+    "sv": 1.0,
+    "spline": 2.5,
+    "near": -0.1
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.6,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "4.25% June 2034",
+   "years": 7.5,
+   "yield": 4.527,
+   "gaps": {
+    "ns": 2.8,
+    "sv": 1.4,
+    "spline": 2.7,
+    "near": 0.2
+   },
+   "side": 1,
+   "signal": false,
+   "real": true,
+   "expected": 0.7,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "3.50% December 2034",
+   "years": 8.0,
+   "yield": 4.56,
+   "gaps": {
+    "ns": 2.4,
+    "sv": 1.0,
+    "spline": 1.4,
+    "near": -0.3
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.4,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "2.75% June 2035",
+   "years": 8.5,
+   "yield": 4.597,
+   "gaps": {
+    "ns": 2.1,
+    "sv": 1.0,
+    "spline": 0.3,
+    "near": 0.5
+   },
+   "side": 1,
+   "signal": false,
+   "real": true,
+   "expected": 0.4,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "4.25% December 2035",
+   "years": 9.0,
+   "yield": 4.622,
+   "gaps": {
+    "ns": 2.0,
+    "sv": 1.2,
+    "spline": -0.3,
+    "near": -0.2
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.3,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "4.25% March 2036",
+   "years": 9.3,
+   "yield": 4.636,
+   "gaps": {
+    "ns": 1.7,
+    "sv": 1.1,
+    "spline": -0.8,
+    "near": -0.1
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.2,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "5.00% June 2036",
+   "years": 9.5,
+   "yield": 4.652,
+   "gaps": {
+    "ns": 2.1,
+    "sv": 1.7,
+    "spline": -0.4,
+    "near": 0.5
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.4,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "4.25% October 2036",
+   "years": 9.8,
+   "yield": 4.661,
+   "gaps": {
+    "ns": 0.3,
+    "sv": 0.1,
+    "spline": -2.3,
+    "near": -0.4
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": -0.2,
+   "worth": false,
+   "same_way": 40,
+   "working": true
+  },
+  {
+   "bond": "3.75% April 2037",
+   "years": 10.3,
+   "yield": 4.684,
+   "gaps": {
+    "ns": -1.1,
+    "sv": -0.8,
+    "spline": -3.3,
+    "near": 0.2
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": 0.5,
+   "worth": false,
+   "same_way": 96,
+   "working": false
+  },
+  {
+   "bond": "4.75% October 2037",
+   "years": 10.8,
+   "yield": 4.701,
+   "gaps": {
+    "ns": -1.6,
+    "sv": -1.0,
+    "spline": -2.8,
+    "near": -0.1
+   },
+   "side": -1,
+   "signal": false,
+   "real": true,
+   "expected": 0.5,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "5.00% May 2038",
+   "years": 11.4,
+   "yield": 4.726,
+   "gaps": {
+    "ns": -2.3,
+    "sv": -1.2,
+    "spline": -2.2,
+    "near": -0.5
+   },
+   "side": -1,
+   "signal": false,
+   "real": true,
+   "expected": 0.6,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "3.25% June 2039",
+   "years": 12.5,
+   "yield": 4.794,
+   "gaps": {
+    "ns": -3.9,
+    "sv": -1.8,
+    "spline": -0.1,
+    "near": 1.5
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": 0.4,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "2.75% May 2041",
+   "years": 14.4,
+   "yield": 4.89,
+   "gaps": {
+    "ns": -5.0,
+    "sv": -1.8,
+    "spline": 4.3,
+    "near": 1.2
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": 0.1,
+   "worth": false,
+   "same_way": 88,
+   "working": true
+  },
+  {
+   "bond": "3.00% March 2047",
+   "years": 20.3,
+   "yield": 5.12,
+   "gaps": {
+    "ns": -2.2,
+    "sv": 0.5,
+    "spline": -0.3,
+    "near": -3.4
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": -0.5,
+   "worth": false,
+   "same_way": 87,
+   "working": true
+  },
+  {
+   "bond": "1.75% June 2051",
+   "years": 24.5,
+   "yield": 5.257,
+   "gaps": {
+    "ns": -2.4,
+    "sv": -2.5,
+    "spline": -2.1,
+    "near": 3.9
+   },
+   "side": -1,
+   "signal": true,
+   "real": false,
+   "expected": 0.3,
+   "worth": false,
+   "same_way": 96,
+   "working": false
+  },
+  {
+   "bond": "4.75% June 2054",
+   "years": 27.5,
+   "yield": 5.254,
+   "gaps": {
+    "ns": 3.1,
+    "sv": 1.8,
+    "spline": 3.1,
+    "near": -2.9
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.5,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+period,group,share %,trades,months,average bp,median bp,won %,t
+design,worth trading,16.629,73,52,2.887,2.592,83.562,5.22
+design,not worth trading,83.371,366,153,1.116,0.92,68.033,5.591
+test,worth trading,3.559,30,19,2.199,1.018,63.333,2.23
+test,not worth trading,96.441,813,154,0.338,0.225,64.084,6.2
