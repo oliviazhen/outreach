@@ -1,0 +1,10 @@
+period,warning sign,return difference,return t,volatility difference,volatility t
+early,co_movement,0.155,1.497,0.104,1.488
+early,volatility,-0.152,-1.299,0.274,2.363
+early,past_12,0.273,2.538,0.136,1.94
+late,co_movement,0.089,1.229,0.241,5.168
+late,volatility,0.158,1.162,0.309,3.495
+late,past_12,0.036,0.392,0.074,1.561
+all,co_movement,0.118,1.957,0.21,4.697
+all,volatility,0.054,0.558,0.332,4.49
+all,past_12,0.135,1.876,0.103,2.411

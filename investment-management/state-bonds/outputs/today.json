@@ -1,0 +1,1943 @@
+{
+ "date": "16 December 2026",
+ "bonds": [
+  {
+   "bond": "ACT 2.25% May 2029",
+   "state": "ACT",
+   "years": 2.4,
+   "yield": 4.66,
+   "gaps": {
+    "ns": 0.4,
+    "sv": 0.9,
+    "spline": -1.7,
+    "near": -3.0
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": -0.2,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "ACT 1.75% May 2030",
+   "state": "ACT",
+   "years": 3.4,
+   "yield": 4.66,
+   "gaps": {
+    "ns": -0.7,
+    "sv": -0.4,
+    "spline": -0.8,
+    "near": -1.3
+   },
+   "side": -1,
+   "signal": false,
+   "real": true,
+   "expected": 0.2,
+   "worth": false,
+   "same_way": 8,
+   "working": true
+  },
+  {
+   "bond": "ACT 4.75% October 2030",
+   "state": "ACT",
+   "years": 3.9,
+   "yield": 4.68,
+   "gaps": {
+    "ns": -1.4,
+    "sv": -1.3,
+    "spline": -0.7,
+    "near": -1.0
+   },
+   "side": -1,
+   "signal": false,
+   "real": true,
+   "expected": 0.3,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "ACT 1.75% October 2031",
+   "state": "ACT",
+   "years": 4.9,
+   "yield": 4.82,
+   "gaps": {
+    "ns": 1.3,
+    "sv": 1.1,
+    "spline": 2.6,
+    "near": 1.4
+   },
+   "side": 1,
+   "signal": false,
+   "real": true,
+   "expected": 0.4,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "ACT 2.50% October 2032",
+   "state": "ACT",
+   "years": 5.9,
+   "yield": 4.95,
+   "gaps": {
+    "ns": 1.3,
+    "sv": 0.9,
+    "spline": 1.7,
+    "near": 3.1
+   },
+   "side": 1,
+   "signal": false,
+   "real": true,
+   "expected": 0.4,
+   "worth": false,
+   "same_way": 46,
+   "working": true
+  },
+  {
+   "bond": "ACT 5.25% October 2033",
+   "state": "ACT",
+   "years": 6.9,
+   "yield": 5.05,
+   "gaps": {
+    "ns": -0.9,
+    "sv": -1.1,
+    "spline": -1.7,
+    "near": -2.4
+   },
+   "side": -1,
+   "signal": false,
+   "real": true,
+   "expected": 0.4,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "ACT 4.50% October 2034",
+   "state": "ACT",
+   "years": 7.9,
+   "yield": 5.21,
+   "gaps": {
+    "ns": -0.1,
+    "sv": -0.1,
+    "spline": -1.3,
+    "near": 2.3
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": -0.0,
+   "worth": false,
+   "same_way": 98,
+   "working": false
+  },
+  {
+   "bond": "NSW 3.00% November 2028",
+   "state": "NSW",
+   "years": 1.9,
+   "yield": 4.65,
+   "gaps": {
+    "ns": 2.5,
+    "sv": 2.0,
+    "spline": 0.2,
+    "near": 1.8
+   },
+   "side": 1,
+   "signal": true,
+   "real": true,
+   "expected": 0.4,
+   "worth": false,
+   "same_way": 44,
+   "working": true
+  },
+  {
+   "bond": "NSW 3.00% April 2029",
+   "state": "NSW",
+   "years": 2.3,
+   "yield": 4.59,
+   "gaps": {
+    "ns": -1.3,
+    "sv": -0.3,
+    "spline": -3.2,
+    "near": -2.0
+   },
+   "side": -1,
+   "signal": false,
+   "real": true,
+   "expected": 0.4,
+   "worth": false,
+   "same_way": 22,
+   "working": true
+  },
+  {
+   "bond": "NSW 3.00% February 2030",
+   "state": "NSW",
+   "years": 3.2,
+   "yield": 4.59,
+   "gaps": {
+    "ns": -2.5,
+    "sv": -0.2,
+    "spline": -2.0,
+    "near": 0.0
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": 0.3,
+   "worth": false,
+   "same_way": 11,
+   "working": true
+  },
+  {
+   "bond": "NSW 6.00% May 2030",
+   "state": "NSW",
+   "years": 3.4,
+   "yield": 4.6,
+   "gaps": {
+    "ns": -2.9,
+    "sv": -0.5,
+    "spline": -1.8,
+    "near": -0.3
+   },
+   "side": -1,
+   "signal": false,
+   "real": true,
+   "expected": 0.3,
+   "worth": false,
+   "same_way": 98,
+   "working": false
+  },
+  {
+   "bond": "NSW 1.25% November 2030",
+   "state": "NSW",
+   "years": 3.9,
+   "yield": 4.64,
+   "gaps": {
+    "ns": -1.7,
+    "sv": 0.9,
+    "spline": 1.1,
+    "near": 1.2
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.1,
+   "worth": false,
+   "same_way": 42,
+   "working": true
+  },
+  {
+   "bond": "NSW 2.00% March 2031",
+   "state": "NSW",
+   "years": 4.3,
+   "yield": 4.66,
+   "gaps": {
+    "ns": -2.9,
+    "sv": -0.5,
+    "spline": 0.5,
+    "near": -0.7
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": 0.2,
+   "worth": false,
+   "same_way": 72,
+   "working": true
+  },
+  {
+   "bond": "NSW 1.50% February 2032",
+   "state": "NSW",
+   "years": 5.2,
+   "yield": 4.76,
+   "gaps": {
+    "ns": -1.7,
+    "sv": -0.1,
+    "spline": 2.4,
+    "near": 0.8
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": -0.1,
+   "worth": false,
+   "same_way": 56,
+   "working": true
+  },
+  {
+   "bond": "NSW 2.50% November 2032",
+   "state": "NSW",
+   "years": 5.9,
+   "yield": 4.86,
+   "gaps": {
+    "ns": -0.8,
+    "sv": 0.0,
+    "spline": 2.2,
+    "near": -1.1
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.0,
+   "worth": false,
+   "same_way": 44,
+   "working": true
+  },
+  {
+   "bond": "NSW 2.00% March 2033",
+   "state": "NSW",
+   "years": 6.2,
+   "yield": 4.9,
+   "gaps": {
+    "ns": 0.2,
+    "sv": 0.7,
+    "spline": 2.6,
+    "near": 1.4
+   },
+   "side": 1,
+   "signal": false,
+   "real": true,
+   "expected": 0.3,
+   "worth": false,
+   "same_way": 76,
+   "working": true
+  },
+  {
+   "bond": "NSW 1.75% March 2034",
+   "state": "NSW",
+   "years": 7.3,
+   "yield": 5.04,
+   "gaps": {
+    "ns": 0.9,
+    "sv": 0.3,
+    "spline": 0.7,
+    "near": 6.3
+   },
+   "side": 1,
+   "signal": false,
+   "real": true,
+   "expected": 0.5,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "NSW 3.50% March 2034",
+   "state": "NSW",
+   "years": 7.3,
+   "yield": 4.97,
+   "gaps": {
+    "ns": -4.1,
+    "sv": -4.7,
+    "spline": -4.2,
+    "near": -6.0
+   },
+   "side": -1,
+   "signal": true,
+   "real": true,
+   "expected": 1.1,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "NSW 5.25% October 2034",
+   "state": "NSW",
+   "years": 7.8,
+   "yield": 5.07,
+   "gaps": {
+    "ns": -0.3,
+    "sv": -1.2,
+    "spline": -1.3,
+    "near": -0.6
+   },
+   "side": -1,
+   "signal": false,
+   "real": true,
+   "expected": 0.2,
+   "worth": false,
+   "same_way": 86,
+   "working": true
+  },
+  {
+   "bond": "NSW 4.75% February 2035",
+   "state": "NSW",
+   "years": 8.2,
+   "yield": 5.11,
+   "gaps": {
+    "ns": -0.2,
+    "sv": -1.4,
+    "spline": -1.7,
+    "near": -0.7
+   },
+   "side": -1,
+   "signal": false,
+   "real": true,
+   "expected": 0.2,
+   "worth": false,
+   "same_way": 73,
+   "working": true
+  },
+  {
+   "bond": "NSW 4.75% September 2035",
+   "state": "NSW",
+   "years": 8.8,
+   "yield": 5.19,
+   "gaps": {
+    "ns": 1.9,
+    "sv": 0.3,
+    "spline": -0.3,
+    "near": 0.3
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.1,
+   "worth": false,
+   "same_way": 96,
+   "working": false
+  },
+  {
+   "bond": "NSW 4.25% February 2036",
+   "state": "NSW",
+   "years": 9.2,
+   "yield": 5.25,
+   "gaps": {
+    "ns": 2.1,
+    "sv": 0.2,
+    "spline": -0.5,
+    "near": 1.1
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.2,
+   "worth": false,
+   "same_way": 97,
+   "working": false
+  },
+  {
+   "bond": "NSW 5.50% October 2036",
+   "state": "NSW",
+   "years": 9.9,
+   "yield": 5.3,
+   "gaps": {
+    "ns": 2.4,
+    "sv": 0.5,
+    "spline": -0.6,
+    "near": -3.1
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": -0.1,
+   "worth": false,
+   "same_way": 44,
+   "working": true
+  },
+  {
+   "bond": "NSW 4.75% February 2037",
+   "state": "NSW",
+   "years": 10.2,
+   "yield": 5.37,
+   "gaps": {
+    "ns": 4.9,
+    "sv": 2.8,
+    "spline": 1.4,
+    "near": 1.8
+   },
+   "side": 1,
+   "signal": true,
+   "real": true,
+   "expected": 0.6,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "NSW 3.50% November 2037",
+   "state": "NSW",
+   "years": 10.9,
+   "yield": 5.46,
+   "gaps": {
+    "ns": 4.5,
+    "sv": 2.4,
+    "spline": 0.0,
+    "near": 1.8
+   },
+   "side": 1,
+   "signal": true,
+   "real": true,
+   "expected": 0.5,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "NSW 5.75% October 2038",
+   "state": "NSW",
+   "years": 11.8,
+   "yield": 5.53,
+   "gaps": {
+    "ns": 8.5,
+    "sv": 6.6,
+    "spline": 3.6,
+    "near": -1.5
+   },
+   "side": 1,
+   "signal": true,
+   "real": false,
+   "expected": 1.0,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "NSW 2.25% November 2040",
+   "state": "NSW",
+   "years": 13.9,
+   "yield": 5.7,
+   "gaps": {
+    "ns": 0.2,
+    "sv": -0.8,
+    "spline": -2.2,
+    "near": -0.1
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": 0.2,
+   "worth": false,
+   "same_way": 90,
+   "working": false
+  },
+  {
+   "bond": "NSW 2.25% May 2041",
+   "state": "NSW",
+   "years": 14.4,
+   "yield": 5.72,
+   "gaps": {
+    "ns": -1.0,
+    "sv": -1.7,
+    "spline": -1.1,
+    "near": 0.5
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": 0.2,
+   "worth": false,
+   "same_way": 79,
+   "working": true
+  },
+  {
+   "bond": "NSW 2.25% May 2042",
+   "state": "NSW",
+   "years": 15.4,
+   "yield": 5.73,
+   "gaps": {
+    "ns": -6.5,
+    "sv": -6.4,
+    "spline": 1.4,
+    "near": -6.1
+   },
+   "side": -1,
+   "signal": true,
+   "real": false,
+   "expected": 1.0,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "NT 2.00% May 2029",
+   "state": "NT",
+   "years": 2.4,
+   "yield": 4.67,
+   "gaps": {
+    "ns": -0.9,
+    "sv": -1.1,
+    "spline": -2.5,
+    "near": -4.2
+   },
+   "side": -1,
+   "signal": false,
+   "real": true,
+   "expected": 0.5,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "NT 3.50% May 2030",
+   "state": "NT",
+   "years": 3.4,
+   "yield": 4.69,
+   "gaps": {
+    "ns": -1.8,
+    "sv": -1.0,
+    "spline": -0.8,
+    "near": -2.8
+   },
+   "side": -1,
+   "signal": false,
+   "real": true,
+   "expected": 0.4,
+   "worth": false,
+   "same_way": 31,
+   "working": true
+  },
+  {
+   "bond": "NT 2.00% April 2031",
+   "state": "NT",
+   "years": 4.3,
+   "yield": 4.79,
+   "gaps": {
+    "ns": -0.2,
+    "sv": 1.3,
+    "spline": 2.4,
+    "near": 3.1
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.4,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "NT 2.50% May 2032",
+   "state": "NT",
+   "years": 5.4,
+   "yield": 4.9,
+   "gaps": {
+    "ns": -2.6,
+    "sv": -1.1,
+    "spline": -0.2,
+    "near": -1.2
+   },
+   "side": -1,
+   "signal": false,
+   "real": true,
+   "expected": 0.3,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "NT 3.75% April 2033",
+   "state": "NT",
+   "years": 6.3,
+   "yield": 5.03,
+   "gaps": {
+    "ns": -0.9,
+    "sv": 0.1,
+    "spline": 0.2,
+    "near": 0.3
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": -0.0,
+   "worth": false,
+   "same_way": 71,
+   "working": true
+  },
+  {
+   "bond": "NT 5.25% March 2034",
+   "state": "NT",
+   "years": 7.3,
+   "yield": 5.16,
+   "gaps": {
+    "ns": 0.8,
+    "sv": 1.0,
+    "spline": 0.2,
+    "near": -0.6
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.1,
+   "worth": false,
+   "same_way": 9,
+   "working": true
+  },
+  {
+   "bond": "NT 4.50% March 2035",
+   "state": "NT",
+   "years": 8.3,
+   "yield": 5.32,
+   "gaps": {
+    "ns": 2.5,
+    "sv": 1.7,
+    "spline": 0.7,
+    "near": 2.4
+   },
+   "side": 1,
+   "signal": false,
+   "real": true,
+   "expected": 0.4,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "NT 5.50% March 2036",
+   "state": "NT",
+   "years": 9.3,
+   "yield": 5.41,
+   "gaps": {
+    "ns": 1.2,
+    "sv": -0.5,
+    "spline": -1.2,
+    "near": -1.5
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": 0.1,
+   "worth": false,
+   "same_way": 80,
+   "working": true
+  },
+  {
+   "bond": "NT 5.75% April 2037",
+   "state": "NT",
+   "years": 10.3,
+   "yield": 5.54,
+   "gaps": {
+    "ns": 2.1,
+    "sv": -0.2,
+    "spline": -0.2,
+    "near": 0.8
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": -0.1,
+   "worth": false,
+   "same_way": 29,
+   "working": true
+  },
+  {
+   "bond": "NT 5.25% May 2038",
+   "state": "NT",
+   "years": 11.4,
+   "yield": 5.63,
+   "gaps": {
+    "ns": -0.7,
+    "sv": -3.2,
+    "spline": -2.7,
+    "near": -2.8
+   },
+   "side": -1,
+   "signal": true,
+   "real": true,
+   "expected": 0.6,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "NT 6.00% April 2039",
+   "state": "NT",
+   "years": 12.3,
+   "yield": 5.75,
+   "gaps": {
+    "ns": 4.4,
+    "sv": 2.5,
+    "spline": 3.2,
+    "near": 3.6
+   },
+   "side": 1,
+   "signal": true,
+   "real": true,
+   "expected": 0.8,
+   "worth": false,
+   "same_way": 95,
+   "working": false
+  },
+  {
+   "bond": "QLD 2.50% March 2029",
+   "state": "QLD",
+   "years": 2.2,
+   "yield": 4.58,
+   "gaps": {
+    "ns": -1.8,
+    "sv": -3.6,
+    "spline": -5.4,
+    "near": -5.8
+   },
+   "side": -1,
+   "signal": true,
+   "real": true,
+   "expected": 1.0,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "QLD 3.25% August 2029",
+   "state": "QLD",
+   "years": 2.7,
+   "yield": 4.61,
+   "gaps": {
+    "ns": 4.2,
+    "sv": 1.0,
+    "spline": -2.1,
+    "near": 2.4
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.3,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "QLD 3.50% August 2030",
+   "state": "QLD",
+   "years": 3.7,
+   "yield": 4.63,
+   "gaps": {
+    "ns": 4.1,
+    "sv": 1.2,
+    "spline": -1.0,
+    "near": -1.0
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.2,
+   "worth": false,
+   "same_way": 95,
+   "working": false
+  },
+  {
+   "bond": "QLD 1.25% March 2031",
+   "state": "QLD",
+   "years": 4.2,
+   "yield": 4.68,
+   "gaps": {
+    "ns": 3.8,
+    "sv": 1.9,
+    "spline": 1.0,
+    "near": -0.6
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.4,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "QLD 1.75% August 2031",
+   "state": "QLD",
+   "years": 4.7,
+   "yield": 4.73,
+   "gaps": {
+    "ns": 2.6,
+    "sv": 1.7,
+    "spline": 2.0,
+    "near": -1.6
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.3,
+   "worth": false,
+   "same_way": 81,
+   "working": true
+  },
+  {
+   "bond": "QLD 1.50% March 2032",
+   "state": "QLD",
+   "years": 5.2,
+   "yield": 4.8,
+   "gaps": {
+    "ns": 1.7,
+    "sv": 1.9,
+    "spline": 3.1,
+    "near": 0.9
+   },
+   "side": 1,
+   "signal": false,
+   "real": true,
+   "expected": 0.4,
+   "worth": false,
+   "same_way": 57,
+   "working": true
+  },
+  {
+   "bond": "QLD 1.50% August 2032",
+   "state": "QLD",
+   "years": 5.7,
+   "yield": 4.86,
+   "gaps": {
+    "ns": 0.7,
+    "sv": 1.8,
+    "spline": 3.4,
+    "near": 4.8
+   },
+   "side": 1,
+   "signal": false,
+   "real": true,
+   "expected": 0.6,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "QLD 4.50% March 2033",
+   "state": "QLD",
+   "years": 6.2,
+   "yield": 4.86,
+   "gaps": {
+    "ns": -6.1,
+    "sv": -4.5,
+    "spline": -3.1,
+    "near": -0.5
+   },
+   "side": -1,
+   "signal": true,
+   "real": true,
+   "expected": 0.8,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "QLD 6.50% March 2033",
+   "state": "QLD",
+   "years": 6.2,
+   "yield": 4.84,
+   "gaps": {
+    "ns": -7.0,
+    "sv": -5.5,
+    "spline": -4.1,
+    "near": -3.7
+   },
+   "side": -1,
+   "signal": true,
+   "real": true,
+   "expected": 1.2,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "QLD 2.00% August 2033",
+   "state": "QLD",
+   "years": 6.7,
+   "yield": 5.0,
+   "gaps": {
+    "ns": -0.4,
+    "sv": 1.6,
+    "spline": 2.7,
+    "near": 8.8
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.7,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "QLD 4.75% February 2034",
+   "state": "QLD",
+   "years": 7.1,
+   "yield": 4.99,
+   "gaps": {
+    "ns": -5.1,
+    "sv": -3.0,
+    "spline": -2.4,
+    "near": -5.9
+   },
+   "side": -1,
+   "signal": true,
+   "real": true,
+   "expected": 1.0,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "QLD 1.75% July 2034",
+   "state": "QLD",
+   "years": 7.6,
+   "yield": 5.13,
+   "gaps": {
+    "ns": -1.1,
+    "sv": 1.1,
+    "spline": 1.1,
+    "near": 6.2
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.4,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "QLD 4.50% August 2035",
+   "state": "QLD",
+   "years": 8.7,
+   "yield": 5.23,
+   "gaps": {
+    "ns": -1.1,
+    "sv": 0.4,
+    "spline": -0.7,
+    "near": -1.4
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": -0.2,
+   "worth": false,
+   "same_way": 48,
+   "working": true
+  },
+  {
+   "bond": "QLD 5.25% July 2036",
+   "state": "QLD",
+   "years": 9.6,
+   "yield": 5.33,
+   "gaps": {
+    "ns": -0.3,
+    "sv": 0.4,
+    "spline": -1.2,
+    "near": -2.2
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": -0.2,
+   "worth": false,
+   "same_way": 64,
+   "working": true
+  },
+  {
+   "bond": "QLD 5.00% July 2037",
+   "state": "QLD",
+   "years": 10.6,
+   "yield": 5.45,
+   "gaps": {
+    "ns": 2.7,
+    "sv": 2.4,
+    "spline": 0.5,
+    "near": 0.7
+   },
+   "side": 1,
+   "signal": true,
+   "real": true,
+   "expected": 0.4,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "QLD 2.25% April 2040",
+   "state": "QLD",
+   "years": 13.3,
+   "yield": 5.77,
+   "gaps": {
+    "ns": 6.9,
+    "sv": 3.9,
+    "spline": 3.3,
+    "near": 7.9
+   },
+   "side": 1,
+   "signal": true,
+   "real": true,
+   "expected": 1.3,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "QLD 2.25% November 2041",
+   "state": "QLD",
+   "years": 14.9,
+   "yield": 5.79,
+   "gaps": {
+    "ns": -0.0,
+    "sv": -3.8,
+    "spline": -3.0,
+    "near": -7.2
+   },
+   "side": -1,
+   "signal": true,
+   "real": true,
+   "expected": 0.8,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "QLD 4.20% February 2047",
+   "state": "QLD",
+   "years": 20.2,
+   "yield": 5.92,
+   "gaps": {
+    "ns": 0.1,
+    "sv": -1.4,
+    "spline": 0.6,
+    "near": -13.2
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": 0.8,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "SA 4.00% May 2029",
+   "state": "SA",
+   "years": 2.4,
+   "yield": 4.61,
+   "gaps": {
+    "ns": 2.8,
+    "sv": 0.2,
+    "spline": -2.1,
+    "near": -4.9
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": -0.2,
+   "worth": false,
+   "same_way": 22,
+   "working": true
+  },
+  {
+   "bond": "SA 2.75% May 2030",
+   "state": "SA",
+   "years": 3.4,
+   "yield": 4.6,
+   "gaps": {
+    "ns": 1.6,
+    "sv": -0.2,
+    "spline": -0.6,
+    "near": -4.4
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": 0.2,
+   "worth": false,
+   "same_way": 99,
+   "working": false
+  },
+  {
+   "bond": "SA 4.50% May 2031",
+   "state": "SA",
+   "years": 4.4,
+   "yield": 4.68,
+   "gaps": {
+    "ns": 0.2,
+    "sv": 0.5,
+    "spline": 1.5,
+    "near": -0.6
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.1,
+   "worth": false,
+   "same_way": 12,
+   "working": true
+  },
+  {
+   "bond": "SA 1.75% May 2032",
+   "state": "SA",
+   "years": 5.4,
+   "yield": 4.8,
+   "gaps": {
+    "ns": -2.1,
+    "sv": -0.2,
+    "spline": 1.0,
+    "near": 3.3
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": -0.1,
+   "worth": false,
+   "same_way": 68,
+   "working": true
+  },
+  {
+   "bond": "SA 1.75% May 2034",
+   "state": "SA",
+   "years": 7.4,
+   "yield": 5.07,
+   "gaps": {
+    "ns": -2.9,
+    "sv": -0.7,
+    "spline": -1.7,
+    "near": 3.1
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": 0.1,
+   "worth": false,
+   "same_way": 45,
+   "working": true
+  },
+  {
+   "bond": "SA 2.00% May 2036",
+   "state": "SA",
+   "years": 9.4,
+   "yield": 5.33,
+   "gaps": {
+    "ns": -0.9,
+    "sv": -0.4,
+    "spline": -0.8,
+    "near": 4.3
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": -0.1,
+   "worth": false,
+   "same_way": 98,
+   "working": false
+  },
+  {
+   "bond": "SA 4.75% May 2038",
+   "state": "SA",
+   "years": 11.4,
+   "yield": 5.48,
+   "gaps": {
+    "ns": 2.4,
+    "sv": 1.6,
+    "spline": 2.4,
+    "near": -2.3
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.2,
+   "worth": false,
+   "same_way": 85,
+   "working": true
+  },
+  {
+   "bond": "TAS 2.00% January 2030",
+   "state": "TAS",
+   "years": 3.1,
+   "yield": 4.68,
+   "gaps": {
+    "ns": 3.5,
+    "sv": 1.1,
+    "spline": -1.5,
+    "near": -5.1
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": -0.1,
+   "worth": false,
+   "same_way": 60,
+   "working": true
+  },
+  {
+   "bond": "TAS 4.75% January 2031",
+   "state": "TAS",
+   "years": 4.1,
+   "yield": 4.76,
+   "gaps": {
+    "ns": 1.2,
+    "sv": 0.6,
+    "spline": 0.8,
+    "near": 0.1
+   },
+   "side": 1,
+   "signal": false,
+   "real": true,
+   "expected": 0.2,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "TAS 2.25% January 2032",
+   "state": "TAS",
+   "years": 5.1,
+   "yield": 4.87,
+   "gaps": {
+    "ns": -3.1,
+    "sv": -2.2,
+    "spline": -0.5,
+    "near": -0.4
+   },
+   "side": -1,
+   "signal": true,
+   "real": true,
+   "expected": 0.4,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "TAS 2.50% January 2033",
+   "state": "TAS",
+   "years": 6.1,
+   "yield": 5.03,
+   "gaps": {
+    "ns": -2.2,
+    "sv": -0.8,
+    "spline": 0.7,
+    "near": 0.9
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": 0.1,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "TAS 4.00% January 2034",
+   "state": "TAS",
+   "years": 7.1,
+   "yield": 5.18,
+   "gaps": {
+    "ns": 0.1,
+    "sv": 1.3,
+    "spline": 1.7,
+    "near": 1.4
+   },
+   "side": 1,
+   "signal": false,
+   "real": true,
+   "expected": 0.3,
+   "worth": false,
+   "same_way": 63,
+   "working": true
+  },
+  {
+   "bond": "TAS 4.75% January 2035",
+   "state": "TAS",
+   "years": 8.1,
+   "yield": 5.29,
+   "gaps": {
+    "ns": -0.6,
+    "sv": 0.2,
+    "spline": -0.3,
+    "near": -1.8
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": -0.1,
+   "worth": false,
+   "same_way": 37,
+   "working": true
+  },
+  {
+   "bond": "TAS 1.75% January 2036",
+   "state": "TAS",
+   "years": 9.1,
+   "yield": 5.44,
+   "gaps": {
+    "ns": -2.0,
+    "sv": -2.0,
+    "spline": -2.7,
+    "near": 3.2
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": 0.2,
+   "worth": false,
+   "same_way": 49,
+   "working": true
+  },
+  {
+   "bond": "TAS 5.25% January 2036",
+   "state": "TAS",
+   "years": 9.1,
+   "yield": 5.4,
+   "gaps": {
+    "ns": 0.5,
+    "sv": 0.6,
+    "spline": -0.0,
+    "near": -2.9
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": -0.1,
+   "worth": false,
+   "same_way": 79,
+   "working": true
+  },
+  {
+   "bond": "TAS 5.50% January 2037",
+   "state": "TAS",
+   "years": 10.1,
+   "yield": 5.51,
+   "gaps": {
+    "ns": 2.6,
+    "sv": 1.9,
+    "spline": 1.4,
+    "near": -1.4
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.3,
+   "worth": false,
+   "same_way": 98,
+   "working": false
+  },
+  {
+   "bond": "TAS 2.35% August 2041",
+   "state": "TAS",
+   "years": 14.7,
+   "yield": 5.87,
+   "gaps": {
+    "ns": 1.6,
+    "sv": -0.4,
+    "spline": 0.3,
+    "near": 3.0
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": -0.3,
+   "worth": false,
+   "same_way": 99,
+   "working": false
+  },
+  {
+   "bond": "VIC 2.50% October 2029",
+   "state": "VIC",
+   "years": 2.9,
+   "yield": 4.61,
+   "gaps": {
+    "ns": 4.1,
+    "sv": -0.5,
+    "spline": -2.2,
+    "near": -3.5
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": 0.1,
+   "worth": false,
+   "same_way": 30,
+   "working": true
+  },
+  {
+   "bond": "VIC 1.50% November 2030",
+   "state": "VIC",
+   "years": 3.9,
+   "yield": 4.66,
+   "gaps": {
+    "ns": 4.6,
+    "sv": 0.3,
+    "spline": -0.3,
+    "near": -1.3
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.2,
+   "worth": false,
+   "same_way": 31,
+   "working": true
+  },
+  {
+   "bond": "VIC 1.50% September 2031",
+   "state": "VIC",
+   "years": 4.7,
+   "yield": 4.74,
+   "gaps": {
+    "ns": 2.5,
+    "sv": 0.7,
+    "spline": 1.3,
+    "near": 1.9
+   },
+   "side": 1,
+   "signal": false,
+   "real": true,
+   "expected": 0.4,
+   "worth": false,
+   "same_way": 69,
+   "working": true
+  },
+  {
+   "bond": "VIC 4.25% December 2032",
+   "state": "VIC",
+   "years": 6.0,
+   "yield": 4.87,
+   "gaps": {
+    "ns": -3.2,
+    "sv": -1.3,
+    "spline": -0.7,
+    "near": -3.2
+   },
+   "side": -1,
+   "signal": false,
+   "real": true,
+   "expected": 0.5,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "VIC 2.25% September 2033",
+   "state": "VIC",
+   "years": 6.7,
+   "yield": 5.01,
+   "gaps": {
+    "ns": -2.4,
+    "sv": 1.0,
+    "spline": 0.9,
+    "near": 2.2
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.1,
+   "worth": false,
+   "same_way": 37,
+   "working": true
+  },
+  {
+   "bond": "VIC 2.25% November 2034",
+   "state": "VIC",
+   "years": 7.9,
+   "yield": 5.17,
+   "gaps": {
+    "ns": -4.0,
+    "sv": 0.3,
+    "spline": -0.4,
+    "near": 0.5
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": -0.2,
+   "worth": false,
+   "same_way": 57,
+   "working": true
+  },
+  {
+   "bond": "VIC 2.00% September 2035",
+   "state": "VIC",
+   "years": 8.8,
+   "yield": 5.29,
+   "gaps": {
+    "ns": -4.3,
+    "sv": -0.2,
+    "spline": -0.5,
+    "near": 3.0
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": 0.1,
+   "worth": false,
+   "same_way": 69,
+   "working": true
+  },
+  {
+   "bond": "VIC 4.75% September 2036",
+   "state": "VIC",
+   "years": 9.7,
+   "yield": 5.34,
+   "gaps": {
+    "ns": -5.6,
+    "sv": -2.7,
+    "spline": -2.1,
+    "near": -6.4
+   },
+   "side": -1,
+   "signal": true,
+   "real": true,
+   "expected": 1.0,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "VIC 2.00% November 2037",
+   "state": "VIC",
+   "years": 10.9,
+   "yield": 5.54,
+   "gaps": {
+    "ns": -4.4,
+    "sv": -3.0,
+    "spline": -2.0,
+    "near": 5.6
+   },
+   "side": -1,
+   "signal": true,
+   "real": false,
+   "expected": 0.2,
+   "worth": false,
+   "same_way": 41,
+   "working": true
+  },
+  {
+   "bond": "VIC 5.25% September 2038",
+   "state": "VIC",
+   "years": 11.7,
+   "yield": 5.57,
+   "gaps": {
+    "ns": -0.1,
+    "sv": 0.3,
+    "spline": 1.1,
+    "near": -3.0
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": -0.1,
+   "worth": false,
+   "same_way": 54,
+   "working": true
+  },
+  {
+   "bond": "VIC 5.50% September 2039",
+   "state": "VIC",
+   "years": 12.7,
+   "yield": 5.68,
+   "gaps": {
+    "ns": 3.7,
+    "sv": 2.9,
+    "spline": 3.3,
+    "near": -0.9
+   },
+   "side": 1,
+   "signal": true,
+   "real": false,
+   "expected": 0.5,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "VIC 5.00% November 2040",
+   "state": "VIC",
+   "years": 13.9,
+   "yield": 5.8,
+   "gaps": {
+    "ns": 7.2,
+    "sv": 5.1,
+    "spline": 4.9,
+    "near": -0.9
+   },
+   "side": 1,
+   "signal": true,
+   "real": false,
+   "expected": 1.0,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "VIC 2.25% November 2040",
+   "state": "VIC",
+   "years": 13.9,
+   "yield": 5.81,
+   "gaps": {
+    "ns": -0.5,
+    "sv": -3.3,
+    "spline": -3.6,
+    "near": 0.6
+   },
+   "side": -1,
+   "signal": true,
+   "real": false,
+   "expected": 0.4,
+   "worth": false,
+   "same_way": 77,
+   "working": true
+  },
+  {
+   "bond": "VIC 2.25% November 2041",
+   "state": "VIC",
+   "years": 14.9,
+   "yield": 5.9,
+   "gaps": {
+    "ns": 2.6,
+    "sv": -0.9,
+    "spline": -1.7,
+    "near": 3.5
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": -0.2,
+   "worth": false,
+   "same_way": 67,
+   "working": true
+  },
+  {
+   "bond": "VIC 6.00% September 2042",
+   "state": "VIC",
+   "years": 15.7,
+   "yield": 5.89,
+   "gaps": {
+    "ns": 9.5,
+    "sv": 6.6,
+    "spline": 6.1,
+    "near": -1.9
+   },
+   "side": 1,
+   "signal": true,
+   "real": false,
+   "expected": 1.2,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "VIC 2.25% November 2042",
+   "state": "VIC",
+   "years": 15.9,
+   "yield": 5.91,
+   "gaps": {
+    "ns": -1.7,
+    "sv": -5.6,
+    "spline": -6.3,
+    "near": 0.7
+   },
+   "side": -1,
+   "signal": true,
+   "real": false,
+   "expected": 0.8,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "VIC 5.25% September 2044",
+   "state": "VIC",
+   "years": 17.7,
+   "yield": 5.92,
+   "gaps": {
+    "ns": 2.5,
+    "sv": -0.2,
+    "spline": -0.1,
+    "near": -5.1
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": 0.2,
+   "worth": false,
+   "same_way": 98,
+   "working": false
+  },
+  {
+   "bond": "VIC 4.00% November 2047",
+   "state": "VIC",
+   "years": 20.9,
+   "yield": 6.03,
+   "gaps": {
+    "ns": 0.1,
+    "sv": 0.5,
+    "spline": 1.5,
+    "near": 1.9
+   },
+   "side": 1,
+   "signal": false,
+   "real": true,
+   "expected": 0.2,
+   "worth": false,
+   "same_way": 21,
+   "working": true
+  },
+  {
+   "bond": "WA 2.75% July 2029",
+   "state": "WA",
+   "years": 2.6,
+   "yield": 4.58,
+   "gaps": {
+    "ns": -1.3,
+    "sv": -1.6,
+    "spline": -2.2,
+    "near": -4.9
+   },
+   "side": -1,
+   "signal": false,
+   "real": true,
+   "expected": 0.6,
+   "worth": false,
+   "same_way": 44,
+   "working": true
+  },
+  {
+   "bond": "WA 1.50% October 2030",
+   "state": "WA",
+   "years": 3.8,
+   "yield": 4.6,
+   "gaps": {
+    "ns": -1.0,
+    "sv": -0.1,
+    "spline": 0.3,
+    "near": -2.0
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": 0.2,
+   "worth": false,
+   "same_way": 87,
+   "working": true
+  },
+  {
+   "bond": "WA 1.75% October 2031",
+   "state": "WA",
+   "years": 4.8,
+   "yield": 4.67,
+   "gaps": {
+    "ns": -1.0,
+    "sv": 0.3,
+    "spline": 0.7,
+    "near": -0.1
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.0,
+   "worth": false,
+   "same_way": 47,
+   "working": true
+  },
+  {
+   "bond": "WA 4.50% July 2032",
+   "state": "WA",
+   "years": 5.6,
+   "yield": 4.75,
+   "gaps": {
+    "ns": 0.6,
+    "sv": 1.8,
+    "spline": 1.7,
+    "near": 1.2
+   },
+   "side": 1,
+   "signal": false,
+   "real": true,
+   "expected": 0.3,
+   "worth": false,
+   "same_way": 35,
+   "working": true
+  },
+  {
+   "bond": "WA 4.25% July 2033",
+   "state": "WA",
+   "years": 6.6,
+   "yield": 4.85,
+   "gaps": {
+    "ns": -0.2,
+    "sv": 0.3,
+    "spline": -0.6,
+    "near": -1.8
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": -0.1,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "WA 2.00% October 2034",
+   "state": "WA",
+   "years": 7.9,
+   "yield": 5.02,
+   "gaps": {
+    "ns": 1.0,
+    "sv": 0.2,
+    "spline": -1.0,
+    "near": 4.3
+   },
+   "side": 1,
+   "signal": false,
+   "real": false,
+   "expected": 0.3,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  },
+  {
+   "bond": "WA 4.75% October 2035",
+   "state": "WA",
+   "years": 8.9,
+   "yield": 5.08,
+   "gaps": {
+    "ns": -0.9,
+    "sv": -2.7,
+    "spline": -2.8,
+    "near": -2.5
+   },
+   "side": -1,
+   "signal": true,
+   "real": true,
+   "expected": 0.5,
+   "worth": false,
+   "same_way": 99,
+   "working": false
+  },
+  {
+   "bond": "WA 5.50% October 2036",
+   "state": "WA",
+   "years": 9.9,
+   "yield": 5.19,
+   "gaps": {
+    "ns": 1.3,
+    "sv": -1.1,
+    "spline": 0.1,
+    "near": 0.7
+   },
+   "side": -1,
+   "signal": false,
+   "real": false,
+   "expected": -0.1,
+   "worth": false,
+   "same_way": 49,
+   "working": true
+  },
+  {
+   "bond": "WA 5.75% October 2039",
+   "state": "WA",
+   "years": 12.9,
+   "yield": 5.47,
+   "gaps": {
+    "ns": 5.0,
+    "sv": 3.7,
+    "spline": 6.0,
+    "near": 2.1
+   },
+   "side": 1,
+   "signal": true,
+   "real": true,
+   "expected": 1.0,
+   "worth": false,
+   "same_way": 100,
+   "working": false
+  }
+ ]
+}

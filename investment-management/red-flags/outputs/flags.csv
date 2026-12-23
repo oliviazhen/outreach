@@ -1,0 +1,17 @@
+flag,family,name,measure,early_months,early,early_t,late_months,late,late_t,last_ten_years,good_months_%,worst_12m,worked_early,worked_late
+oaccruals_at,Earnings quality,Profit not backed by cash,Accruals relative to assets,204,0.315,1.905,216,0.314,2.176,0.636,58.796,-13.895,False,True
+taccruals_at,Earnings quality,Large total accruals,Total accruals relative to assets,204,0.189,1.253,216,-0.199,-1.297,-0.034,49.074,-28.777,False,False
+cowc_gr1a,Earnings quality,Cash tied up in the business,Growth in working capital,204,0.097,0.791,216,0.242,2.294,0.343,54.63,-8.469,False,True
+ocf_at,Earnings quality,Weak cash flow,Operating cash flow relative to assets,204,0.006,0.039,216,0.315,2.085,0.403,56.944,-16.939,False,True
+inv_gr1,Unsold and unpaid,Stock piling up,Growth in inventory,204,0.103,0.726,216,0.456,2.446,0.604,59.722,-12.63,False,True
+dsale_dinv,Unsold and unpaid,Stock growing faster than sales,Sales growth minus inventory growth,194,-0.062,-0.349,216,0.455,3.055,0.539,62.037,-17.207,False,True
+dsale_drec,Unsold and unpaid,Unpaid bills growing faster than sales,Sales growth minus receivables growth,194,0.034,0.195,216,0.014,0.1,0.21,45.833,-19.591,False,False
+chcsho_12m,Raising money,Issuing new shares,Growth in shares on issue,204,0.352,2.594,216,0.42,2.34,0.336,61.111,-12.757,True,True
+dbnetis_at,Raising money,Borrowing more,Net new debt relative to assets,204,0.399,2.67,216,0.271,2.339,0.225,52.778,-11.163,True,True
+debt_gr3,Raising money,Debt growing for years,Three-year growth in debt,182,0.239,1.608,216,0.342,1.551,0.242,54.63,-30.324,False,False
+at_gr1,Rapid growth,Assets growing fast,Growth in total assets,204,0.205,1.233,216,0.067,0.287,-0.118,50.463,-32.863,False,False
+capx_gr1,Rapid growth,Spending growing fast,Growth in capital spending,146,0.337,1.757,216,0.387,1.982,0.597,54.63,-21.979,False,False
+noa_at,Rapid growth,Bloated balance sheet,Net operating assets relative to total assets,204,0.41,2.226,216,0.378,2.112,0.315,53.704,-15.455,True,True
+o_score,Financial health,High risk of failure,Ohlson's bankruptcy score,204,0.066,0.367,216,0.353,1.974,0.369,55.093,-15.854,False,False
+z_score,Financial health,Weak balance sheet,Altman's Z-score,204,-0.02,-0.11,216,0.202,0.816,0.126,50.0,-31.862,False,False
+f_score,Financial health,Weakening fundamentals,Piotroski's nine-point score,67,-0.536,-1.037,216,0.311,1.326,0.13,55.093,-34.518,False,False

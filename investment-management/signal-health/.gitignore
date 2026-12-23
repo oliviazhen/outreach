@@ -1,0 +1,5 @@
+data_raw/*.parquet
+data_raw/SignalDoc.csv
+__pycache__/
+.pytest_cache/
+.DS_Store

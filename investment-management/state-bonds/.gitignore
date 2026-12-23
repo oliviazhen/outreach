@@ -1,0 +1,5 @@
+data_raw/*.xlsx
+data_clean/
+__pycache__/
+.pytest_cache/
+.DS_Store

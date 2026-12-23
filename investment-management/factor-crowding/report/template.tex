@@ -1,0 +1,160 @@
+\documentclass[sigconf,nonacm,screen]{acmart}
+\usepackage{booktabs}
+\usepackage{balance}
+\captionsetup{font=small,labelfont=normalfont,textfont=normalfont}
+\captionsetup[table]{skip=5pt}
+\captionsetup[figure]{skip=6pt}
+\settopmatter{printacmref=false,printfolios=true}
+\graphicspath{{./}}
+
+\begin{document}
+
+\title{Moving Together: Does Co-Movement among Equity Signals Warn of Losses in Australia?}
+
+\author{Olivia Zhen}
+\affiliation{%
+  \institution{University of Sydney}
+  \city{Sydney}
+  \country{Australia}}
+
+\begin{abstract}
+When many investors hold similar positions, the positions tend to move together, and a sudden exit can cause large losses. Rising correlation among related trading signals is therefore often read as a sign of danger. We test this reading in Australian shares. For each of 13 groups of signals we measure the average correlation
+between their daily returns over the previous six months, and compare it with the group's own history. Between 2008 and 2025, returns in the six months after unusually tight co-movement were no lower than at other times, and the frequency of very poor outcomes was almost the same. Co-movement did predict higher volatility
+($t=@@vt@@$), and continued to do so after allowing for the volatility already observed. In this market, tight co-movement has been a warning of a rougher ride and not of a loss. The finding is consistent with the view that crowding did not cause the weak performance of quantitative strategies between 2018 and 2020.
+\end{abstract}
+
+\keywords{crowding, factor correlation, quantitative equity, volatility, Australian shares}
+
+\maketitle
+
+\section{Introduction}
+
+Quantitative investors who use similar data and similar methods can end up holding similar shares. In August 2007 several large funds lost heavily within a few days, and \citet{khandani2011what} attribute the losses to one or more of them selling positions that others also held. Since then, investors have looked for signs that a strategy has become crowded.
+
+One such sign is co-movement. If the same investors buy and sell a group of shares together, those shares will move together for reasons unrelated to the companies. \citet{lou2022comomentum} use this idea to measure activity in momentum strategies and find that momentum is more likely to reverse when it is high.
+
+The question returned after the period from 2018 to 2020 that is often called the quant winter, when many quantitative strategies performed poorly at once. \citet{walsh2025lessons} examines the correlations between factors in that period and concludes that they do not point to crowding, and that the weakness came mainly from value. This paper asks the more general
+question over three decades of Australian data. When a group of related signals has been moving together unusually tightly, what tends to happen next?
+
+We find no evidence that returns are lower. We find clear evidence that they are more volatile. The two are easily confused, since both make a strategy uncomfortable to hold, but they call for different responses.
+
+\section{Related Work}
+
+\citet{lou2022comomentum} measure the correlation among shares that a momentum strategy would trade. For momentum, high values are followed by lower returns, while for value they find the opposite, because value has an anchor in company fundamentals that tells investors when a trade has gone far enough. Their evidence is mainly from the United States.
+\citet{jensen2023replication} construct the signals used here for @@countries@@ countries and show that most behave similarly across markets, but do not study co-movement as a warning.
+
+Another literature considers whether signals weaken for other reasons. \citet{mclean2016does} find that returns fall after publication and that correlations between published signals rise, which is consistent with investors acting on the same research. \citet{gama2014survey} review methods for detecting that a predictive relationship has changed. A useful warning has to
+arrive before the change, and it should be judged against the false alarms it produces.
+
+\section{Data}
+
+We use the Global Factor Data of \citet{jensen2023replication} for Australia. Each of @@nsig@@ signals ranks all listed shares each month on one characteristic, such as the ratio of book value to price, and records the return of the third of shares expected to do well minus that of the third expected to do badly. Shares are weighted by size, with a limit on the largest. Returns are in US dollars, but because each
+is a difference between two Australian portfolios, currency has little effect. We require at least ten shares on each side.
+
+The data assign the signals to 13 groups with similar behaviour, such as value, momentum and quality. We use daily returns to measure co-movement and monthly returns to measure what follows. The years before 1996 are used to build a history, so results begin in January 1996 and end in December 2025.
+
+\section{Method}
+
+Let $\rho_{g,t}$ be the average correlation between the daily returns of all pairs of signals in group $g$ over the 126 trading days to the end of month $t$. Groups differ in how closely related their signals are, so we compare each with its own past,
+\begin{equation}
+  u_{g,t} = \frac{1}{t} \sum_{s \leq t} \mathbf{1}[\, \rho_{g,s} \leq \rho_{g,t} \,],
+\end{equation}
+which uses no later information. Co-movement is called tight when $u_{g,t} > 0.8$.
+
+The outcome is the group's average monthly return over the next six months. Groups also differ in their long-run returns, so each is measured relative to its own average. In each month we take the difference between groups that are tight and groups that are not, which removes conditions common to all of them. Because six-month outcomes overlap, $t$-statistics use the correction of
+\citet{newey1987simple}.
+
+We also record whether an outcome was very poor, defined as being among the worst tenth for that group, and the volatility of monthly returns over the same six months. We report results for 1996 to 2007 and 2008 to 2025 separately. The definitions were chosen for simplicity, but were written down after a first look at the data, so the comparison between periods is a check on consistency.
+
+\section{Results}
+
+\subsection{Returns}
+
+Table~\ref{tab:main} gives the main result. In the later period, groups with tight co-movement went on to earn @@rl@@\% a month more than the others relative to their own averages, a difference that is not statistically significant ($t=@@rlt@@$). In the earlier period the difference was @@re@@\% ($t=@@ret@@$). In neither period is there a sign of the lower returns that crowding
+would imply.
+
+Averages could hide a greater risk of severe loss. Figure~\ref{fig:results}(a) shows that they do not. In the later period @@bt@@\% of tight months were followed by a very poor outcome, compared with @@bn@@\% of normal months. Within the same month the difference is @@bd@@ percentage points ($t=@@bdt@@$).
+
+\begin{table}[t]
+\caption{Difference between groups with tight co-movement and the others over the next six months, with $t$-statistics in parentheses. Returns and volatility are in per cent a month. The last row allows for the group's current volatility.}
+\label{tab:main}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & 1996--2007 & 2008--2025 \\
+\midrule
+Average return & @@re@@ (@@ret@@) & @@rl@@ (@@rlt@@) \\
+Very poor outcomes (points) & @@be@@ (@@bet@@) & @@bd@@ (@@bdt@@) \\
+Volatility & @@ve@@ (@@vet@@) & @@vl@@ (@@vt@@) \\
+Volatility, given current & @@ge@@ (@@get@@) & @@gl@@ (@@glt@@) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_results.pdf}
+  \caption{What followed loose, normal and tight co-movement between 2008 and 2025. (a) Share of months followed by one of the group's worst six-month returns. (b) Volatility of monthly returns over the next six months.}
+  \Description{Two bar charts. The share of poor outcomes is similar across the three states. Volatility rises with co-movement.}
+  \label{fig:results}
+\end{figure*}
+
+\subsection{Volatility}
+
+Co-movement does predict volatility (Figure~\ref{fig:results}(b)). In the later period monthly returns were @@vl@@ percentage points more volatile after tight co-movement ($t=@@vt@@$). Part of this might arise because volatile markets raise correlations and volatility tends to persist. We therefore estimate, in each month, how much of a group's later volatility is explained by the rank of its co-movement once the rank of
+its current volatility is included. The effect of moving from the lowest to the highest co-movement is @@gl@@ percentage points ($t=@@glt@@$), so co-movement contains information that current volatility does not.
+
+\subsection{Differences between Groups}
+
+The absence of an average effect does not mean that no group is affected. Tight co-movement was followed by weaker returns in quality and by stronger returns in value, investment and momentum. The value result agrees with \citet{lou2022comomentum}, while the momentum result does not. With 13 groups some differences will arise by chance, and we do not interpret them individually.
+
+\subsection{The Quant Winter}
+
+Figure~\ref{fig:case} shows value, the group that \citet{walsh2025lessons} identifies as the main source of weakness. Its co-movement was already high by its own standards in late 2018 and the group did lose money in the following two years. It was higher still at the end of 2020 and in 2021, shortly before one of its strongest periods. An investor who sold value when co-movement was tight would have avoided a loss and
+then missed a larger gain.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_case.pdf}
+  \caption{Co-movement among value signals (top) and their cumulative return since 2016 in per cent (bottom).}
+  \Description{Co-movement rises from 2017 to 2021. Cumulative return falls to 2020 and rises strongly from 2021.}
+  \label{fig:case}
+\end{figure}
+
+\subsection{Sensitivity Analysis}
+
+Table~\ref{tab:robust} varies the definition of tight co-movement and the sample. The difference in returns is positive in every case and is never significant at the 5\% level. A negative effect of economic importance does not appear under any of these choices.
+
+\begin{table}[t]
+\caption{Difference in average return after tight co-movement under alternative choices, in per cent a month, with $t$-statistics in parentheses.}
+\label{tab:robust}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Variant & 1996--2007 & 2008--2025 \\
+\midrule
+@@robust@@\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+
+Why might co-movement not lead to losses? Signals in the same group also move together when investors respond to common news, for example about interest rates, and such movement says little about whether a trade has gone too far. In a market the size of Australia, the shares on each side of a signal may also be dominated by a few industries, so that co-movement reflects the fortunes of mining companies or banks. Our measure cannot
+separate these causes from crowding.
+
+The result has a practical reading. An investor who sees tight co-movement in a group of signals has reason to expect larger swings, and could reduce the size of the position to keep risk constant. The evidence gives no reason to abandon it.
+
+Several limitations apply. Co-movement is an indirect measure of crowding, and data on holdings, borrowing or short sales would be more direct. The signals are published ones, and proprietary signals may behave differently. Returns exclude trading costs. The period from 2008 contains only a few episodes of severe loss, so a test for rare events has limited power, and a six-month window would miss an event as brief as
+that of August 2007.
+
+\section{Conclusion}
+
+Over three decades of Australian data, unusually tight co-movement among related signals was not followed by lower returns or by more frequent severe losses. It was followed by higher volatility, beyond what current volatility would suggest. Co-movement is better used to decide how large a position should be than whether to hold it. Combining it with data on short positions would show whether the exceptions, such as quality, reflect
+crowding of a more direct kind.
+
+\balance
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

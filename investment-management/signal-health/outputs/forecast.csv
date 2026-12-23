@@ -1,0 +1,4 @@
+model,typical error,squared error
+average only,0.2544,0.1072
+original return,0.2176,0.0826
+original return and checks,0.2226,0.0869

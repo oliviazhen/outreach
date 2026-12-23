@@ -1,0 +1,161 @@
+\documentclass[sigconf,nonacm,screen]{acmart}
+\usepackage{booktabs}
+\usepackage{balance}
+\captionsetup{font=small,labelfont=normalfont,textfont=normalfont}
+\captionsetup[table]{skip=5pt}
+\captionsetup[figure]{skip=6pt}
+\settopmatter{printacmref=false,printfolios=true}
+\graphicspath{{./}}
+
+\begin{document}
+
+\title{Which Published Signals Can Be Trusted? Strength, Cost and Persistence at the Date of Publication}
+
+\author{Olivia Zhen}
+\affiliation{%
+  \institution{University of Sydney}
+  \city{Sydney}
+  \country{Australia}}
+
+\begin{abstract}
+Many published stock return signals weaken after publication, but some do not. We ask whether information available on the day a signal is published can tell the two apart. Using monthly returns for @@n@@ signals from the academic literature, we compute three checks at the publication date: whether the
+original result is statistically strong, whether the return exceeds an assumed trading cost, and whether the signal kept working between the end of the original sample and publication. The average signal earns @@orig@@\% a month in its original sample and @@after@@\% afterwards. Signals passing all three
+checks earn @@g3@@\% after publication and the remainder @@grest@@\%. Statistical strength is the most useful check for avoiding failure: @@lose_f@@\% of signals that fail it lose money after publication, compared with @@lose_p@@\% of those that pass. However, the checks add little once the size of the original return is known, and a signal that
+passes them all still loses more than half of its return.
+\end{abstract}
+
+\keywords{return predictability, publication effects, signal decay, transaction costs, backtesting}
+
+\maketitle
+
+\section{Introduction}
+
+An investor reading a paper that documents a new return signal has to decide whether to use it. The evidence in the paper is always favourable, since unfavourable results are seldom published. What the investor needs to know is how the signal will behave from that day onwards.
+
+On average it will behave less well. \citet{mclean2016does} show that returns fall after the end of the original sample and fall further after publication. The average conceals wide variation. Some signals earn as much as they did before, and others earn nothing. This paper asks whether the difference can be anticipated.
+
+We consider three questions that can be answered on the publication date. Is the result strong enough that it is unlikely to be chance? Is it large enough to survive trading costs? Has it continued to work in the years between the end of the original data and publication, which the authors did not use? The same three questions were applied to
+government bond trades in \citet{zhen2026can}. Here they are applied to signals instead of to individual trades, across a much larger set of ideas.
+
+The checks identify better signals on average, but two qualifications matter. They improve the odds without preventing decay, and most of what they contribute is already contained in the size of the original return.
+
+\section{Related Work}
+
+\citet{harvey2016and} argue that, given the number of signals tried, a new one should have a $t$-statistic of at least 3. \citet{chen2022open} reproduce the literature's results and find that most can be replicated, and \citet{jensen2023replication} reach a similar conclusion with a different method and data from many countries. The main concern is therefore
+not that the original results were wrong but that they do not last. \citet{chen2023zeroing} estimate that little of the average signal's return remains after trading costs and publication effects.
+
+The study closest to ours is by \citet{falck2021why}, who explain the decay of equity signals using characteristics known in advance and find that in-sample strength is a weak predictor. We differ in using simple pass or fail rules of the kind an investor might apply, in measuring performance between the original sample and publication as a check in its own right, and in reporting how
+often signals fail outright.
+
+\section{Data}
+
+Returns are from the October 2026 release of the data described by \citet{chen2022open}. Each of 212 signals is represented by a portfolio that buys the shares the original paper predicts will do well and sells those it predicts will do badly, constructed as closely as possible to the original paper. The accompanying documentation gives the years used by the original study, the publication
+year, and how often the portfolio is rebalanced. Returns are monthly, for US shares, and end in December 2025.
+
+We require 60 months of returns both within the original sample and after publication, which leaves @@nall@@ signals. One of these, which is limited to heavily shorted shares, earned @@out@@\% a month after publication. It would raise every average to which it belongs, so we exclude it and report its effect separately. The main sample has @@n@@ signals.
+
+\section{Method}
+
+For signal $s$, let $\bar{r}^{o}_s$ be its average monthly return over the years used in the original study and $t^{o}_s$ the corresponding $t$-statistic. Let $\bar{r}^{w}_s$ be the average return from the end of those years to the end of the publication year, and $\bar{r}^{p}_s$ the average return in all later months. The checks are
+\begin{equation}
+  q_1 = \mathbf{1}[ t^{o}_s \geq 3 ], \;\; q_2 = \mathbf{1}[ \bar{r}^{o}_s - c_s > 0.25 ], \;\; q_3 = \mathbf{1}[ \bar{r}^{w}_s \geq \tfrac{1}{2} \bar{r}^{o}_s ],
+\end{equation}
+with returns in per cent a month. All three use only information available at publication. The threshold in $q_1$ is that of \citet{harvey2016and}.
+
+The cost $c_s$ is an assumption. We suppose that half of each side of the portfolio is replaced at each rebalance and that trading costs 0.20 for every 100 traded. A signal rebalanced monthly then costs 0.40\% a month and one rebalanced annually about 0.03\%. Actual costs vary widely with the shares involved \citep{chen2023zeroing}.
+
+Signals of the same type tend to succeed and fail together. We therefore form confidence intervals by resampling the @@ng@@ types of signal in the data instead of individual signals. We also report results separately for signals published up to 2004 and later. The thresholds are round numbers, but they were written down after a first look at the pooled results, so
+the split is a check on consistency and not a blind test.
+
+\section{Results}
+
+\subsection{Decay after Publication}
+
+The average signal earns @@orig@@\% a month in its original sample, @@wait@@\% between the end of that sample and publication, and @@after@@\% afterwards, which is @@kept@@\% of the original return. Most of the decline is immediate. In the first five years after publication signals keep @@k1@@\% of their original return, and in years 16 to 20
+they keep @@k4@@\% (Figure~\ref{fig:results}(b)). After assumed costs the average signal earns @@net@@\% a month.
+
+\subsection{Individual Checks}
+
+Table~\ref{tab:checks} compares signals that pass and fail each check. Signals with an original $t$-statistic of at least 3 earn @@g_rp@@\% after publication, against @@g_rf@@\% for weaker ones. The difference in outright failure is larger. Among signals that fail the check, @@lose_f@@\% lose money after publication, compared with @@lose_p@@\% of
+those that pass. The cost check gives a similar difference in returns. The persistence check points in the expected direction but its confidence interval includes zero.
+
+\begin{table}[t]
+\caption{Average return after publication, in per cent a month before costs. Brackets give 95\% confidence intervals.}
+\label{tab:checks}
+\small
+\begin{tabular}{@{}lrrrc@{}}
+\toprule
+Check & Pass & Fail & Difference & Interval \\
+\midrule
+Strength & @@g_rp@@ & @@g_rf@@ & @@d_r@@ & @@i_r@@ \\
+Return above cost & @@g_wp@@ & @@g_wf@@ & @@d_w@@ & @@i_w@@ \\
+Persistence & @@g_kp@@ & @@g_kf@@ & @@d_k@@ & @@i_k@@ \\
+\addlinespace
+All three & @@g3@@ & @@grest@@ & @@d3@@ & @@i3@@ \\
+\quad published to 2004 & @@e3@@ & @@erest@@ & @@ed3@@ & @@ei3@@ \\
+\quad published from 2005 & @@l3@@ & @@lrest@@ & @@ld3@@ & @@li3@@ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_results.pdf}
+  \caption{(a) Average return after publication by number of checks passed. (b) Return in each five-year period after publication, as a share of the original return.}
+  \Description{Two charts. Returns after publication rise with the number of checks passed, and decline with time since publication.}
+  \label{fig:results}
+\end{figure*}
+
+\subsection{Combined Checks}
+
+The @@n3@@ signals that pass every check earn @@g3@@\% a month after publication and the remainder @@grest@@\%. After costs the figures are @@g3n@@\% and @@grestn@@\%, so the checks separate signals that remain worthwhile on average from signals that do not. The difference before costs is similar for early and late publications, although for the earlier group its interval just includes zero.
+
+Passing does not prevent decay. Signals that pass all three checks keep @@k3@@\% of their original return, little more than the average signal. They earn more afterwards mainly because they earned more to begin with. Figure~\ref{fig:case} shows how much variation remains.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_case.pdf}
+  \caption{Original $t$-statistic and average return after publication for each signal. Dark points pass all three checks. The dotted line marks a $t$-statistic of 3.}
+  \Description{A scatter plot. Losses after publication are more common to the left of the dotted line.}
+  \label{fig:case}
+\end{figure}
+
+This can be tested as a forecast. We estimate a linear model of returns after publication on signals published up to 2004 and apply it to later ones. Using the original return alone gives an average squared error of @@m1@@, an improvement on the @@m0@@ obtained from a constant. Adding the three checks gives @@m2@@, which is no better. The checks are a convenient way to screen signals, but they contain
+little that the size of the original return does not.
+
+\subsection{Sensitivity Analysis}
+
+Table~\ref{tab:robust} varies the thresholds, the period and the sample. Signals that pass every check earn more than the remainder in each case. Including the excluded signal would raise the return of the passing group from @@g3@@\% to @@with@@\%, which illustrates how far one observation can move an average in this setting.
+
+\begin{table}[t]
+\caption{Average return after publication under alternative choices, in per cent a month.}
+\label{tab:robust}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Variant & Number passing & Pass all & Remainder \\
+\midrule
+@@robust@@\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+
+The results suggest two separate uses for the evidence in a published paper. As a guide to whether a signal will fail altogether, statistical strength is valuable. A $t$-statistic below 3 raises the chance of losing money after publication more than threefold. As a guide to how much a strong signal will earn, the checks offer little beyond the original return, which should be cut by more than half.
+
+The type of signal also matters. Signals based on profitability and external financing keep more than four-fifths of their original return, while the average signal in the group based on alternative measures of investment earns nothing after publication. We did not select these groups in advance, and each contains few signals, so this is a direction for further work and not a finding.
+
+There are several limitations. Costs are assumed, and the cost of borrowing shares to sell them is omitted. Several of the portfolios give the same weight to small and large companies, which overstates what could be earned with a large sum. The persistence check uses few years for signals that were published quickly. The signals are also not independent, since many are variations on the same idea. Finally, all of the
+data are from the United States, where the most capital follows published research, and decay may be slower elsewhere \citep{jensen2023replication}.
+
+\section{Conclusion}
+
+Three checks made on the day of publication identify signals that go on to earn more and fail less often. They do not identify signals that escape decay. An investor using the academic literature would do well to discard signals with a $t$-statistic below 3, to expect the remainder to earn less than half of what was reported, and to keep testing them after adoption. The next step is to apply the same checks
+to signals in Australian shares, where publication may have had a different effect.
+
+\balance
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

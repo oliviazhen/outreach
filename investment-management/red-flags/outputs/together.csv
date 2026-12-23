@@ -1,0 +1,11 @@
+choice,flags,average,t,return for risk,good months %,worst fall
+a typical single flag,1.0,0.27,1.599,0.39,54.659,-27.178
+all sixteen together,16.0,0.27,3.366,0.954,59.722,-6.656
+flags that worked before 2008,3.0,0.356,2.745,0.742,56.944,-12.684
+flags that had not,13.0,0.251,3.373,0.925,62.037,-6.83
+family: Earnings quality,4.0,0.168,1.92,0.427,55.093,-14.027
+family: Financial health,3.0,0.288,2.117,0.507,57.87,-16.684
+family: Raising money,3.0,0.344,2.383,0.687,56.944,-14.463
+family: Rapid growth,3.0,0.277,1.579,0.427,55.093,-22.171
+family: Unsold and unpaid,3.0,0.309,2.748,0.715,58.333,-13.274
+worked before minus had not,0.0,0.106,1.195,0.275,48.611,-14.214

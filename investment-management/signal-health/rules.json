@@ -1,0 +1,13 @@
+{
+  "check_1_real": "The t-statistic over the original study's own years is at least 3 (the hurdle proposed by Harvey, Liu and Zhu, 2016)",
+  "check_2_worth_trading": "The average return over the original years, after an assumed trading cost, is above 0.25% a month",
+  "check_3_still_working": "Between the end of the original data and publication, the signal kept at least half its original return",
+  "min_t": 3.0,
+  "min_net_return": 0.25,
+  "keep_share": 0.5,
+  "cost_per_100_traded": 0.20,
+  "share_replaced": 0.5,
+  "min_months": 60,
+  "split_year": 2004,
+  "disclosure": "The thresholds are round numbers from the literature, but they were written down after a first look at pooled results. Splitting by publication year is therefore a consistency check, not a blind test."
+}

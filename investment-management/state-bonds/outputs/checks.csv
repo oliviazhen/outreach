@@ -1,0 +1,11 @@
+check,group,trades,months,average bp,median bp,won %,t,share %
+all signals,all,2874.0,151,0.876,0.666,66.006,8.943,100.0
+real,passed,2171.0,150,1.039,0.831,69.369,8.998,75.539
+real,failed,703.0,105,0.374,0.253,55.619,1.722,24.461
+real,passed minus failed,,104,0.912,,,4.982,
+worth,passed,61.0,34,2.376,1.234,88.525,3.816,2.122
+worth,failed,2813.0,151,0.843,0.659,65.517,8.761,97.878
+worth,passed minus failed,,34,2.089,,,3.113,
+working,passed,728.0,102,0.874,0.645,63.599,6.245,25.331
+working,failed,2146.0,149,0.876,0.681,66.822,7.384,74.669
+working,passed minus failed,,100,-0.272,,,-1.306,

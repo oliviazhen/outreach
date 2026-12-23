@@ -1,0 +1,16 @@
+period,months ahead,months,difference,t
+early,1,121,0.196,1.599
+early,3,121,0.206,2.059
+early,6,121,0.155,1.497
+early,12,121,0.112,1.085
+early,"bad outcome, points",121,-1.31,-0.505
+late,1,215,0.032,0.353
+late,3,213,0.062,0.835
+late,6,210,0.089,1.229
+late,12,204,0.085,1.152
+late,"bad outcome, points",210,0.123,0.055
+all,1,336,0.092,1.26
+all,3,334,0.115,1.931
+all,6,331,0.118,1.957
+all,12,325,0.102,1.686
+all,"bad outcome, points",331,-0.139,-0.08

@@ -1,0 +1,10 @@
+period,state,group-months,next return,bad %,lost money %,next volatility
+early,loose,391,0.263,6.138,35.55,1.319
+early,normal,1116,0.168,8.602,40.054,1.432
+early,tight,353,0.259,11.615,37.677,1.645
+late,loose,335,-0.012,10.149,54.627,1.395
+late,normal,1411,0.137,10.985,41.743,1.508
+late,tight,984,0.252,11.789,38.415,1.945
+all,loose,726,0.137,7.989,44.353,1.354
+all,normal,2527,0.151,9.933,40.997,1.474
+all,tight,1337,0.254,11.743,38.22,1.866

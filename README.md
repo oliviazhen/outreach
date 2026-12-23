@@ -17,6 +17,10 @@ Hi, I'm Olivia. I study computational data science and finance at the University
 ## Investment management
 
 - **[Bond mispricing](investment-management/bond-mispricing):** tests whether three checks can tell when a government bond that looks cheap really is, using 85 Australian bonds since 1992.
+- **[State bonds](investment-management/state-bonds):** takes the rules from the bond mispricing project to 215 state government bonds, to see which ones still work in a new market.
+- **[Signal health](investment-management/signal-health):** follows 203 published share-picking signals after publication, to see which ones last.
+- **[Factor crowding](investment-management/factor-crowding):** tests whether signals moving together have warned of losses in Australian shares.
+- **[Red flags](investment-management/red-flags):** tests sixteen accounting warning signs on Australian companies, alone and combined.
 - **[Trend speed](investment-management/trend-speed):** compares five trend-following speeds across 12 markets to see which drove the 2024–25 drawdown and recovery.
 
 *Independent student work, not affiliated with any company. Not investment advice.*

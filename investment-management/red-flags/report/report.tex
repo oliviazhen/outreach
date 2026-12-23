@@ -1,0 +1,173 @@
+\documentclass[sigconf,nonacm,screen]{acmart}
+\usepackage{booktabs}
+\usepackage{balance}
+\captionsetup{font=small,labelfont=normalfont,textfont=normalfont}
+\captionsetup[table]{skip=5pt}
+\captionsetup[figure]{skip=6pt}
+\settopmatter{printacmref=false,printfolios=true}
+\graphicspath{{./}}
+
+\begin{document}
+
+\title{One Flag or Many? Accounting Warning Signs and the Returns of Australian Shares}
+
+\author{Olivia Zhen}
+\affiliation{%
+  \institution{University of Sydney}
+  \city{Sydney}
+  \country{Australia}}
+
+\begin{abstract}
+Accounting warning signs, or red flags, are used to identify companies whose shares are likely to disappoint. We examine sixteen of them on Australian listed companies from 1991 to 2025, and report every one. Since 2008, eight of the sixteen have worked, against an average of 0.5 expected by chance. The record of a flag
+before 2008 was a poor guide to which would work later: the three that had already proved themselves continued to do so, but so did five that had not. Combining flags mattered more than choosing between them. An equal average of all sixteen earned the same return as a typical single flag, 0.27\% a month, with less than half of its risk, and its worst loss was 7\% compared with 27\%.
+The results support using many imperfect flags together over searching for the best one.
+\end{abstract}
+
+\keywords{forensic accounting, red flags, return predictability, forecast combination, Australian shares}
+
+\maketitle
+
+\section{Introduction}
+
+Companies in difficulty often show signs of it in their accounts before it appears in their share price. Profits may run ahead of cash, unsold stock may accumulate, or a company may repeatedly raise money. Investors who sell shares short, and those who wish to avoid the worst losses, collect such signs under the name of red flags.
+
+Two questions arise for anyone who uses them. The first is whether a flag that worked in the past will continue to work, since many patterns in returns weaken once they are known \citep{mclean2016does}. The second is how to use several flags at once. One approach is to select the flags with the best record. Another is to use them all and give each the same weight.
+
+We study both questions in Australia. The market is of interest because it contains many small companies, particularly in mining, that regularly raise money and report losses, so that signs which are alarming elsewhere may be ordinary here. We choose sixteen flags from the accounting literature and report all of them, including those that do not work.
+
+We find that about half of the flags have worked since 2008, far more than chance would allow. Which ones worked could not have been told reliably from their earlier record. The gain from combining them is large and does not require knowing which is best.
+
+\section{Related Work}
+
+The flags we study come from a long literature. \citet{sloan1996do} shows that companies whose profits are not matched by cash go on to earn lower returns. \citet{hirshleifer2004do} find the same for companies that have accumulated net operating assets, which they call bloated balance sheets, and \citet{pontiff2008share} for companies that issue shares. \citet{altman1968financial} and
+\citet{ohlson1980financial} develop scores for the risk of bankruptcy, and \citet{piotroski2000value} combines nine measures of financial strength into one.
+
+Piotroski's score is an early example of combining signs that are weak individually. The same idea appears in portfolio choice, where \citet{demiguel2009optimal} show that an equal division between assets often does better than an optimised one, because the information needed to optimise is estimated with error. We apply this reasoning to red flags.
+
+\citet{jensen2023replication} replicate a large set of signals in many countries, and their data make it possible to study the flags in Australia under a single method. \citet{harvey2016and} warn that when many signals are examined some will appear to work by luck. We therefore report the number of flags that would be expected to pass by chance.
+
+\section{Data and Flags}
+
+We use the Global Factor Data of \citet{jensen2023replication} for Australia. Each month all listed companies are ranked on a characteristic and divided into three groups. We measure a flag by the return of the third of companies showing it least minus that of the third showing it most, so that a positive value means that the flag was worth heeding. Shares are weighted by size with a limit on the largest, and each
+side must contain at least ten companies. Accounting data are used only after a delay that ensures they had been published.
+
+The sixteen flags fall into five families: the quality of earnings, stock and unpaid bills, raising money, rapid growth, and financial health. Table~\ref{tab:flags} lists them. We chose them to cover each family by what they measure. The choice was made after a first look at a longer list of 24 and was therefore not blind, so we also report results for the full list. Each flag is given the sign suggested by the accounting argument. For growth in receivables this is the opposite of the sign used in the source data.
+
+\section{Method}
+
+The sample is divided at the end of 2007. A flag is said to work in a period if its average return is positive with a $t$-statistic of at least 2, using the correction of \citet{newey1987simple}.
+
+To find how many flags would pass by luck, we remove the average return of each flag after 2008, multiply all returns in each calendar year by either $1$ or $-1$ at random, and count how many flags then pass. This is repeated 1,000 times. The same signs are applied to every flag, which preserves the relationship between them.
+
+To compare ways of using the flags, let $r_{k,t}$ be the return of flag $k$ in month $t$. The combination of a set $\mathcal{S}$ of flags is
+\begin{equation}
+  R_t = \frac{1}{|\mathcal{S}|} \sum_{k \in \mathcal{S}} r_{k,t}.
+\end{equation}
+We compare all sixteen flags, the flags that had worked by the end of 2007, those that had not, and the average result of using a single flag. We measure risk by the volatility of returns and by the largest fall in cumulative return.
+
+\section{Results}
+
+\subsection{Individual Flags}
+
+Table~\ref{tab:flags} reports each flag. Since 2008, eight of the sixteen have worked and fifteen have had a positive average return. By chance we would expect 0.5 to pass, and in 95\% of the random trials no more than two do. The strongest are stock growing faster than sales and stock piling up. Total accruals and unpaid bills show no sign of working, although profit not backed by cash, a closely
+related measure, does.
+
+\begin{table}[t]
+\caption{Average return in per cent a month to avoiding companies with each flag, with $t$-statistics in parentheses.}
+\label{tab:flags}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Flag & 1991--2007 & 2008--2025 \\
+\midrule
+Profit not backed by cash & 0.32 (1.9) & 0.31 (2.2) \\
+Large total accruals & 0.19 (1.3) & $-$0.20 ($-$1.3) \\
+Cash tied up in the business & 0.10 (0.8) & 0.24 (2.3) \\
+Weak cash flow & 0.01 (0.0) & 0.32 (2.1) \\
+\addlinespace
+Stock piling up & 0.10 (0.7) & 0.46 (2.4) \\
+Stock growing faster than sales & $-$0.06 ($-$0.3) & 0.46 (3.1) \\
+Unpaid bills growing faster than sales & 0.03 (0.2) & 0.01 (0.1) \\
+\addlinespace
+Issuing new shares & 0.35 (2.6) & 0.42 (2.3) \\
+Borrowing more & 0.40 (2.7) & 0.27 (2.3) \\
+Debt growing for years & 0.24 (1.6) & 0.34 (1.6) \\
+\addlinespace
+Assets growing fast & 0.20 (1.2) & 0.07 (0.3) \\
+Spending growing fast & 0.34 (1.8) & 0.39 (2.0) \\
+Bloated balance sheet & 0.41 (2.2) & 0.38 (2.1) \\
+\addlinespace
+High risk of failure & 0.07 (0.4) & 0.35 (2.0) \\
+Weak balance sheet & $-$0.02 ($-$0.1) & 0.20 (0.8) \\
+Weakening fundamentals & $-$0.54 ($-$1.0) & 0.31 (1.3) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_results.pdf}
+  \caption{(a) Average return of each flag before and after 2008, in per cent a month. Dark points are flags that had worked by the end of 2007. (b) Return for each unit of risk since 2008.}
+  \Description{A scatter plot showing a weak relationship between earlier and later returns, and a bar chart showing that combining flags raises the return for risk.}
+  \label{fig:results}
+\end{figure*}
+
+\subsection{Does the Past Record Help?}
+
+Three flags had worked by the end of 2007: issuing new shares, borrowing more, and a bloated balance sheet. All three have continued to work. This might suggest that a proven flag can be relied on. However, five of the thirteen that had not worked did so afterwards, and the strongest flag since 2008 had a slightly negative return before it. Across all sixteen the rank correlation between the earlier $t$-statistic and the later return is only
+0.11 (Figure~\ref{fig:results}(a)).
+
+The proven flags have earned 0.36\% a month since 2008 and the others 0.25\%. The difference is not statistically significant ($t=1.2$), and depends on the date at which the sample is divided. Table~\ref{tab:robust} shows that it disappears if the division is made in 2010.
+
+\begin{table}[t]
+\caption{Later average return, in per cent a month, of flags that had and had not worked at the time of selection.}
+\label{tab:robust}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Variant & Number chosen & Chosen & Not chosen \\
+\midrule
+Main specification & 3 & 0.36 & 0.25 \\
+Divided at 2005 & 6 & 0.25 & 0.22 \\
+Divided at 2010 & 3 & 0.26 & 0.27 \\
+$t$ of at least 1.5 & 6 & 0.35 & 0.22 \\
+$t$ of at least 2.5 & 2 & 0.34 & 0.26 \\
+Returns since 2016 only & 3 & 0.29 & 0.31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Using Flags Together}
+
+A typical single flag has earned 0.27\% a month since 2008. The average of all sixteen earns the same by construction, but with far less risk. Its return for each unit of risk is 0.95, compared with 0.39 for a typical flag and 0.74 for the three proven flags together (Figure~\ref{fig:results}(b)). Its largest fall was 7\%, compared with 27\% for a typical flag.
+
+The improvement arises because the flags fail at different times. Figure~\ref{fig:case} shows that individual flags have gone years without a return, while the combination has risen more steadily. The benefit comes from combining families as well as flags. No family on its own does as well as all of them together. The result does not depend on our choice of flags. In the longer list of 24, 11 have worked since 2008, and all of them together return 0.83 for each unit of risk, compared with 0.37 for a typical flag.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_case.pdf}
+  \caption{Cumulative return since 2008 of each flag (pale lines) and of the average of all sixteen (dark line), in per cent.}
+  \Description{Sixteen pale lines spread widely, with a steadily rising dark line through the middle.}
+  \label{fig:case}
+\end{figure}
+
+\section{Discussion}
+\label{sec:discussion}
+
+The evidence argues against relying on a short list of flags with the best record. A period of seventeen years was not enough to rank them. Most of the flags are weak individually, and the difference between a flag that works and one that does not is small relative to the noise in monthly returns. In these conditions selection adds error, and averaging removes it.
+
+This does not mean that every conceivable flag should be used. Those studied here were chosen because there is an accounting reason to expect them to work. An average of measures with no such reason would dilute the result.
+
+There are limitations. We measure each flag separately and average the returns. We cannot observe how many flags a particular company shows, which would need company-level data, and which is how such systems are often used in practice. Companies with several flags may do worse than our averages imply. Returns exclude trading costs and the cost of borrowing shares, which is highest for the small and distressed companies that show
+the most flags, so an investor who avoids flagged companies would capture more of the benefit than one who sells them short. Finally, the results are averages over many companies and say little about any one of them. Most companies with a red flag do not fail.
+
+\section{Conclusion}
+
+Half of the accounting warning signs we examined have separated better from worse Australian shares since 2008. Their earlier record did not reliably show which would do so. Using all of them together gave the same return as a typical flag with less than half of its risk. For an investor building such a system, breadth has been more valuable than selection. The next step is to use company-level data to test how the risk of a poor
+return rises with the number of flags a company shows.
+
+\balance
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

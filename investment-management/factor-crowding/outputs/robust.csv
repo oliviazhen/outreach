@@ -1,0 +1,13 @@
+choice,period,difference,t
+as written,early,0.155,1.497
+as written,late,0.089,1.229
+top tenth,early,0.072,0.467
+top tenth,late,0.032,0.324
+top third,early,0.09,1.104
+top third,late,0.068,0.93
+large groups only,early,0.095,0.778
+large groups only,late,0.078,1.022
+without momentum,early,0.189,1.926
+without momentum,late,0.062,0.823
+"without 2008, 2009 and 2020",early,0.155,1.497
+"without 2008, 2009 and 2020",late,0.123,1.688

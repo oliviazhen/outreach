@@ -1,0 +1,14 @@
+group,loose,normal,tight,tight minus others,tight months
+Quality,0.329,0.486,0.028,-0.434,105
+Profit Growth,0.463,0.4,0.289,-0.118,141
+Low Risk,0.618,0.05,0.083,-0.091,194
+Seasonality,0.236,0.056,0.025,-0.047,90
+Profitability,0.408,0.199,0.226,-0.004,127
+Short-Term Reversal,-0.503,-0.148,-0.118,0.101,115
+Low Leverage,-0.16,-0.008,0.093,0.144,82
+Debt Issuance,0.236,0.212,0.408,0.188,85
+Investment,0.07,0.061,0.332,0.269,149
+Value,0.214,0.108,0.425,0.294,124
+Momentum,0.7,0.546,0.899,0.318,114
+Accruals,0.06,0.02,0.387,0.351,31
+Size,-0.175,-0.012,0.624,0.671,16

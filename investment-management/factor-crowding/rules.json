@@ -1,0 +1,14 @@
+{
+  "group": "The 13 groups of similar signals published with the data",
+  "co_movement": "Average correlation between the daily returns of a group's signals over the past 126 trading days",
+  "days": 126,
+  "min_stocks": 10,
+  "tight": "Co-movement is in the top fifth of that group's own history so far (at least 36 months)",
+  "tight_above": 0.8,
+  "loose_below": 0.2,
+  "min_history": 36,
+  "months_ahead": 6,
+  "early": ["1996-01-01", "2007-12-31"],
+  "late": ["2008-01-01", "2025-12-31"],
+  "disclosure": "The definitions were chosen for simplicity and written down after a first look at the data, so the two periods are a consistency check, not a blind test."
+}

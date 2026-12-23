@@ -1,0 +1,4 @@
+group,flags,early,late,still work,late positive
+worked before 2008,3,0.387,0.356,3,3
+had not worked before 2008,13,0.075,0.251,5,12
+all,16,0.133,0.27,8,15

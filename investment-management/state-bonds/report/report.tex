@@ -1,0 +1,179 @@
+\documentclass[sigconf,nonacm,screen]{acmart}
+\usepackage{booktabs}
+\usepackage{balance}
+\captionsetup{font=small,labelfont=normalfont,textfont=normalfont}
+\captionsetup[table]{skip=5pt}
+\captionsetup[figure]{skip=6pt}
+\settopmatter{printacmref=false,printfolios=true}
+\graphicspath{{./}}
+
+\begin{document}
+
+\title{Do Mispricing Checks Travel? Testing Commonwealth Bond Rules on Australian State Bonds}
+
+\author{Olivia Zhen}
+\affiliation{%
+  \institution{University of Sydney}
+  \city{Sydney}
+  \country{Australia}}
+
+\begin{abstract}
+Rules for selecting trades are usually judged on the market in which they were found. We ask whether they hold in a different one. In earlier work, three checks were written down using Australian Commonwealth Government bonds: whether
+several yield curve models agree that a bond is mispriced, whether the expected gain exceeds the cost of trading, and whether the gap between market and model has been moving. We apply them without change to 215 bonds issued by the eight Australian states and
+territories between 2013 and 2026. The underlying signal is present in the new market, earning 0.88 basis points per trade ($t=8.9$). Model agreement also transfers, and separates profitable from unprofitable trades more sharply than it did before.
+The persistence check does not. State bonds can stay on one side of their curve for months and still revert, so the rule rejects 75\% of signals for no benefit. After an assumed cost of 2 basis points the signal is not profitable in either market.
+\end{abstract}
+
+\keywords{relative value, state government bonds, model uncertainty, external validity, backtesting}
+
+\maketitle
+
+\section{Introduction}
+
+A trading rule that performs well in a backtest may describe the market or may describe the backtest. Holding back later data guards against the second possibility, but the later data come from the same market and often from
+the same institutions. A stricter question is whether the rule works somewhere it was never fitted.
+
+Australian government bonds offer a natural setting for this test. In \citet{zhen2026can}, we wrote down three checks using Commonwealth bonds up to June 2012 and found that they selected better trades in the years that followed. The states and territories issue
+their own bonds in the same currency, under the same conventions and to many of the same investors, but each has its own credit standing, a smaller set of bonds, and less active trading. If the checks capture something general about mispricing, they
+should work here. If they capture a feature of the Commonwealth market, they should fail.
+
+We make no adjustment to the rules, so there is no design period and nothing is selected on state bond data. This makes the exercise a replication in a new market. The result is mixed, and the way in which it is mixed is informative. Agreement between models transfers.
+The requirement that a gap should not have been stuck does not.
+
+\section{Related Work}
+
+Deviations from a fitted yield curve are used both as a measure of market stress \citep{hu2013noise,rba2020market} and as a source of trades. \citet{fontaine2017measuring} trade such deviations in eight government bond markets and find that many curve-based signals are
+false. State and provincial bonds are absent from that comparison. \citet{ryan2025models} argue that uncertainty about the functional form of a model is more damaging than uncertainty about its parameters, which motivates comparing models with different shapes.
+
+The wider concern is that results found in one sample do not hold in another. \citet{harvey2016and} attribute this to the number of ideas tried, and \citet{mclean2016does} show that return predictors weaken after publication. \citet{arnott2019backtesting} recommend recording rules before testing them, which we follow here
+by fixing every choice in advance.
+
+\section{Data}
+
+Yields are from table F16.1 of the Reserve Bank of Australia \citep{rba2026f161}, which reports its assessment of the closing yield of each bond on 3,418 trading days between May 2013 and December 2026. The table covers 215 fixed-rate bonds. We blank 104 observations in which a single bond moves
+by more than 15\,bp relative to the others and reverses the next day, and exclude bonds with less than one year to maturity. Curves are fitted only when a state has at least eight bonds on the day. This holds on 95\% of days for New South Wales and 37\% for Tasmania.
+
+Figure~\ref{fig:case} shows why each state needs its own curve. The ten-year yield of every state lies above that of the Commonwealth, by an amount that differs between states and changes over time.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_case.pdf}
+  \caption{Ten-year yield of four issuers above the Commonwealth yield, at the end of each month.}
+  \Description{Four lines showing yield spreads falling to 2021 and rising afterwards.}
+  \label{fig:case}
+\end{figure}
+
+\section{Method}
+
+We follow \citet{zhen2026can} exactly and summarise the steps here. For each state and day, four models give a fair yield $\hat{y}^{(m)}_{i,t}$ for bond $i$: the curves of \citet{nelson1987parsimonious} and \citet{svensson1994estimating}, a natural cubic spline, and a weighted quadratic through the nearest
+bonds of the same state that leaves out the bond being valued. The gap is
+\begin{equation}
+  g^{(m)}_{i,t} = y_{i,t} - \hat{y}^{(m)}_{i,t}.
+\end{equation}
+A signal occurs on the last trading day of a month when the Svensson gap is at least 2\,bp in either direction. The bond is bought if it looks cheap and sold if it looks expensive, and is hedged with the next shorter and next longer bond of the same state. The hedge weights are chosen so that the trade requires no net
+funding and is insensitive to a parallel shift in yields. It opens on the following trading day and is held for 63 trading days. Profit is expressed in basis points of the bond's yield.
+
+The three checks, each known when the trade opens, are the following. The agreement check is passed if all four models give the same direction. The cost check is passed if the average gap, multiplied by the share of past gaps that completed trades have earned back, exceeds 2\,bp. The persistence check is passed
+if the average gap pointed in the same direction on fewer than 90\% of the previous 126 trading days.
+
+We assume a cost of 2\,bp for opening and closing a trade, as for Commonwealth bonds. State bonds trade less often, so this is likely to be generous. As trades overlap and bonds move together, $t$-statistics are computed from monthly averages with the correction of \citet{newey1987simple}. Comparisons between
+groups of trades use only months in which both groups are present.
+
+\section{Results}
+
+\subsection{The Signal}
+
+Table~\ref{tab:checks} reports 2,874 signals. They earn 0.88\,bp on average before costs and are profitable 66\% of the time. The corresponding average for Commonwealth bonds since 2013 is 0.41\,bp. The profit is positive in all eight issuers, between 0.67 and 1.69\,bp, and does not depend on trading
+at the signal day's price: starting on the signal day instead of the next day gives 0.86\,bp. It remains below the assumed cost.
+
+\begin{table}[t]
+\caption{Average profit in basis points before costs. The last column is the difference between trades that pass and fail a check in the same month, with its $t$-statistic.}
+\label{tab:checks}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Trades & Profit & Pass minus fail \\
+\midrule
+All signals & 2,874 & 0.88 & \\
+\addlinespace
+Models agree & 2,171 & 1.04 & 0.91 (5.0) \\
+Models disagree & 703 & 0.37 & \\
+\addlinespace
+Expected gain above cost & 61 & 2.38 & 2.09 (3.1) \\
+Expected gain below cost & 2,813 & 0.84 & \\
+\addlinespace
+Gap moving & 728 & 0.87 & $-$0.27 ($-$1.3) \\
+Gap stuck & 2,146 & 0.88 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_results.pdf}
+  \caption{(a) Average profit since 2013 when the four models agree and disagree. (b) Difference in profit between trades that pass and fail each check in the same month.}
+  \Description{Two bar charts comparing Commonwealth and state bonds. Agreement helps in both. The persistence check helps only for Commonwealth bonds.}
+  \label{fig:results}
+\end{figure*}
+
+\subsection{Which Checks Transfer}
+
+Agreement between models transfers. Trades on which all four models agree earn 1.04\,bp, against 0.37\,bp when they do not. Within the same month the difference is 0.91\,bp ($t=5.0$), compared with 0.34\,bp in the Commonwealth market (Figure~\ref{fig:results}). The advantage is present in every state in which the two groups can
+be compared. Smaller markets give a curve fewer bonds to rest on, and it is in these conditions that the choice of model matters most.
+
+The persistence check does not transfer. In the Commonwealth market, gaps that had been moving earned 0.32\,bp more than gaps that had been stuck. Here they earn 0.27\,bp less ($t=-1.3$), a difference that is not distinguishable from zero. The check also rejects 75\% of signals, so applying it would discard three trades in four without
+improving those that remain.
+
+The cost check separates trades in the expected direction, but only 61 signals pass it, and we place little weight on the result.
+
+\subsection{Number of Checks Passed}
+
+Trades passing two or three checks earn 1.33\,bp and the remainder 0.79\,bp. The difference within the same month is 0.45\,bp ($t=1.9$), weaker than for agreement alone. Adding a check that does not work dilutes one that does.
+
+\subsection{Sensitivity Analysis}
+
+Table~\ref{tab:robust} varies the signal threshold, the model that generates signals, the holding period and the sample. Trades on which the models agree are more profitable than the remainder in every case.
+
+\begin{table}[t]
+\caption{Average profit in basis points under alternative choices, with the $t$-statistic of the difference within months.}
+\label{tab:robust}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Variant & All & Agree & Disagree & $t$ \\
+\midrule
+Main specification & 0.88 & 1.04 & 0.37 & 5.0 \\
+Threshold 1.5\,bp & 0.77 & 0.98 & 0.26 & 5.9 \\
+Threshold 3\,bp & 1.05 & 1.17 & 0.54 & 1.8 \\
+Nelson--Siegel signals & 0.61 & 0.98 & 0.00 & 4.9 \\
+Spline signals & 1.01 & 1.21 & 0.46 & 3.3 \\
+Neighbour signals & 0.89 & 1.09 & 0.49 & 4.4 \\
+Excluding 2020--2021 & 0.81 & 0.99 & 0.26 & 5.3 \\
+Three largest states & 0.75 & 0.90 & 0.32 & 3.5 \\
+Held 21 days & 0.44 & 0.51 & 0.22 & 4.3 \\
+Held 126 days & 1.44 & 1.72 & 0.54 & 6.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+
+Why would one check transfer and the other not? Agreement concerns the measurement of a gap. If four models with different shapes all find a bond cheap, the finding is less likely to be an artefact of one of them, and this reasoning does not depend on who issued the bond. Persistence concerns the behaviour of a gap once it exists, which depends on who trades
+the bond and how quickly they respond. A state may have one or two bonds that are widely held and others that seldom trade, and the resulting gaps can last for months before they narrow. The average gap in this market retains 62\% of its size after 126 trading days. A rule that treats a long-lasting gap as broken will then reject ordinary trades.
+
+The distinction is of practical use. A rule about measurement may be carried from one market to another with some confidence. A rule about behaviour should be estimated again in each market.
+
+Several limitations apply. The yields are assessments by the Reserve Bank and not traded prices, and the Reserve Bank states that they may differ from the market. An assessed yield for a bond that seldom trades may itself be smoothed towards a curve, which would affect both the size of gaps and the speed at which they close. Bid and ask prices are not
+available, and neither is the cost of borrowing a bond in order to sell it. Issue size, which may explain why some gaps last, is not in the data. Finally, the test covers the same years as the evaluation period of the earlier study, so the two results share any conditions particular to those years.
+
+\section{Conclusion}
+
+Applied without change to a market in which they had never been used, three checks for trusting a bond signal gave three different answers. Agreement between models worked better than before, persistence did not work, and the cost check passed too few trades to judge. The signal itself was present throughout and remained smaller than the cost of trading it. Testing rules in a second market is
+inexpensive, and in this case it changed which of them we would keep. The next steps are to estimate the persistence rule separately for each issuer and to replace the assumed cost with observed prices.
+
+\balance
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

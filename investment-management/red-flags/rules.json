@@ -1,0 +1,113 @@
+{
+  "early": [
+    "1991-01-01",
+    "2007-12-31"
+  ],
+  "late": [
+    "2008-01-01",
+    "2025-12-31"
+  ],
+  "min_stocks": 10,
+  "works": "A flag works if shares with it earned less than shares without it, with a t-statistic of at least 2",
+  "min_t": 2.0,
+  "disclosure": "The sixteen flags cover five kinds of warning. They were settled after a first look at a longer list of 24, so the choice was not blind. All sixteen are reported, including those that failed, and robust.csv repeats the main result on all 24.",
+  "high_is_healthy": [
+    "ocf_at",
+    "dsale_dinv",
+    "dsale_drec",
+    "z_score",
+    "f_score"
+  ],
+  "also_considered": {
+    "netis_at": -1,
+    "eqnetis_at": -1,
+    "noa_gr1a": -1,
+    "ncoa_gr1a": -1,
+    "earnings_variability": -1,
+    "ni_ar1": 1,
+    "ocf_at_chg1": 1,
+    "ni_be": 1
+  },
+  "flags": {
+    "oaccruals_at": [
+      "Earnings quality",
+      "Profit not backed by cash",
+      "Accruals relative to assets"
+    ],
+    "taccruals_at": [
+      "Earnings quality",
+      "Large total accruals",
+      "Total accruals relative to assets"
+    ],
+    "cowc_gr1a": [
+      "Earnings quality",
+      "Cash tied up in the business",
+      "Growth in working capital"
+    ],
+    "ocf_at": [
+      "Earnings quality",
+      "Weak cash flow",
+      "Operating cash flow relative to assets"
+    ],
+    "inv_gr1": [
+      "Unsold and unpaid",
+      "Stock piling up",
+      "Growth in inventory"
+    ],
+    "dsale_dinv": [
+      "Unsold and unpaid",
+      "Stock growing faster than sales",
+      "Sales growth minus inventory growth"
+    ],
+    "dsale_drec": [
+      "Unsold and unpaid",
+      "Unpaid bills growing faster than sales",
+      "Sales growth minus receivables growth"
+    ],
+    "chcsho_12m": [
+      "Raising money",
+      "Issuing new shares",
+      "Growth in shares on issue"
+    ],
+    "dbnetis_at": [
+      "Raising money",
+      "Borrowing more",
+      "Net new debt relative to assets"
+    ],
+    "debt_gr3": [
+      "Raising money",
+      "Debt growing for years",
+      "Three-year growth in debt"
+    ],
+    "at_gr1": [
+      "Rapid growth",
+      "Assets growing fast",
+      "Growth in total assets"
+    ],
+    "capx_gr1": [
+      "Rapid growth",
+      "Spending growing fast",
+      "Growth in capital spending"
+    ],
+    "noa_at": [
+      "Rapid growth",
+      "Bloated balance sheet",
+      "Net operating assets relative to total assets"
+    ],
+    "o_score": [
+      "Financial health",
+      "High risk of failure",
+      "Ohlson's bankruptcy score"
+    ],
+    "z_score": [
+      "Financial health",
+      "Weak balance sheet",
+      "Altman's Z-score"
+    ],
+    "f_score": [
+      "Financial health",
+      "Weakening fundamentals",
+      "Piotroski's nine-point score"
+    ]
+  }
+}

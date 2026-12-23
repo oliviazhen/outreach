@@ -1,0 +1,23 @@
+{
+  "fixed_on": "2026-12-23, on Commonwealth Government bonds up to June 2012 (see ../bond-mispricing). Copied here unchanged before any state bond result was calculated",
+  "test": [
+    "2013-09-01",
+    "2026-12-31"
+  ],
+  "signal": "Svensson gap of 2bp or more, either way",
+  "signal_model": "sv",
+  "signal_bp": 2.0,
+  "hold_days": 63,
+  "check_1_real": "All four models agree on the direction of the gap",
+  "check_2_worth_trading": "Average gap x the share that similar gaps have closed in the past > round-trip cost",
+  "check_3_still_working": "Not stuck: the average gap pointed the same way on fewer than 90% of the past 126 trading days",
+  "stuck_share": 0.9,
+  "stuck_days": 126,
+  "min_past_trades": 100,
+  "cost_bp": {
+    "low": 1.0,
+    "medium": 2.0,
+    "high": 4.0
+  },
+  "main_test": "Do state bond signals passing two or three checks earn more than the rest, using rules never fitted to state bonds?"
+}
