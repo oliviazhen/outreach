@@ -5,6 +5,7 @@ Hi, I'm Olivia. I study computational data science and finance at the University
 ## Artificial intelligence
 
 - **[Second Look](artificial-intelligence/second-look):** checks an AI's answers against their source, and shows a manager which ones to read first.
+- **[Shared Judgement](artificial-intelligence/shared-judgement):** looks at three problems when many small banks share one AI, and tests a machine learning fix for each.
 
 ## Trading
 
