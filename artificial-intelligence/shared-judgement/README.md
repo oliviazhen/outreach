@@ -25,4 +25,4 @@ python -m pytest tests -q
 
 Boston mortgage applications, 1990 (Hunter and Walker, 1996), from the [`wooldridge`](https://pypi.org/project/wooldridge/) package. Applicant race and sex are in the data and are not used by the models. Fairness needs its own check before any real use.
 
-*Independent student prototype. Not affiliated with any company. Typeface: Host Grotesk (SIL Open Font License).*
+*Independent student prototype. Not affiliated with any company. Typeface: IBM Plex Sans (SIL Open Font License).*
