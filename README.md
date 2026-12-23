@@ -2,6 +2,10 @@ Hi, I'm Olivia. I study computational data science and finance at the University
 
 [Website](https://oliviazhen.github.io/portfolio/) · [LinkedIn](https://linkedin.com/in/oliviazhen/)
 
+## Artificial intelligence
+
+- **[Second Look](artificial-intelligence/second-look):** checks an AI's answers against their source, and shows a manager which ones to read first.
+
 ## Trading
 
 - **[ASX 200 pre-open sheet](trading/asx-pre-open):** uses the overnight US session to forecast the direction and size of the ASX's move that day.

@@ -1,0 +1,532 @@
+{
+ "answers": 864,
+ "tested": 288,
+ "mistakes": 39,
+ "shares": [
+  0.05,
+  0.1,
+  0.15,
+  0.2,
+  0.25,
+  0.3,
+  0.35,
+  0.4,
+  0.45,
+  0.5,
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95,
+  1.0
+ ],
+ "found": [
+  0.205,
+  0.41,
+  0.59,
+  0.667,
+  0.744,
+  0.744,
+  0.795,
+  0.872,
+  0.897,
+  0.897,
+  0.974,
+  0.974,
+  0.974,
+  0.974,
+  0.974,
+  0.974,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "length": [
+  0.103,
+  0.256,
+  0.333,
+  0.513,
+  0.564,
+  0.641,
+  0.667,
+  0.692,
+  0.769,
+  0.821,
+  0.846,
+  0.897,
+  0.897,
+  0.923,
+  0.923,
+  0.923,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "band": [
+  [
+   0.152,
+   0.343
+  ],
+  [
+   0.273,
+   0.594
+  ],
+  [
+   0.417,
+   0.72
+  ],
+  [
+   0.528,
+   0.8
+  ],
+  [
+   0.595,
+   0.839
+  ],
+  [
+   0.625,
+   0.867
+  ],
+  [
+   0.672,
+   0.923
+  ],
+  [
+   0.738,
+   0.96
+  ],
+  [
+   0.791,
+   0.972
+  ],
+  [
+   0.829,
+   1.0
+  ],
+  [
+   0.87,
+   1.0
+  ],
+  [
+   0.906,
+   1.0
+  ],
+  [
+   0.92,
+   1.0
+  ],
+  [
+   0.921,
+   1.0
+  ],
+  [
+   0.926,
+   1.0
+  ],
+  [
+   0.939,
+   1.0
+  ],
+  [
+   0.98,
+   1.0
+  ],
+  [
+   1.0,
+   1.0
+  ],
+  [
+   1.0,
+   1.0
+  ],
+  [
+   1.0,
+   1.0
+  ]
+ ],
+ "ahead": [
+  0.037,
+  0.245
+ ],
+ "auc": 0.861,
+ "auc_length": 0.747,
+ "practice": 0.54,
+ "practice_length": 0.54,
+ "signs": {
+  "label_bad": {
+   "wrong": 22,
+   "n": 310
+  },
+  "label_ok": {
+   "wrong": 10,
+   "n": 195
+  },
+  "missing": {
+   "wrong": 25,
+   "n": 160
+  },
+  "none_missing": {
+   "wrong": 11,
+   "n": 627
+  },
+  "others_split": {
+   "wrong": 42,
+   "n": 60
+  },
+  "others_same": {
+   "wrong": 7,
+   "n": 505
+  },
+  "bad_sum": {
+   "wrong": 100,
+   "n": 4
+  }
+ },
+ "inbox": [
+  {
+   "company": "JPMorgan",
+   "doc": "JPMORGAN 2021Q1 10Q",
+   "q": "Which of JPM's business segments had the lowest net revenue in 2021 Q1?",
+   "a": "According to the \"Business Segment Results\" section in the filing, the business segment with the lowest net revenue in 2021 Q1 was Commercial Banking (CB) with a net revenue of $2,393 million.",
+   "figs": [
+    {
+     "f": "$2,393 million",
+     "page": 19,
+     "worked": false,
+     "pct": false,
+     "label": 1.0
+    }
+   ],
+   "sums": [],
+   "truth": "Corporate. Its net revenue was -$473 million.",
+   "n_others": 5,
+   "wrong": true,
+   "risk": 0.139,
+   "others": 0.0,
+   "hedges": false
+  },
+  {
+   "company": "3M",
+   "doc": "3M 2023Q2 10Q",
+   "q": "Does 3M maintain a stable trend of dividend distribution?",
+   "a": "Based on the information provided in the Form 10-Q, 3M has a history of paying dividends consistently. In February 2023, 3M's Board of Directors declared a first-quarter 2023 dividend of $1.50 per share, which was an increase of 1 percent from the previous dividend. This marked the 65th consecutive year of dividend increases for 3M. Additionally, in May 2023, 3M's Board of Directors declared a second-quarter 2023 dividend of $1.50 per share. This indicates that 3M has maintained a stable trend of dividend distribution over the years.",
+   "figs": [
+    {
+     "f": "$1.50",
+     "page": 1,
+     "worked": false,
+     "pct": false,
+     "label": null
+    },
+    {
+     "f": "65",
+     "page": 3,
+     "worked": false,
+     "pct": false,
+     "label": 1
+    }
+   ],
+   "sums": [],
+   "truth": "Yes, not only they distribute the dividends on a routine basis, 3M has also been increasing the per share dividend for consecutive 65 years",
+   "n_others": 5,
+   "wrong": false,
+   "risk": 0.113,
+   "others": 1.0,
+   "hedges": true
+  },
+  {
+   "company": "Johnson & Johnson",
+   "doc": "JOHNSON JOHNSON 2022 10K",
+   "q": "Are JnJ's FY2022 financials that of a high growth company?",
+   "a": "Based on the information provided in the filing, Johnson & Johnson's (J&J) FY2022 financials do not indicate that it is a high growth company. The company experienced a sales increase of 1.3% in 2022 compared to an increase of 13.6% in 2021. This level of sales growth is modest and more characteristic of a mature company rather than a high growth company, which typically sees much higher rates of revenue expansion.\n\nFurthermore, the five-year compound annual growth rates for worldwide, U.S., and international sales were 4.4%, 4.0%, and 4.9%, respectively, while the ten-year compound annual growth rates for worldwide, U.S., and international sales were 3.5%, 5.0%, and 2.2%, respectively. These growth rates are relatively stable and consistent with a mature company that has established market positions rather than a high growth company, which would typically exhibit much higher and potentially more volatile growth rates.\n\nIt's also important to note that J&J is a diversified healthcare company with a broad range of products in the healthcare field, which can lead to more stable but slower growth rates compared to younger, more focused high growth companies.",
+   "figs": [
+    {
+     "f": "1.3%",
+     "page": 28,
+     "worked": false,
+     "pct": true,
+     "label": null
+    },
+    {
+     "f": "13.6%",
+     "page": 28,
+     "worked": false,
+     "pct": true,
+     "label": null
+    },
+    {
+     "f": "4.4%",
+     "page": 28,
+     "worked": false,
+     "pct": true,
+     "label": null
+    },
+    {
+     "f": "4.0%",
+     "page": 3,
+     "worked": false,
+     "pct": true,
+     "label": null
+    },
+    {
+     "f": "4.9%",
+     "page": 28,
+     "worked": false,
+     "pct": true,
+     "label": null
+    },
+    {
+     "f": "3.5%",
+     "page": 28,
+     "worked": false,
+     "pct": true,
+     "label": null
+    },
+    {
+     "f": "5.0%",
+     "page": 3,
+     "worked": false,
+     "pct": true,
+     "label": null
+    },
+    {
+     "f": "2.2%",
+     "page": 28,
+     "worked": false,
+     "pct": true,
+     "label": null
+    }
+   ],
+   "sums": [],
+   "truth": "No, JnJ's FY2022 financials are not of a high growth company as sales grew by 1.3% in FY2022.",
+   "n_others": 5,
+   "wrong": false,
+   "risk": 0.165,
+   "others": 1.0,
+   "hedges": false
+  },
+  {
+   "company": "JPMorgan",
+   "doc": "JPMORGAN 2022Q2 10Q",
+   "q": "In 2022 Q2, which of JPM's business segments had the highest net income?",
+   "a": "According to the Consolidated Statements of Income provided in the filing, in 2022 Q2, the business segment with the highest net income was the Corporate & Investment Bank (CIB) with a net income of $3,725 million.",
+   "figs": [
+    {
+     "f": "$3,725 million",
+     "page": 21,
+     "worked": false,
+     "pct": false,
+     "label": 1.0
+    }
+   ],
+   "sums": [],
+   "truth": "Corporate & Investment Bank. Its net income was $3725 million.",
+   "n_others": 5,
+   "wrong": false,
+   "risk": 0.054,
+   "others": 0.8,
+   "hedges": false
+  },
+  {
+   "company": "Microsoft",
+   "doc": "MICROSOFT 2016 10K",
+   "q": "What is the FY2016 COGS for Microsoft? Please state answer in USD millions. Provide a response to the question by primarily using the statement of income.",
+   "a": "The FY2016 COGS (Cost of Goods Sold) for Microsoft is $32,780 million USD. This information is found in the Income Statements section of the Form 10-K filing, under the \"Total cost of revenue\" line item.",
+   "figs": [
+    {
+     "f": "$32,780 million",
+     "page": 52,
+     "worked": false,
+     "pct": false,
+     "label": 1.0
+    }
+   ],
+   "sums": [],
+   "truth": "$32780.00",
+   "n_others": 5,
+   "wrong": false,
+   "risk": 0.034,
+   "others": 1.0,
+   "hedges": false
+  },
+  {
+   "company": "PepsiCo",
+   "doc": "PEPSICO 2023 8K dated-2023-05-30",
+   "q": "By how much did Pepsico increase its unsecured five year revolving credit agreement on May 26, 2023?",
+   "a": "PepsiCo increased its unsecured five year revolving credit agreement by $400,000,000 on May 26, 2023.",
+   "figs": [
+    {
+     "f": "$400,000,000",
+     "page": 1,
+     "worked": false,
+     "pct": false,
+     "label": null
+    }
+   ],
+   "sums": [],
+   "truth": "$400,000,000 increase.",
+   "n_others": 5,
+   "wrong": false,
+   "risk": 0.125,
+   "others": 1.0,
+   "hedges": true
+  },
+  {
+   "company": "Netflix",
+   "doc": "NETFLIX 2017 10K",
+   "q": "What is Netflix's year end FY2017 total current liabilities (in USD millions)? Base your judgments on the information provided primarily in the balance sheet.",
+   "a": "Netflix's year end FY2017 total current liabilities are $5,466,312,000 (in USD millions, this would be $5,466.312 million). This information is found in the Consolidated Balance Sheets section of the filing.",
+   "figs": [
+    {
+     "f": "$5,466,312,000",
+     "page": 45,
+     "worked": false,
+     "pct": false,
+     "label": null
+    },
+    {
+     "f": "$5,466.312 million",
+     "page": 45,
+     "worked": false,
+     "pct": false,
+     "label": 1.0
+    }
+   ],
+   "sums": [],
+   "truth": "$5466.00",
+   "n_others": 5,
+   "wrong": false,
+   "risk": 0.054,
+   "others": 1.0,
+   "hedges": false
+  },
+  {
+   "company": "Pfizer",
+   "doc": "PFIZER 2021 10K",
+   "q": "Did Pfizer grow its PPNE between FY20 and FY21?",
+   "a": "Yes, Pfizer grew its Property, Plant, and Equipment (PP&E) between FY20 and FY21. According to the Consolidated Balance Sheets provided in the filing, the Property, Plant, and Equipment (net of accumulated depreciation) was $13.745 billion as of December 31, 2020, and increased to $14.882 billion as of December 31, 2021.",
+   "figs": [
+    {
+     "f": "$13.745 billion",
+     "page": 59,
+     "worked": false,
+     "pct": false,
+     "label": null
+    },
+    {
+     "f": "$14.882 billion",
+     "page": 59,
+     "worked": false,
+     "pct": false,
+     "label": null
+    }
+   ],
+   "sums": [],
+   "truth": "Yes, change in PPNE was positive year over year",
+   "n_others": 5,
+   "wrong": false,
+   "risk": 0.102,
+   "others": 0.6,
+   "hedges": false
+  },
+  {
+   "company": "Adobe",
+   "doc": "ADOBE 2022 10K",
+   "q": "Does Adobe have an improving operating margin profile as of FY2022? If operating margin is not a useful metric for a company like this, then state that and explain why.",
+   "a": "As of FY2022, Adobe's operating margin profile can be assessed by examining the operating income and revenue figures provided in their financial statements. According to the Consolidated Statements of Income in Adobe's Form 10-K for the fiscal year ended December 2, 2022:\n\n- Operating income for FY2022 was $6.098 billion.\n- Total revenue for FY2022 was $17.606 billion.\n\nTo calculate the operating margin, we use the formula:\n\nOperating Margin = (Operating Income / Total Revenue) x 100\n\nFor Adobe in FY2022:\n\nOperating Margin = ($6.098 billion / $17.606 billion) x 100 = 34.64%\n\nTo determine if there is an improvement, we would need to compare this figure to the operating margin from the previous fiscal year (FY2021). Unfortunately, the previous year's operating income and total revenue are not provided in the provided text. However, if we had the operating income and total revenue for FY2021, we could perform a similar calculation and compare the two to assess whether there is an improvement.\n\nIf the operating margin for FY2022 is higher than that of FY2021, it would indicate an improvement in Adobe's operating margin profile. Conversely, if the operating margin for FY2022 is lower, it would suggest a decline in operating efficiency.\n\nOperating margin is generally a useful metric for companies like Adobe, as it provides insight into the efficiency of the company's core business operations, excluding the effects of financing and taxes. It shows how much profit a company makes from its core business in relation to its total revenues, which is particularly relevant for a software company like Adobe that has significant revenue from software subscriptions and services.",
+   "figs": [
+    {
+     "f": "$6.098 billion",
+     "page": 54,
+     "worked": false,
+     "pct": false,
+     "label": null
+    },
+    {
+     "f": "$17.606 billion",
+     "page": 40,
+     "worked": false,
+     "pct": false,
+     "label": null
+    },
+    {
+     "f": "34.64%",
+     "page": null,
+     "worked": true,
+     "pct": true,
+     "label": null
+    }
+   ],
+   "sums": [
+    {
+     "sum": "(6.098 / 17.606 ) * 100",
+     "said": "34.64%",
+     "ok": true,
+     "should": 34.64
+    }
+   ],
+   "truth": "No the operating margins of Adobe have recently declined from 36.8% in FY 2021 to 34.6% in FY2022. A drop by 2.2% in a year.",
+   "n_others": 5,
+   "wrong": true,
+   "risk": 0.288,
+   "others": 0.8,
+   "hedges": true
+  },
+  {
+   "company": "Amazon",
+   "doc": "AMAZON 2017 10K",
+   "q": "What is Amazon's year-over-year change in revenue from FY2016 to FY2017 (in units of percents and round to one decimal place)? Calculate what was asked by utilizing the line items clearly shown in the statement of income.",
+   "a": "To calculate the year-over-year change in revenue from FY2016 to FY2017, we use the following formula:\n\nPercentage Change = [(FY2017 Revenue - FY2016 Revenue) / FY2016 Revenue] * 100\n\nFrom the statement of income, we have:\n\nFY2016 Revenue = $135,987 million\nFY2017 Revenue = $177,866 million\n\nPlugging these numbers into the formula:\n\nPercentage Change = [($177,866 million - $135,987 million) / $135,987 million] * 100\nPercentage Change = ($41,879 million / $135,987 million) * 100\nPercentage Change = 0.308 * 100\nPercentage Change = 30.8%\n\nTherefore, Amazon's year-over-year change in revenue from FY2016 to FY2017 is 30.8%.",
+   "figs": [
+    {
+     "f": "$135,987 million",
+     "page": 18,
+     "worked": false,
+     "pct": false,
+     "label": 0.0
+    },
+    {
+     "f": "$177,866 million",
+     "page": 18,
+     "worked": false,
+     "pct": false,
+     "label": 0.0
+    },
+    {
+     "f": "$41,879 million",
+     "page": null,
+     "worked": false,
+     "pct": false,
+     "label": null
+    },
+    {
+     "f": "0.308",
+     "page": null,
+     "worked": false,
+     "pct": false,
+     "label": null
+    },
+    {
+     "f": "30.8%",
+     "page": null,
+     "worked": false,
+     "pct": true,
+     "label": null
+    }
+   ],
+   "sums": [],
+   "truth": "30.8%",
+   "n_others": 5,
+   "wrong": false,
+   "risk": 0.179,
+   "others": 0.8,
+   "hedges": false
+  }
+ ]
+}
