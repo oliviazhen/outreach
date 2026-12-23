@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# Raw price files come from Investing.com, whose terms don't allow redistribution.
+# Download them yourself (see data_raw/README.md).
+data_raw/*.csv

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASX 200 pre-open sheet</title>
+
+<style>
+  :root {
+    --ink: #14213d; --ink2: #4a5568; --muted: #8a94a6; --line: #e3e7ee; --bg: #ffffff; --band: #f5f7fa;
+    --accent: #0f766e; --accent-soft: #d5ece9;
+    --normal: #5b6472; --caution: #b45309; --alert: #b91c1c;
+    --up: #0f766e; --down: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color: var(--ink); background: var(--bg); line-height: 1.55; font-size: 16px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header.hero { background: var(--ink); color: #fff; padding: 64px 0 48px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: #9fb3c8; margin: 0 0 12px; }
+  h1 { font-size: 38px; line-height: 1.15; margin: 0 0 16px; max-width: 760px; font-weight: 700; }
+  .lede { color: #cbd5e1; max-width: 700px; margin: 0; font-size: 17px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+  .stat .num { font-size: 34px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+  .stat .lbl { font-size: 13px; color: #9fb3c8; }
+  nav { position: sticky; top: 0; background: #fff; border-bottom: 1px solid var(--line); z-index: 5; }
+  nav .wrap { display: flex; gap: 22px; overflow-x: auto; }
+  nav a { padding: 14px 0; color: var(--ink2); text-decoration: none; font-size: 14px; white-space: nowrap; }
+  nav a:hover { color: var(--accent); }
+  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+  section.alt { background: var(--band); }
+  h2 { font-size: 26px; margin: 0 0 8px; }
+  .num-tag { color: var(--accent); font-weight: 700; margin-right: 8px; }
+  .sub { color: var(--ink2); margin: 0 0 28px; max-width: 720px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-weight: 600; color: var(--ink2); border-bottom: 1px solid var(--line); padding: 8px 10px; }
+  td { border-bottom: 1px solid var(--line); padding: 9px 10px; }
+  td.r, th.r { text-align: right; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+  .chart-title { font-weight: 600; font-size: 14px; margin: 0 0 4px; }
+  .chart-note { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+  svg text { font-family: inherit; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; padding: 3px 10px;
+           border-radius: 999px; text-transform: uppercase; letter-spacing: .05em; }
+  .b-normal { background: #eceef1; color: var(--normal); }
+  .b-caution { background: #fdf1e2; color: var(--caution); }
+  .b-alert { background: #fde8e8; color: var(--alert); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .takeaway { margin-top: 22px; padding-left: 14px; border-left: 3px solid var(--accent); color: var(--ink2); max-width: 760px; }
+
+  /* sheet */
+  .sheet { display: grid; grid-template-columns: 340px 1fr; gap: 28px; }
+  .controls label { display: block; font-size: 14px; font-weight: 600; margin: 18px 0 4px; }
+  .field { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+  .field label { margin: 0; }
+  .field input, #paste { font: inherit; font-size: 15px; font-variant-numeric: tabular-nums; border: 1px solid var(--line);
+    border-radius: 6px; padding: 5px 8px; color: var(--ink); }
+  .field input { width: 90px; text-align: right; }
+  #paste { width: 100%; margin-bottom: 4px; }
+  .field input:focus, #paste:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .hint { float: right; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .link-btn { margin-top: 18px; border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 7px 12px;
+    font-size: 13px; cursor: pointer; color: var(--ink); width: 100%; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  .presets button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 6px 10px; font-size: 13px;
+                    cursor: pointer; color: var(--ink); }
+  .presets button.on { border-color: var(--accent); background: var(--accent-soft); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; }
+  .card h3 { margin: 0 0 2px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .out-row { display: grid; grid-template-columns: 130px 1fr; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .out-row:last-of-type { border-bottom: 0; }
+  .out-k { color: var(--ink2); font-size: 14px; }
+  .out-v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .out-s { display: block; font-size: 13px; font-weight: 400; color: var(--ink2); margin-top: 2px; }
+  .then { margin-top: 14px; font-size: 13px; color: var(--ink2); background: var(--band); border-radius: 8px; padding: 10px 12px; display: none; }
+  .scale { position: relative; height: 10px; border-radius: 5px; margin: 10px 0 4px;
+           background: linear-gradient(90deg, #dfe3e8 0 90%, #f7d9b0 90% 97%, #f4b8b8 97% 100%); }
+  .scale .pin { position: absolute; top: -5px; width: 4px; height: 20px; background: var(--ink); border-radius: 2px; transform: translateX(-2px); }
+  .scale-l { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+  .tip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px; padding: 6px 9px;
+         border-radius: 6px; opacity: 0; transition: opacity .1s; z-index: 10; }
+  .paper-wrap { display: grid; grid-template-columns: 170px 1fr; gap: 24px; }
+  .toc { position: sticky; top: 64px; align-self: start; display: flex; flex-direction: column; gap: 2px; }
+  .toc a { font-size: 13px; color: var(--ink2); text-decoration: none; padding: 5px 10px; border-left: 2px solid var(--line); }
+  .toc a.on { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+  .progress { height: 3px; background: var(--line); margin-top: 12px; border-radius: 2px; }
+  #pbar { height: 3px; width: 0; background: var(--accent); border-radius: 2px; }
+  .paper { background: #fff; border: 1px solid var(--line); border-radius: 10px; height: 640px; overflow-y: auto;
+    padding: 36px 48px; font-family: "Latin Modern Roman", "CMU Serif", Georgia, "Times New Roman", serif; font-size: 16px;
+    line-height: 1.6; scroll-behavior: smooth; }
+  .paper .ptitle { font-size: 22px; text-align: center; font-weight: 400; margin: 0 0 6px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+  .paper .pauthor { text-align: center; font-size: 14px; color: var(--ink2); margin: 0 0 24px; }
+  .paper h4 { font-size: 17px; margin: 26px 0 8px; }
+  .paper .abs { font-size: 14.5px; margin: 0 24px; }
+  .paper li { margin-bottom: 6px; }
+  .paper .refs { font-size: 14px; }
+  .ptab { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0 8px; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+  .ptab th { font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--ink); padding: 6px 8px; text-align: right; }
+  .ptab td { border: 0; padding: 5px 8px; text-align: right; }
+  .ptab th:first-child, .ptab td:first-child { text-align: left; }
+  .tcap { font-size: 13.5px; margin: 20px 0 6px; font-style: italic; }
+  .tnote { font-size: 14px; color: var(--ink2); }
+  .eq { text-align: center; margin: 14px 0; overflow-x: auto; font-size: 17px; }
+  .eq math { font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", serif; }
+  @media (max-width: 820px) { .paper-wrap { grid-template-columns: 1fr; } .toc { display: none; } .paper { padding: 22px; } }
+  footer { background: var(--ink); color: #9fb3c8; padding: 36px 0; font-size: 13px; }
+  footer a { color: #fff; }
+  .up { color: var(--up); } .down { color: var(--down); }
+  @media (max-width: 820px) {
+    .stats { grid-template-columns: repeat(2, 1fr); } .sheet, .grid2 { grid-template-columns: 1fr; } h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">ASX 200 · pre-open research</p>
+  <h1>What does last night's US session mean for this morning's ASX?</h1>
+  <p class="lede">A pre-open sheet from overnight S&amp;P 500, US VIX and AUD/USD moves. Walk-forward tested, 2016–2026.</p>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#sheet">Pre-open sheet</a><a href="#direction">1 Direction</a><a href="#size">2 Size</a>
+  <a href="#seller">3 Option seller</a><a href="#record">Track record</a><a href="#method">Paper</a>
+</div></nav>
+
+<section id="sheet"><div class="wrap">
+  <h2>The pre-open sheet</h2>
+  <p class="sub">Models fitted to <span id="lastday"></span>.</p>
+  <div class="sheet">
+    <div class="controls">
+      <div class="presets" id="presets"></div>
+      <label for="paste">Paste overnight moves (%) <span class="hint">S&amp;P, VIX, AUD</span></label>
+      <input type="text" id="paste" placeholder="-1.2, 8.5, -0.3" autocomplete="off">
+      <div class="field"><label for="n-sp">S&amp;P 500 overnight</label><span><input type="number" id="n-sp" step="0.01"> %</span></div>
+      <input type="range" id="sp" min="-12" max="10" step="0.05">
+      <div class="field"><label for="n-vix">US VIX overnight</label><span><input type="number" id="n-vix" step="0.1"> %</span></div>
+      <input type="range" id="vix" min="-40" max="120" step="0.5">
+      <div class="field"><label for="n-aud">AUD/USD overnight</label><span><input type="number" id="n-aud" step="0.01"> %</span></div>
+      <input type="range" id="aud" min="-4" max="4" step="0.05">
+      <div class="field"><label for="n-iv">ASX VIX, last close</label><span><input type="number" id="n-iv" step="0.01"> &nbsp;&nbsp;</span></div>
+      <input type="range" id="iv" min="8" max="50" step="0.1">
+      <button class="link-btn" id="copy">Copy link to this sheet</button>
+    </div>
+    <div class="card">
+      <h3>ASX 200 · before the 10 am open</h3>
+      <div class="out-row"><div class="out-k">Direction</div><div class="out-v" id="o-dir"></div></div>
+      <div class="out-row"><div class="out-k">Size of move</div><div class="out-v" id="o-size"></div></div>
+      <div class="out-row"><div class="out-k">Vol flag</div><div class="out-v" id="o-flag"></div></div>
+      <div class="then" id="then"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="direction" class="alt"><div class="wrap">
+  <h2><span class="num-tag">1</span>Last night's US session calls the ASX day's direction</h2>
+  <p class="sub">Linear regression, close to close.</p>
+  <div class="grid2">
+    <table id="t-dir"></table>
+    <div><p class="chart-title">Strong calls right, by year</p>
+      <p class="chart-note">Predicted move &gt;0.5% · dashed: always "up" (<span id="up-rate"></span>)</p><div id="c-year"></div></div>
+  </div>
+  <p class="takeaway" id="k-dir"></p>
+</div></section>
+
+<section id="size"><div class="wrap">
+  <h2><span class="num-tag">2</span>Flagged mornings move far more than the VIX priced</h2>
+  <p class="sub">Flags: top 10% (caution) and 3% (alert) of past vol adjustments.</p>
+  <div class="grid2">
+    <table id="t-flags"></table>
+    <div><p class="chart-title">Actual move by flag</p>
+      <p class="chart-note">Dashed: 1.00× = as priced</p><div id="c-flags"></div></div>
+  </div>
+  <p class="takeaway" id="k-size"></p>
+</div></section>
+
+<section id="seller" class="alt"><div class="wrap">
+  <h2><span class="num-tag">3</span>A third of an option seller's losses came on alert mornings</h2>
+  <p class="sub">Short ATM ASX 200 options at the ASX VIX, delta-hedged daily.</p>
+  <div class="grid2">
+    <table id="t-rules"></table>
+    <div><p class="chart-title">Share of each year's losses on alert mornings</p>
+      <div id="c-loss"></div></div>
+  </div>
+  <p class="takeaway" id="k-seller"></p>
+</div></section>
+
+<section id="record"><div class="wrap">
+  <h2>Track record: the last ten mornings</h2>
+
+  <table id="t-recent"></table>
+</div></section>
+
+<section id="method" class="alt"><div class="wrap">
+  <h2 style="margin-bottom:24px">Overnight US Information and the ASX&nbsp;200: A Walk-Forward Pre-Open Sheet for Options Desks</h2>
+  <div class="paper-wrap">
+    <aside class="toc" id="toc">
+      <a href="#p-abs">Abstract</a><a href="#p-1">1 Motivation</a><a href="#p-2">2 Data</a><a href="#p-3">3 Method</a>
+      <a href="#p-4">4 Assumptions</a><a href="#p-5">5 Results</a><a href="#p-6">6 Limitations</a><a href="#p-ref">References</a>
+      <div class="progress"><div id="pbar"></div></div>
+    </aside>
+    <article class="paper" id="paper">
+      <p class="pauthor">Olivia Zhen · Bachelor of Advanced Computing and Commerce, University of Sydney · December 2026</p>
+
+      <h4 id="p-abs">Abstract</h4>
+      <p class="abs">I test whether overnight moves in the S&amp;P&nbsp;500, the US VIX and AUD/USD, all observed before the 10&nbsp;am Sydney
+      open, help an ASX&nbsp;200 options desk anticipate the day ahead. Two models are estimated walk-forward on 2016–2026: a linear model
+      of the day's return and a log-variance model of its realised variance. The return model calls direction correctly 66.7% of the
+      time (54.6% for always predicting a rise) and 83.9% on the 12.9% of mornings with a predicted move above 0.5%. Overnight
+      information lowers variance-forecast loss (QLIKE) by 8.0% (Diebold–Mariano <i>t</i> = −5.85). Mornings flagged “alert” are 4.2% of
+      days but 34.1% of the losses of a delta-hedged short at-the-money option, against 24.0% for a simple VIX rule.</p>
+
+      <h4 id="p-1">1 Motivation</h4>
+      <p>An options market maker quotes volatility from the open. The night's news usually arrives through the US session, which closes
+      two to three hours before the ASX opens, yet the ASX&nbsp;200 VIX is set at the previous afternoon's close. The question is practical:
+      <i>before the open, which way is the ASX likely to move, how far relative to what the VIX priced, and is tonight unusual?</i>
+      The aim is a tool, not a strategy: a pre-open sheet with every number tested only on information available at the time.</p>
+
+      <h4 id="p-2">2 Data</h4>
+      <p>Daily closes from Investing.com, January 2013 – 18 December 2026: S&amp;P/ASX&nbsp;200, S&amp;P/ASX&nbsp;200 VIX, S&amp;P&nbsp;500, CBOE VIX, AUD/USD.</p>
+      <ul>
+        <li><b>The ASX 200 “open” is not used.</b> It equals the previous close on 94% of days, so returns are close to close.</li>
+        <li><b>One ASX VIX value is replaced.</b> 12 Mar 2020 reads 23.0 (−36% on a −7.4% day) before returning to 42.3; it is set to the
+        neighbours' average, 39.1. Likely cause, unconfirmed: option quotes disappearing in the sell-off.</li>
+        <li><b>Non-trading rows are dropped:</b> 80 VIX rows on ASX holidays and weekends, and the unfinished latest session.</li>
+      </ul>
+
+      <h4 id="p-3">3 Method</h4>
+      <p><b>Timing.</b> For ASX day <i>t</i> and overnight series <i>P</i>, the move uses the last close dated strictly before each ASX day:</p>
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>m</mi><mi>t</mi></msub><mo>=</mo><mi>log</mi><mo>⁡</mo><msub><mi>P</mi><mrow><mi>τ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></msub><mo>−</mo><mi>log</mi><mo>⁡</mo><msub><mi>P</mi><mrow><mi>τ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msub><mo separator="true">,</mo><mspace width="2em"/><mi>τ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">{</mo><mi>s</mi><mo>:</mo><mi>s</mi><mo>&lt;</mo><mi>t</mi><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">m_t = \log P_{\tau(t)} - \log P_{\tau(t-1)}, \qquad \tau(t) = \max\{s : s &lt; t\}</annotation></semantics></math></span></div>
+      <p>After an ASX holiday the move accumulates every missed US session. A test checks no same-day close is used.</p>
+      <p><b>Direction.</b> With <i>r<sub>t</sub></i> the close-to-close return in %, estimated by OLS; a strong call is |<i>r̂<sub>t</sub></i>| &gt; 0.5%:</p>
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>r</mi><mi>t</mi></msub><mo>=</mo><mi>α</mi><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><msubsup><mi>m</mi><mi>t</mi><mrow><mi>S</mi><mi>P</mi></mrow></msubsup><mo>+</mo><msub><mi>β</mi><mn>2</mn></msub><msubsup><mi>m</mi><mi>t</mi><mrow><mi>V</mi><mi>I</mi><mi>X</mi></mrow></msubsup><mo>+</mo><msub><mi>β</mi><mn>3</mn></msub><msubsup><mi>m</mi><mi>t</mi><mrow><mi>A</mi><mi>U</mi><mi>D</mi></mrow></msubsup><mo>+</mo><msub><mi>ε</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">r_t = \alpha + \beta_1 m^{SP}_t + \beta_2 m^{VIX}_t + \beta_3 m^{AUD}_t + \varepsilon_t</annotation></semantics></math></span></div>
+      <p><b>Size.</b> A log-HAR model (Corsi, 2009) of the day's annualised variance σ²<sub><i>t</i></sub> = 252(100<i>r<sub>t</sub></i>)²:</p>
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>log</mi><mo>⁡</mo><msubsup><mi>σ</mi><mi>t</mi><mn>2</mn></msubsup><mo>=</mo><msub><mi>γ</mi><mn>0</mn></msub><mo>+</mo><msub><mi>γ</mi><mi>d</mi></msub><mi>log</mi><mo>⁡</mo><mi>R</mi><msubsup><mi>V</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><mrow><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>+</mo><msub><mi>γ</mi><mi>w</mi></msub><mi>log</mi><mo>⁡</mo><mi>R</mi><msubsup><mi>V</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><mrow><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>+</mo><msub><mi>γ</mi><mi>m</mi></msub><mi>log</mi><mo>⁡</mo><mi>R</mi><msubsup><mi>V</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><mrow><mo stretchy="false">(</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>+</mo><msub><mi>γ</mi><mi>v</mi></msub><mi>log</mi><mo>⁡</mo><msubsup><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">X</mi></mrow><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></msubsup><mo>+</mo><msub><mi>u</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\log\sigma^2_t = \gamma_0 + \gamma_d\log RV^{(d)}_{t-1} + \gamma_w\log RV^{(w)}_{t-1} + \gamma_m\log RV^{(m)}_{t-1} + \gamma_v\log \mathrm{VIX}^2_{t-1} + u_t</annotation></semantics></math></span></div>
+      <p>The overnight model adds |<i>m</i><sup>SP</sup>|, <i>m</i><sup>VIX</sup> and |<i>m</i><sup>AUD</sup>|. Forecasts return to levels with
+      Duan's (1983) smearing estimator, since the normal-error correction overstated daily variance about twofold:</p>
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mover accent="true"><mi>σ</mi><mo>^</mo></mover><mi>t</mi><mn>2</mn></msubsup><mo>=</mo><msup><mi>e</mi><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>t</mi></msub></msup><mo>⋅</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mi>n</mi></mfrac></mstyle><mstyle scriptlevel="0" displaystyle="false"><msub><mo>∑</mo><mi>i</mi></msub><msup><mi>e</mi><msub><mover accent="true"><mi>u</mi><mo>^</mo></mover><mi>i</mi></msub></msup></mstyle></mrow><annotation encoding="application/x-tex">\hat\sigma^2_t = e^{\hat y_t}\cdot\tfrac{1}{n}\textstyle\sum_i e^{\hat u_i}</annotation></semantics></math></span></div>
+      <p><b>Flags.</b> The vol adjustment is σ̂<sup>over</sup> − σ̂<sup>base</sup>; caution and alert are its 90th and 97th percentiles on the training days.</p>
+      <p><b>Walk-forward.</b> Both models refit every 21 trading days on all earlier days (expanding from Jan 2013) after a three-year window.</p>
+      <p><b>Evaluation.</b> Hit rate; out-of-sample <i>R</i>² against the historical mean (Campbell &amp; Thompson, 2008); QLIKE (Patton, 2011)
+      with Diebold–Mariano tests; and the daily P&amp;L of a short ATM option hedged at the close (Carr &amp; Wu, 2009):</p>
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mtext>P&amp;L</mtext><mi>t</mi></msub><mo>=</mo><mfrac><mrow><msubsup><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">X</mi></mrow><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></msubsup><mi mathvariant="normal">/</mi><mn>252</mn><mo>−</mo><mo stretchy="false">(</mo><mn>100</mn><mtext> </mtext><msub><mi>r</mi><mi>t</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><mtext> </mtext><msub><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">X</mi></mrow><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{P\&amp;L}_t = \frac{\mathrm{VIX}^2_{t-1}/252 - (100\,r_t)^2}{2\,\mathrm{VIX}_{t-1}}</annotation></semantics></math></span></div>
+
+      <h4 id="p-4">4 Assumptions</h4>
+      <ol>
+        <li>Relationships are linear (in returns or log variance) and stable enough for an expanding window; the S&amp;P/VIX split shifts as the two are highly correlated.</li>
+        <li>The seller trades at the VIX, hedges once a day at the close, and pays no costs.</li>
+        <li>The previous close's ASX 200 VIX is the market's price for the next day's variance.</li>
+        <li>Investing.com closes are accurate apart from the one corrected value.</li>
+      </ol>
+
+      <h4 id="p-5">5 Results</h4>
+      <p class="tcap">Table 1. Direction of the ASX 200 day, Jan 2016 – Dec 2026 (2,765 days)</p>
+      <table class="ptab">
+        <tr><th>Model</th><th>Hit rate</th><th>Hit rate, strong calls</th><th>Strong calls</th><th>Out-of-sample <i>R</i>²</th></tr>
+        <tr><td>Overnight (S&amp;P, VIX, AUD)</td><td>66.7%</td><td>83.9%</td><td>12.9%</td><td>9.4%</td></tr>
+        <tr><td>S&amp;P only</td><td>66.6%</td><td>83.1%</td><td>10.9%</td><td>6.8%</td></tr>
+        <tr><td>Always up</td><td>54.6%</td><td>–</td><td>–</td><td>–</td></tr>
+      </table>
+
+      <p class="tcap">Table 2. Significance of the direction calls</p>
+      <table class="ptab">
+        <tr><th>Test</th><th>Right / calls</th><th>Benchmark</th><th><i>z</i></th></tr>
+        <tr><td>All days</td><td>1,843 / 2,762</td><td>54.6% (always up)</td><td>12.8</td></tr>
+        <tr><td>Strong calls</td><td>298 / 355</td><td>50% (coin flip)</td><td>12.8</td></tr>
+      </table>
+
+      <p class="tcap">Table 3. Strong-call hit rate by year</p>
+      <table class="ptab">
+        <tr><th>Year</th><th>2016</th><th>2017</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr>
+        <tr><td>Hit rate</td><td>74%</td><td>90%</td><td>80%</td><td>91%</td><td>67%</td><td>87%</td><td>95%</td><td>93%</td><td>92%</td><td>89%</td><td>88%</td></tr>
+        <tr><td>Calls</td><td>42</td><td>10</td><td>60</td><td>35</td><td>43</td><td>30</td><td>21</td><td>14</td><td>25</td><td>35</td><td>41</td></tr>
+      </table>
+
+      <p class="tcap">Table 4. Latest direction coefficients (% ASX per 1% overnight move)</p>
+      <table class="ptab">
+        <tr><th>Intercept</th><th>S&amp;P 500</th><th>US VIX</th><th>AUD/USD</th></tr>
+        <tr><td>0.013</td><td>0.142</td><td>−0.028</td><td>0.051</td></tr>
+      </table>
+
+      <p class="tcap">Table 5. Variance forecasts, Feb 2016 – Dec 2026 (2,743 days)</p>
+      <table class="ptab">
+        <tr><th>Forecast</th><th>QLIKE</th><th>vs base</th><th>DM <i>t</i></th></tr>
+        <tr><td>ASX VIX alone</td><td>1.332</td><td>+1.6%</td><td>–</td></tr>
+        <tr><td>History + VIX (base)</td><td>1.311</td><td>–</td><td>–</td></tr>
+        <tr><td>Base + overnight</td><td>1.205</td><td>−8.0%</td><td>−5.85</td></tr>
+      </table>
+
+      <p class="tcap">Table 6. Moves by flag (multiple of the ASX VIX's priced move)</p>
+      <table class="ptab">
+        <tr><th>Flag</th><th>Share of days</th><th>Expected</th><th>Actual</th></tr>
+        <tr><td>Normal</td><td>87.5%</td><td>0.80×</td><td>0.80×</td></tr>
+        <tr><td>Caution</td><td>8.3%</td><td>1.18×</td><td>1.16×</td></tr>
+        <tr><td>Alert</td><td>4.2%</td><td>3.00×</td><td>1.93×</td></tr>
+        <tr><td>All days</td><td>100%</td><td>0.93×</td><td>0.87×</td></tr>
+      </table>
+
+      <p class="tcap">Table 7. Short ATM option seller: losses on flagged mornings</p>
+      <table class="ptab">
+        <tr><th>Warning rule</th><th>Share of days</th><th>Share of losses</th><th>vs random</th><th>Average move</th></tr>
+        <tr><td>Alert (top 3%)</td><td>4.2%</td><td>34.1%</td><td>8.1×</td><td>1.93×</td></tr>
+        <tr><td>Caution or alert (top 10%)</td><td>12.5%</td><td>51.4%</td><td>4.1×</td><td>1.42×</td></tr>
+        <tr><td>US VIX up &gt;14% overnight</td><td>4.9%</td><td>24.0%</td><td>4.9×</td><td>1.64×</td></tr>
+      </table>
+
+      <p class="tcap">Table 8. Share of each year's losses on alert mornings</p>
+      <table class="ptab">
+        <tr><th>Year</th><th>2016</th><th>2017</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr>
+        <tr><td>Alert</td><td>25%</td><td>0%</td><td>67%</td><td>22%</td><td>59%</td><td>13%</td><td>41%</td><td>0%</td><td>9%</td><td>37%</td><td>13%</td></tr>
+      </table>
+      <p class="tnote">Alert-day size is overstated (Table 6): the flag is reliable, its predicted size an upper estimate.
+      Selling at the VIX roughly broke even over the period (+7 vol points).</p>
+
+      <h4 id="p-6">6 Limitations and further work</h4>
+      <p>Daily data make this a pre-open risk input, not an intraday strategy; the index has no usable opening gap; P&amp;L ignores costs
+      and vega. Caution-or-alert fired on 12.5% of days, not 10%, as recent overnight moves were larger than in training.
+      Next: ASX SPI&nbsp;200 futures, which trade overnight, to model the opening gap; intraday data to separate the open from the session.</p>
+
+      <h4 id="p-ref">References</h4>
+      <ol class="refs">
+        <li>Campbell, J. Y. &amp; Thompson, S. B. (2008). Predicting excess stock returns out of sample. <i>Review of Financial Studies</i>, 21(4).</li>
+        <li>Carr, P. &amp; Wu, L. (2009). Variance risk premiums. <i>Review of Financial Studies</i>, 22(3).</li>
+        <li>Corsi, F. (2009). A simple approximate long-memory model of realized volatility. <i>Journal of Financial Econometrics</i>, 7(2).</li>
+        <li>Diebold, F. X. &amp; Mariano, R. S. (1995). Comparing predictive accuracy. <i>Journal of Business &amp; Economic Statistics</i>, 13(3).</li>
+        <li>Duan, N. (1983). Smearing estimate: a nonparametric retransformation method. <i>JASA</i>, 78(383).</li>
+        <li>Patton, A. J. (2011). Volatility forecast comparison using imperfect volatility proxies. <i>Journal of Econometrics</i>, 160(1).</li>
+      </ol>
+    </article>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  Independent student project using public Investing.com data · not investment advice ·
+  <a href="https://github.com/oliviazhen/outreach/tree/main/trading/asx-pre-open">Code on GitHub</a>
+</div></footer>
+
+<div class="tip" id="tip"></div>
+
+<script>
+const D = __DATA__;
+const M = D.model, R = D.results;
+const $ = id => document.getElementById(id);
+const pct = (v, d = 0) => (100 * v).toFixed(d) + "%";
+const sgn = (v, d = 2) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
+const badge = f => `<span class="badge b-${f}"><span class="dot"></span>${f}</span>`;
+
+/* ---------- hero ---------- */
+const full = R.direction[0], alert = R.rules[0], fAlert = R.flags.find(f => f.flag === "alert");
+$("stats").innerHTML = [
+  [pct(full.hit_strong), "strong-call hit rate"],
+  [pct(alert.losses), `of seller losses on ${pct(alert.days)} of mornings`],
+  [fAlert.actual.toFixed(2) + "×", "priced move on alert days"],
+  [pct(-R.qlike_gain), "lower size-forecast error"],
+].map(([n, l]) => `<div class="stat"><div class="num">${n}</div><div class="lbl">${l}</div></div>`).join("");
+
+/* ---------- the live sheet: same equations as 6_sheet.py ---------- */
+const lg = p => 100 * Math.log(1 + p / 100);              // % move -> 100 * log move
+const dot = (b, x) => b.reduce((s, v, i) => s + v * x[i], 0);
+function hist(iv) {
+  const h = M.hist, f = v => Math.log(Math.max(v * v, M.floor));
+  return [1, f(h.rv_d), f(h.rv_w), f(h.rv_m), f(iv)];
+}
+function run(sp, vix, aud, iv) {
+  const s = lg(sp), v = lg(vix), a = lg(aud);
+  const dir = M.dir[0] + M.dir[1] * s + M.dir[2] * v + M.dir[3] * a;
+  const xb = hist(iv), xo = xb.concat([Math.abs(s), v, Math.abs(a)]);
+  const volB = Math.sqrt(Math.exp(dot(M.base, xb) + M.base_smear));
+  const volO = Math.sqrt(Math.exp(dot(M.over, xo) + M.over_smear));
+  const adj = volO - volB;
+  const flag = adj >= M.alert ? "alert" : adj >= M.caution ? "caution" : "normal";
+  let p = M.adj_pct.findIndex(q => q > adj); p = p < 0 ? 100 : Math.max(p - 1, 0);
+  return { dir, vol: volO, x: volO / iv, range: volO / Math.sqrt(252), adj, flag, p };
+}
+const S = { sp: M.today.sp, vix: M.today.vix, aud: M.today.aud, iv: M.hist.iv, preset: 0 };
+const presets = [{ label: `This morning (${M.today.date})`, sp: M.today.sp, vix: M.today.vix, aud: M.today.aud }]
+  .concat([{ label: "Quiet night", sp: 0.1, vix: -2, aud: 0.05 }]).concat(D.presets);
+$("presets").innerHTML = presets.map((p, i) => `<button data-i="${i}">${p.label}</button>`).join("");
+$("presets").onclick = e => {
+  const i = e.target.dataset.i; if (i === undefined) return;
+  Object.assign(S, { sp: presets[i].sp, vix: presets[i].vix, aud: presets[i].aud, iv: M.hist.iv, preset: +i }); draw();
+};
+const KEYS = ["sp", "vix", "aud", "iv"];
+KEYS.forEach(k => {
+  $(k).oninput = e => { S[k] = +e.target.value; S.preset = -1; draw(k); };           // slider
+  $("n-" + k).oninput = e => { if (e.target.value === "" || isNaN(+e.target.value)) return;
+    S[k] = +e.target.value; S.preset = -1; draw("n-" + k); };                       // typed number
+});
+// Paste "S&P, VIX, AUD" (and optionally the ASX VIX) in one go: any separators, % signs allowed
+$("paste").oninput = e => {
+  const n = (e.target.value.match(/[-+−]?\d*\.?\d+/g) || []).map(t => +t.replace("−", "-"));
+  if (n.length < 3) return;
+  [S.sp, S.vix, S.aud] = n; if (n.length > 3) S.iv = n[3]; S.preset = -1; draw("paste");
+};
+// Pre-fill from the link: ?sp=-1.2&vix=8.5&aud=-0.3&iv=14
+const q = new URLSearchParams(location.search);
+if (KEYS.some(k => q.has(k))) { KEYS.forEach(k => { if (q.has(k) && !isNaN(+q.get(k))) S[k] = +q.get(k); }); S.preset = -1; }
+$("copy").onclick = () => {
+  const url = location.origin + location.pathname + "?" + KEYS.map(k => `${k}=${+S[k].toFixed(2)}`).join("&");
+  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(
+    () => { $("copy").textContent = "Link copied"; setTimeout(() => $("copy").textContent = "Copy link to this sheet", 1500); },
+    () => prompt("Copy this link:", url));
+};
+$("lastday").textContent = M.last_day;
+
+function draw(from) {
+  KEYS.forEach(k => { $(k).value = S[k]; if (from !== "n-" + k) $("n-" + k).value = +S[k].toFixed(2); });
+  [...$("presets").children].forEach((b, i) => b.classList.toggle("on", i === S.preset));
+  const o = run(S.sp, S.vix, S.aud, S.iv);
+  const strong = Math.abs(o.dir) > 0.5;
+  $("o-dir").innerHTML = `<span class="${o.dir >= 0 ? "up" : "down"}">${o.dir >= 0 ? "▲ Up" : "▼ Down"} ${sgn(o.dir)}%</span>
+    <span class="out-s">${strong ? `Strong call · ${pct(full.hit_strong)} hit rate` : `Weak call · ${pct(full.hit_all)} hit rate`}</span>`;
+  $("o-size").innerHTML = `${o.x.toFixed(2)}× the ASX VIX
+    <span class="out-s">Vol ${o.vol.toFixed(1)} vs VIX ${S.iv.toFixed(1)} · ±${o.range.toFixed(2)}%</span>`;
+  $("o-flag").innerHTML = `${badge(o.flag)} <span style="font-size:15px;font-weight:600"> ${sgn(o.adj)} vol pts</span>
+    <div class="scale"><div class="pin" style="left:${o.p}%"></div></div>
+    <div class="scale-l"><span>Normal</span><span>Caution (top 10%) · Alert (top 3%)</span></div>
+    <span class="out-s">${o.p}th percentile</span>`;
+  const pr = presets[S.preset];
+  $("then").style.display = pr && pr.actual !== undefined ? "block" : "none";
+  if (pr && pr.actual !== undefined)
+    $("then").innerHTML = `<b>Actual:</b> ${sgn(pr.actual)}% (${pr.actual_x.toFixed(2)}×) · flagged ${pr.flag_then} at the time`;
+}
+draw();
+
+/* ---------- simple bar chart: one series, hover tooltips ---------- */
+const tip = $("tip");
+function bars(el, rows, { max, fmt, ref, refLabel, color = "var(--accent)" }) {
+  const W = 460, H = 230, L = 40, B = 26, T = 10, bw = (W - L) / rows.length;
+  const y = v => T + (H - T - B) * (1 - v / max);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
+  [0, .25, .5, .75, 1].forEach(t => {
+    const v = max * t; s += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e7ee"/>` +
+      `<text x="${L - 6}" y="${y(v) + 4}" font-size="10" fill="#8a94a6" text-anchor="end">${fmt(v)}</text>`;
+  });
+  rows.forEach((r, i) => {
+    const x = L + i * bw + bw * .2, w = bw * .6, h = Math.max(H - B - y(r.v), 0), c = r.color || color;
+    s += `<path d="M${x},${H - B} v${-Math.max(h - 4, 0)} q0,-4 4,-4 h${w - 8} q4,0 4,4 v${Math.max(h - 4, 0)} z" fill="${c}"
+           data-tip="${r.tip}"/>` +
+         `<rect x="${L + i * bw}" y="${T}" width="${bw}" height="${H - T - B}" fill="transparent" data-tip="${r.tip}"/>` +
+         `<text x="${x + w / 2}" y="${H - 8}" font-size="11" fill="#4a5568" text-anchor="middle">${r.label}</text>`;
+  });
+  if (ref !== undefined) s += `<line x1="${L}" x2="${W}" y1="${y(ref)}" y2="${y(ref)}" stroke="#14213d" stroke-dasharray="4 3"/>`;
+  el.innerHTML = s + "</svg>";
+  el.querySelectorAll("[data-tip]").forEach(n => {
+    n.onmousemove = e => { tip.textContent = n.dataset.tip; tip.style.opacity = 1;
+      tip.style.left = e.clientX + 12 + "px"; tip.style.top = e.clientY - 28 + "px"; };
+    n.onmouseleave = () => tip.style.opacity = 0;
+  });
+}
+
+/* ---------- 1 direction ---------- */
+$("t-dir").innerHTML = `<tr><th>Model</th><th class="r">Right, all days</th><th class="r">Right, strong calls</th>
+  <th class="r">Strong calls</th><th class="r">R²</th></tr>` +
+  R.direction.map(r => `<tr><td>${r.model}</td><td class="r">${pct(r.hit_all, 1)}</td>
+    <td class="r">${r.hit_strong == null ? "–" : pct(r.hit_strong, 1)}</td>
+    <td class="r">${r.share_strong == null ? "–" : pct(r.share_strong)}</td>
+    <td class="r">${r.oos_r2 == null ? "–" : pct(r.oos_r2, 1)}</td></tr>`).join("");
+bars($("c-year"), R.strong_year.map(r => ({ v: r.hit, label: "'" + String(r.year).slice(2),
+  tip: `${r.year}: ${pct(r.hit)} right on ${r.n} strong calls` })),
+  { max: 1, fmt: v => pct(v), ref: R.direction[2].hit_all });
+$("up-rate").textContent = pct(R.direction[2].hit_all);
+$("k-dir").textContent = `VIX and AUD add little to direction beyond the S&P, but lift R² from ${pct(R.direction[1].oos_r2, 1)} to ${pct(full.oos_r2, 1)}.`;
+
+/* ---------- 2 size ---------- */
+$("t-flags").innerHTML = `<tr><th>Flag</th><th class="r">Share of days</th><th class="r">Expected</th><th class="r">Actual</th></tr>` +
+  R.flags.map(r => `<tr><td>${badge(r.flag)}</td><td class="r">${pct(r.share)}</td>
+    <td class="r">${r.expected.toFixed(2)}×</td><td class="r"><b>${r.actual.toFixed(2)}×</b></td></tr>`).join("");
+bars($("c-flags"), R.flags.map(r => ({ v: r.actual, label: r.flag, color: `var(--${r.flag})`,
+  tip: `${r.flag}: moved ${r.actual.toFixed(2)}× the VIX-priced move (${Math.round(r.days)} days)` })),
+  { max: 2, fmt: v => v.toFixed(1) + "×", ref: 1 });
+$("k-size").textContent = `Overnight news cuts size-forecast error (QLIKE) by ${pct(-R.qlike_gain)}.`;
+
+/* ---------- 3 option seller ---------- */
+const names = { "Alert (top 3%)": "Alert", "Caution or alert (top 10%)": "Caution or alert", "US VIX up >14% overnight": "US VIX >+14%" };
+$("t-rules").innerHTML = `<tr><th>Warning rule</th><th class="r">Share of days</th><th class="r">Share of losses</th><th class="r">vs random</th></tr>` +
+  R.rules.map(r => `<tr><td>${names[r.rule] || r.rule}</td><td class="r">${pct(r.days)}</td>
+    <td class="r"><b>${pct(r.losses)}</b></td><td class="r">${(r.losses / r.days).toFixed(1)}×</td></tr>`).join("");
+bars($("c-loss"), R.loss_year.map(r => ({ v: r.alert, label: "'" + String(r.year).slice(2),
+  tip: `${r.year}: ${pct(r.alert)} of losses on alert mornings` })), { max: 0.8, fmt: v => pct(v) });
+$("k-seller").textContent = `Beats the simple VIX rule, and holds across years, not just 2020.`;
+
+/* ---------- track record ---------- */
+$("t-recent").innerHTML = `<tr><th>Morning</th><th class="r">Called</th><th class="r">Actual</th><th class="r">Right?</th>
+  <th>Flag</th><th class="r">Expected size</th><th class="r">Actual size</th></tr>` +
+  R.recent.slice().reverse().map(r => `<tr><td>${r.date}</td>
+    <td class="r ${r.pred >= 0 ? "up" : "down"}">${sgn(r.pred)}%</td><td class="r">${sgn(r.actual)}%</td>
+    <td class="r">${Math.sign(r.pred) === Math.sign(r.actual) ? "✓" : "✗"}</td><td>${badge(r.flag)}</td>
+    <td class="r">${r.exp_x.toFixed(2)}×</td><td class="r">${r.act_x.toFixed(2)}×</td></tr>`).join("");
+
+/* ---------- the paper: contents and reading progress ---------- */
+const paper = $("paper"), links = [...document.querySelectorAll("#toc a")];
+links.forEach(a => a.onclick = e => { e.preventDefault();
+  paper.scrollTo({ top: document.querySelector(a.getAttribute("href")).offsetTop - paper.offsetTop - 12, behavior: "smooth" }); });
+paper.addEventListener("scroll", () => {
+  $("pbar").style.width = (100 * paper.scrollTop / (paper.scrollHeight - paper.clientHeight)) + "%";
+  let cur = links[0];
+  links.forEach(a => { if (document.querySelector(a.getAttribute("href")).offsetTop - paper.offsetTop - 40 <= paper.scrollTop) cur = a; });
+  links.forEach(a => a.classList.toggle("on", a === cur));
+});
+links[0].classList.add("on");
+</script>
+</body>
+</html>

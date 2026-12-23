@@ -1,0 +1,9 @@
+# Raw and cleaned data (126 MB, HKEX data is not redistributed). Rebuild with the scripts.
+data/
+# Local leftovers
+_to_delete/
+hsivol_stages_4_to_8/
+__pycache__/
+.pytest_cache/
+.vscode/
+.DS_Store

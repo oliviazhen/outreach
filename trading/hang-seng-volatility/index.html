@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the premium thins</title>
+<meta name="claude:search" content="A scrolling research explainer on the volatility risk premium in Hang Seng Index options, written by a university student for a Hong Kong options market maker. Readers follow four findings with interactive charts, switch the premium between calm and stressed markets, compare forecasting models and drag a trading-cost slider, then reach a closing section on what it means for a volatility desk. Clean corporate look with white sections, a bold blue band, navy footer, green accents and a sticky top menu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Clean corporate research page: white sections, one bold blue band, navy footer, green accent. Raleway titles, Lato body. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1d29);--soft:light-dark(#f3f6f9,#11283a);--ink:light-dark(#3a424a,#e9eef2);--mute:light-dark(#6f7c89,#9fb0bf);--line:light-dark(#dde3e9,#24415a);--blue:#017bb5;--navy:#083954;--green:#33c44d;--grey:#9aa5b1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lato,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Raleway,sans-serif;font-weight:700;color:var(--ink);margin:0}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 max(4vw,18px)}
+.band{padding:clamp(52px,6vw,88px) 0}.band.soft{background:var(--soft)}
+.kick{font:700 13px Raleway,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin:0 0 10px}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.2;max-width:30ch;margin:0 0 24px;text-wrap:balance}
+p{max-width:68ch}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+.nav.stuck{box-shadow:0 4px 18px rgba(8,57,84,.12);animation:slide .45s ease}
+@keyframes slide{from{transform:translateY(-100%)}to{transform:none}}
+.nav .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.brand{font:700 15px Raleway,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}.brand span{color:var(--mute);font-weight:600}
+.links{display:flex;gap:4px 22px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.links::-webkit-scrollbar{display:none}
+.links a{flex:none;font:600 13.5px Raleway,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--mute);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.links a:hover,.links a.on{color:var(--green);border-color:var(--green)}
+@media(max-width:760px){.brand span{display:none}.nav .wrap{gap:12px}}
+</style>
+<nav class="nav" id="nav"><div class="wrap"><a class="brand" href="#top">Olivia Zhen <span>· Hang Seng volatility research</span></a>
+<div class="links"><a href="#premium">Premium</a><a href="#stress">Stress</a><a href="#forecast">Forecasting</a><a href="#trade">Trading</a><a href="#desk">For the desk</a></div></div></nav>
+
+<style>
+.hero{padding:clamp(48px,6vw,84px) 0 clamp(40px,5vw,64px)}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.04;letter-spacing:-.01em;margin:0 0 18px}
+.hero .lede{font-size:clamp(17px,1.5vw,19px);color:var(--mute);margin:0 0 24px}
+.rq{margin:0 0 34px;max-width:780px}
+.rq b{display:block;font:700 12.5px Raleway,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+.rq p{margin:0;font:600 clamp(18px,1.8vw,21px)/1.4 Raleway,sans-serif;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stat{display:block;text-decoration:none;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:20px 18px;box-shadow:0 2px 10px rgba(8,57,84,.06);transition:transform .25s,box-shadow .25s,border-color .25s}
+.stat:hover,.stat:focus-visible{border-color:var(--blue);outline:none}
+.stat b{display:block;font:800 clamp(28px,3vw,38px)/1.05 Raleway,sans-serif;color:var(--blue);margin-bottom:8px}
+.stat span{font-size:14.5px;color:var(--mute);line-height:1.45;display:block}
+.stat i{display:block;font:700 12px Raleway,sans-serif;font-style:normal;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-top:12px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.stats{grid-template-columns:1fr}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <p class="kick reveal">Independent research</p>
+  <h1 class="reveal">When the premium thins</h1>
+  <p class="lede reveal">Free Hang Seng volatility data stops in 2021, so I rebuilt the index from HKEX's daily option reports. It matches the official VHSI within a tenth of a point.</p>
+  <div class="rq reveal"><b>Research question</b><p>Can the volatility premium in Hang Seng options be forecast, and are sellers still paid for the risk just before a market turns?</p></div>
+  <div class="stats">
+    <a class="stat reveal" href="#premium"><b>2.8 → 1.5</b><span>premium in vol points, then vs now</span><i>The premium</i></a>
+    <a class="stat reveal" href="#stress"><b>12–13%</b><span>of implied vol in every regime</span><i>Stress</i></a>
+    <a class="stat reveal" href="#forecast"><b>0.97</b><span>weight on the option market's price</span><i>Forecasting</i></a>
+    <a class="stat reveal" href="#trade"><b>0 of 10</b><span>skipped months were losers</span><i>Trading it</i></a>
+  </div>
+</div></header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(22px,3vw,44px);align-items:start}
+.ex{font:700 14px Raleway,sans-serif;margin:0 0 6px;color:var(--ink)}.ex span{font:400 14px Lato,sans-serif;color:var(--mute)}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;font-size:13px;padding:7px 10px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .12s;z-index:3;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--mute);margin:8px 0 0}.lg i{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.note{font-size:13.5px;color:var(--mute);margin:10px 0 0}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:20px 20px 18px;box-shadow:0 2px 10px rgba(8,57,84,.06)}
+.band.soft .card{background:var(--bg)}
+.card h3{font:700 12.5px Raleway,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.card .big{font:800 clamp(32px,3.4vw,42px)/1.05 Raleway,sans-serif;color:var(--blue);margin:0 0 10px}
+.card p{margin:0 0 8px;font-size:15.5px}.card .cite{font-size:13px;color:var(--mute);margin:0}
+.desk{margin:14px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+.desk b{display:block;font:700 12.5px Raleway,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute);margin-bottom:4px}.desk p{margin:0;font-size:15.5px;font-weight:700}
+.seg{display:inline-flex;margin:0 12px 12px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:600 13px Raleway,sans-serif;letter-spacing:.5px;min-height:40px;padding:0 14px;border:0;background:var(--bg);color:var(--mute);cursor:pointer;transition:background .2s,color .2s}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="band soft" id="premium"><div class="wrap">
+  <p class="kick reveal">1 · The premium</p>
+  <h2 class="reveal">Sellers have been paid for 20 years, but the edge since October 2025 is about half the long-run level</h2>
+  <div class="grid">
+    <div class="reveal">
+      <p class="ex">Exhibit 1 <span>Daily premium, implied minus realised (vol points)</span></p>
+      <div class="fig" id="f1"><svg></svg><div class="tip"></div></div>
+      <div class="lg"><span><i style="background:var(--green)"></i>Sellers earned</span><span><i style="background:var(--grey)"></i>Sellers lost</span></div>
+    </div>
+    <div class="reveal">
+      <div class="card"><h3>The result</h3><p class="big">2.8 → 1.5 pts</p><p>Sellers won <strong>79%</strong> of days, now <strong>66%</strong>.</p><div class="desk"><b>For the desk</b><p>Losses began when options priced calm.</p></div><p class="cite">Consistent with Carr and Wu (2009)</p></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.rb{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px 12px;align-items:center;font-size:15px;margin:6px 0}
+.rb .bar{height:30px;background:var(--soft);border-radius:4px;position:relative;overflow:hidden}
+.band:not(.soft) .rb .bar{background:light-dark(#eef2f6,#11283a)}
+.rb .bar i{position:absolute;top:0;bottom:0;display:block;border-radius:4px;transition:left .5s,width .5s}
+.rb .bar em{position:absolute;top:0;font:700 13px/30px Raleway,sans-serif;font-style:normal;padding:0 8px;white-space:nowrap;transition:left .5s}
+.rb .meta{grid-column:2;font-size:13px;color:var(--mute);margin-top:-6px}
+</style>
+<section class="band" id="stress"><div class="wrap">
+  <p class="kick reveal">2 · Stress</p>
+  <h2 class="reveal">Sellers are paid more in stress only because volatility is higher, and calm markets have stopped paying</h2>
+  <div class="grid">
+    <div class="reveal">
+      <p class="ex">Exhibit 2 <span>Premium by market regime</span></p>
+      <div><span class="seg" id="rl"><button data-v="long" aria-pressed="true">2001 to 2021</button><button data-v="recent">2025 to 2026</button></span></div>
+      <div id="rg"></div>
+    </div>
+    <div class="reveal">
+      <div class="card"><h3>The result</h3><p class="big">12–13%</p><p>Since 2025, calm markets paid <strong>−1%</strong>.</p><div class="desk"><b>For the desk</b><p>Protect in calm markets.</p></div><p class="cite">Consistent with Cheng (2019)</p></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.mt{display:grid;gap:8px;margin:6px 0 0}
+.mr{display:grid;grid-template-columns:10em minmax(0,1fr) 7em;gap:12px;align-items:center;font-size:15px}
+.mr .bar{height:26px;background:light-dark(#e6ecf1,#1a3448);border-radius:4px;overflow:hidden}.mr .bar i{display:block;height:100%;background:var(--grey);border-radius:4px;transition:width .5s}
+.mr.best .bar i{background:var(--green)}
+.mr small{display:block;color:var(--mute);font-size:12.5px}
+.mr .dm{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}.mr .dm.sig{color:var(--ink);font-weight:700}
+@media(max-width:520px){.mr{grid-template-columns:7.5em minmax(0,1fr) 5.8em}}
+</style>
+<section class="band soft" id="forecast"><div class="wrap">
+  <p class="kick reveal">3 · Forecasting</p>
+  <h2 class="reveal">Could a model have seen it coming? The option market's own price was the hardest forecast to beat</h2>
+  <div class="grid">
+    <div class="reveal">
+      <p class="ex">Exhibit 3 <span>Forecast error, 2004–2021, shorter is better</span></p>
+      
+      <div class="mt" id="mt"></div>
+      
+    </div>
+    <div class="reveal">
+      <div class="card"><h3>The result</h3><p class="big">0.97</p><p>Past volatility adds almost nothing.</p><div class="desk"><b>For the desk</b><p>Manage the risk, don't predict it.</p></div><p class="cite">Consistent with Christensen and Prabhala (1998)</p></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.cost{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px 30px;align-items:center;background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:10px;padding:18px 20px;margin:0 0 30px;box-shadow:0 2px 10px rgba(8,57,84,.06)}
+.cost label{display:block;font:700 16px Raleway,sans-serif}.cost .hint{font-size:14px;color:var(--mute);margin:2px 0 8px}
+.cost output{font:800 36px/1 Raleway,sans-serif;color:var(--blue)}.cost output small{font:600 14px Lato,sans-serif;color:var(--mute);margin-left:8px}
+.cost input{width:100%;height:44px;accent-color:#017bb5}
+.ticks{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:-6px}
+.cv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-self:stretch;gap:1px;background:var(--line);border-radius:8px;overflow:hidden}
+.cv div{background:var(--bg);padding:14px;display:flex;flex-direction:column;justify-content:center}.cv b{display:block;font:800 22px/1.25 Raleway,sans-serif;color:var(--ink)}.cv span{font-size:13px;color:var(--mute)}
+.cv b.neg{color:#c2410c}
+#f4{min-height:300px}#f5{min-height:240px}
+@media(max-width:860px){.cost{grid-template-columns:1fr}}@media(max-width:480px){.cv{grid-template-columns:1fr}}
+</style>
+<section class="band" id="trade"><div class="wrap">
+  <p class="kick reveal">4 · Trading it</p>
+  <h2 class="reveal">Stepping back after a shock missed the best months, and hedging is what turned the premium into profit</h2>
+  <div class="cost reveal">
+    <div>
+      <label for="cs">Trading cost per option</label>
+      <p class="hint">Drag to test whether the results survive.</p>
+      <output id="co">3 pts</output>
+      <input type="range" id="cs" min="0" max="16" step="0.5" value="3">
+      <div class="ticks"><span>0 pts</span><span>3 pts used in the study</span><span>16 pts</span></div>
+    </div>
+    <div class="cv" id="cv"></div>
+  </div>
+  <div class="grid">
+    <div class="reveal">
+      <p class="ex">Exhibit 4 <span>Cumulative profit after costs, 2004–2021. Green dots are skipped months</span></p>
+      <div class="fig" id="f4"><svg></svg><div class="tip"></div></div>
+      <div class="lg"><span><i style="background:var(--blue);height:3px"></i>Sell every month</span><span><i style="background:var(--grey);height:3px"></i>Sell only when the forecast expects a premium</span></div>
+      <p class="ex" style="margin-top:28px">Exhibit 5 <span>Hedged straddle profit after costs (HK$ thousand)</span></p>
+      <div class="fig" id="f5"><svg></svg><div class="tip"></div></div>
+      
+    </div>
+    <div class="reveal">
+      <div class="card"><h3>The result</h3><p class="big">0 of 10</p><p>Timing cut the Sharpe ratio <strong>0.64 → 0.52</strong> before costs.</p><div class="desk"><b>For the desk</b><p>Stay in after a shock, because the calmer months that follow pay the most. Hedge the position too. Hedged straddles stayed profitable up to about 14 points of cost per option, while unhedged ones lost HK$6,143 on average.</p></div><p class="cite">Consistent with Bakshi and Kapadia (2003)</p></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.blue{background:var(--blue);color:#fff}
+.blue .kick{color:#d8f3de}.blue h2{color:#fff;max-width:34ch}
+.blue .quote{font:600 clamp(19px,2vw,24px)/1.45 Raleway,sans-serif;max-width:60ch;margin:0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 34px}
+.three div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:18px;transition:transform .25s,background .25s}
+
+.three b{display:block;font:800 30px/1 Raleway,sans-serif;color:#fff;margin-bottom:8px}
+.three h3{color:#fff;font-size:18px;margin:0 0 6px}.three p{margin:0;font-size:15px;color:#e3eef6}
+.next{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.next p{color:#e3eef6;margin:0 0 12px}
+.next ul{margin:0;padding-left:1.1em;color:#e3eef6}.next li{margin:0 0 6px}
+.btn{display:inline-block;margin-top:8px;background:var(--green);color:#fff;font:700 13px Raleway,sans-serif;letter-spacing:2px;text-transform:uppercase;text-decoration:none;padding:14px 22px;transition:background .2s,transform .2s}
+.btn:hover{background:#2aa841;transform:translateY(-2px)}
+@media(max-width:860px){.three,.next{grid-template-columns:1fr}}
+</style>
+<section class="band blue" id="desk"><div class="wrap">
+  <p class="kick reveal">For a volatility desk</p>
+  <h2 class="reveal">It all points the same way. The risk worth managing isn't the storm, it's the quiet before it</h2>
+  <p class="quote reveal">The edge is thinner than history suggests, it has vanished in calm markets, and stepping back after a shock gives up the best months.</p>
+</div></section>
+
+<style>
+footer{background:var(--navy);color:#c9d6e0;padding:26px 0;font-size:13.5px}
+footer p{margin:0 0 6px;max-width:none}footer b{color:#fff;font-family:Raleway,sans-serif}
+.top{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:22px;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:30}
+.top.show{opacity:1;pointer-events:auto}.top:hover{transform:translateY(-3px)}
+.top span{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}
+</style>
+<footer><div class="wrap"><p><b>Olivia Zhen</b> · Bachelor of Advanced Computing and Bachelor of Commerce (Honours), University of Sydney</p><p>Independent student research. Not affiliated with or endorsed by HKEX or any trading firm. Data from HKEX daily market reports, Investing.com (VHSI) and Yahoo Finance (Hang Seng Index). Not investment advice.</p></div></footer>
+
+
+<script>
+const D={"years":[[2001,"long",1.02,27.3,26.2,242],[2002,"long",4.5,23.3,18.8,247],[2003,"long",4.39,21.3,16.9,248],[2004,"long",4.27,19.9,15.7,249],[2005,"long",3.17,14.4,11.3,247],[2006,"long",2.66,17.1,14.4,247],[2007,"long",0.89,26.9,26.0,246],[2008,"long",0.21,45.5,45.3,245],[2009,"long",7.07,37.5,30.4,249],[2010,"long",4.85,22.3,17.4,249],[2011,"long",1.11,25.2,24.1,246],[2012,"long",4.13,20.3,16.1,246],[2013,"long",1.67,16.8,15.1,244],[2014,"long",2.08,15.9,13.9,247],[2015,"long",1.32,21.6,20.2,247],[2016,"long",4.02,21.1,17.1,245],[2017,"long",2.69,14.1,11.4,246],[2018,"long",0.98,20.7,19.7,246],[2019,"long",2.62,18.0,15.4,246],[2020,"long",3.41,25.2,21.8,248],[2021,"long",0.19,21.8,21.6,66],[2025,"recent",2.11,20.2,18.1,61],[2026,"recent",1.36,20.7,19.4,215]],"reg":{"long":[["calm",2.04,12.0,22,"6.8 to 14.8",1659],["normal",2.48,12.2,22,"14.8 to 19.8",1658],["stressed",3.88,12.7,18,"19.8 to 110.6",1659]],"recent":[["calm",-0.17,-1.0,49,"12.3 to 17.6",88],["normal",1.42,6.9,34,"17.6 to 20.0",88],["stressed",3.12,13.7,22,"20.0 to 27.8",79]]},"models":{"all":{"long":[["naive",0.229,-0.24],["implied",0.167,-3.88],["har",0.235,null],["har_iv",0.195,-1.83],["har_iv_down",0.215,-0.59]],"recent":[["naive",0.117,1.49],["implied",0.066,-2.6],["har",0.082,null],["har_iv",0.067,-0.83],["har_iv_down",0.059,-1.34]]},"stressed":{"long":[["naive",0.251,-1.1],["implied",0.196,-1.89],["har",0.287,null],["har_iv",0.234,-1.26],["har_iv_down",0.305,0.2]],"recent":[["naive",0.134,0.29],["implied",0.099,-3.38],["har",0.128,null],["har_iv",0.069,-2.32],["har_iv_down",0.064,-2.49]]}},"cum":[["2004-03",2.9,2.9,0,2.9],["2004-04",1.1,1.1,0,-1.8],["2004-06",5.3,5.3,0,4.2],["2004-07",13.6,13.6,0,8.3],["2004-08",19.1,19.1,0,5.5],["2004-08",23.9,23.9,0,4.8],["2004-09",23.5,23.5,0,-0.4],["2004-11",27.2,27.2,0,3.7],["2004-12",32.2,32.2,0,5.0],["2004-12",35.4,35.4,0,3.2],["2005-01",37.2,37.2,0,1.8],["2005-03",41.7,41.7,0,4.5],["2005-04",45.1,45.1,0,3.4],["2005-05",49.5,49.5,0,4.5],["2005-06",52.9,52.9,0,3.4],["2005-07",55.0,55.0,0,2.1],["2005-08",52.7,52.7,0,-2.3],["2005-09",54.4,54.4,0,1.8],["2005-10",56.4,56.4,0,1.9],["2005-11",63.0,63.0,0,6.7],["2005-12",64.9,64.9,0,1.8],["2006-01",67.4,67.4,0,2.5],["2006-02",73.0,73.0,0,5.6],["2006-03",73.8,73.8,0,0.8],["2006-04",73.3,73.3,0,-0.5],["2006-05",69.6,69.6,0,-3.7],["2006-06",74.6,74.6,0,5.0],["2006-07",80.1,80.1,0,5.5],["2006-08",83.8,83.8,0,3.7],["2006-09",87.7,87.7,0,3.9],["2006-10",94.1,94.1,0,6.4],["2006-11",94.5,94.5,0,0.4],["2006-12",91.6,91.6,0,-2.8],["2007-01",93.1,93.1,0,1.5],["2007-02",87.5,87.5,0,-5.6],["2007-03",93.9,93.9,0,6.4],["2007-04",98.4,98.4,0,4.5],["2007-05",101.7,101.7,0,3.3],["2007-06",106.9,106.9,0,5.2],["2007-07",85.9,85.9,0,-21.0],["2007-08",97.8,97.8,0,11.9],["2007-09",92.1,92.1,0,-5.6],["2007-10",89.5,89.5,0,-2.6],["2007-11",99.8,99.8,0,10.3],["2007-12",70.0,70.0,0,-29.8],["2008-01",81.8,70.0,1,11.8],["2008-02",84.0,70.0,1,2.2],["2008-03",98.4,84.3,0,14.3],["2008-04",106.3,92.2,0,7.9],["2008-05",112.6,92.2,1,6.4],["2008-06",113.8,92.2,1,1.2],["2008-07",117.7,96.1,0,3.9],["2008-09",91.9,70.3,0,-25.8],["2008-10",-3.4,-25.0,0,-95.3],["2008-11",15.9,-5.7,0,19.3],["2008-12",28.1,-5.7,1,12.3],["2009-01",39.5,-5.7,1,11.3],["2009-02",46.7,-5.7,1,7.2],["2009-03",51.8,-5.7,1,5.1],["2009-04",56.3,-1.2,0,4.5],["2009-05",64.2,6.6,0,7.9],["2009-06",78.1,20.6,0,14.0],["2009-07",79.8,20.6,1,1.7],["2009-08",86.5,27.2,0,6.6],["2009-09",93.0,33.8,0,6.5],["2009-10",98.4,39.2,0,5.4],["2009-11",100.9,41.7,0,2.5],["2009-12",110.8,51.6,0,9.9],["2010-01",108.8,49.6,0,-2.0],["2010-02",116.3,57.1,0,7.5],["2010-03",122.1,62.9,0,5.8],["2010-04",121.4,62.2,0,-0.6],["2010-05",124.7,65.5,0,3.3],["2010-06",128.8,69.6,0,4.1],["2010-07",135.6,76.4,0,6.8],["2010-08",140.9,81.7,0,5.3],["2010-09",145.8,86.6,0,4.9],["2010-10",147.9,88.6,0,2.1],["2010-11",152.5,93.3,0,4.6],["2010-12",155.9,96.7,0,3.4],["2011-01",157.2,98.0,0,1.4],["2011-02",156.0,96.8,0,-1.3],["2011-03",166.0,106.8,0,10.0],["2011-04",170.7,111.4,0,4.6],["2011-05",171.7,112.5,0,1.1],["2011-06",175.8,116.6,0,4.1],["2011-07",159.1,99.9,0,-16.8],["2011-08",160.0,100.8,0,0.9],["2011-09",150.6,91.4,0,-9.4],["2011-10",153.2,94.0,0,2.6],["2011-11",160.3,101.1,0,7.1],["2011-12",167.8,108.6,0,7.5],["2012-01",172.9,113.7,0,5.1],["2012-02",178.4,119.2,0,5.5],["2012-03",182.5,123.3,0,4.1],["2012-04",181.7,122.4,0,-0.8],["2012-05",187.8,128.5,0,6.1],["2012-06",187.8,128.6,0,0.0],["2012-07",193.2,134.0,0,5.5],["2012-08",195.8,136.5,0,2.5],["2012-09",200.9,141.7,0,5.2],["2012-10",202.0,142.8,0,1.1],["2012-11",205.8,146.6,0,3.9],["2012-12",210.3,151.1,0,4.4],["2013-01",207.2,148.0,0,-3.1],["2013-03",208.3,149.1,0,1.1],["2013-04",211.0,151.8,0,2.7],["2013-05",210.4,151.2,0,-0.6],["2013-06",203.7,144.5,0,-6.7],["2013-07",210.1,150.9,0,6.5],["2013-08",210.8,151.6,0,0.7],["2013-09",215.3,156.1,0,4.4],["2013-10",220.5,161.3,0,5.2],["2013-11",220.5,161.3,0,-0.0],["2013-12",223.1,163.9,0,2.7],["2014-01",220.2,161.0,0,-2.9],["2014-02",223.0,163.8,0,2.7],["2014-03",225.8,166.6,0,2.8],["2014-04",227.0,167.8,0,1.3],["2014-05",232.8,173.6,0,5.8],["2014-06",234.2,175.0,0,1.4],["2014-07",235.5,176.3,0,1.3],["2014-08",237.7,178.5,0,2.2],["2014-09",238.8,179.6,0,1.1],["2014-10",247.4,188.2,0,8.6],["2014-11",245.6,186.4,0,-1.8],["2014-12",250.2,191.0,0,4.6],["2015-01",255.7,196.5,0,5.5],["2015-02",259.5,200.3,0,3.8],["2015-03",242.6,183.4,0,-17.0],["2015-04",250.1,190.9,0,7.5],["2015-05",254.2,195.0,0,4.1],["2015-06",235.5,176.3,0,-18.7],["2015-07",227.2,168.0,0,-8.3],["2015-08",236.5,168.0,1,9.3],["2015-09",244.7,176.2,0,8.2],["2015-10",246.7,178.1,0,1.9],["2015-11",252.3,183.8,0,5.7],["2015-12",237.3,168.7,0,-15.1],["2016-01",242.9,174.4,0,5.7],["2016-02",251.5,182.9,0,8.5],["2016-03",253.2,184.6,0,1.7],["2016-05",259.0,190.5,0,5.8],["2016-06",260.0,191.4,0,1.0],["2016-07",264.8,196.2,0,4.8],["2016-08",271.0,202.4,0,6.2],["2016-09",268.7,200.1,0,-2.3],["2016-10",272.5,204.0,0,3.9],["2016-11",278.3,209.7,0,5.7],["2016-12",282.6,214.1,0,4.4],["2017-01",286.9,218.3,0,4.3],["2017-02",291.1,222.6,0,4.2],["2017-03",291.7,223.1,0,0.5],["2017-04",293.9,225.4,0,2.2],["2017-05",297.4,228.9,0,3.5],["2017-06",297.6,229.0,0,0.2],["2017-07",301.4,232.8,0,3.8],["2017-08",304.6,236.1,0,3.2],["2017-09",307.6,239.0,0,3.0],["2017-10",309.5,240.9,0,1.9],["2017-11",308.9,240.4,0,-0.6],["2017-12",312.4,243.9,0,3.5],["2018-01",294.9,226.3,0,-17.5],["2018-02",298.3,229.7,0,3.4],["2018-03",299.8,231.3,0,1.5],["2018-04",302.1,233.6,0,2.3],["2018-05",301.1,232.6,0,-1.0],["2018-06",303.5,235.0,0,2.4],["2018-07",305.8,237.2,0,2.3],["2018-08",307.0,238.5,0,1.2],["2018-09",303.8,235.3,0,-3.2],["2018-10",301.7,233.1,0,-2.1],["2018-11",306.9,238.3,0,5.2],["2018-12",310.2,241.6,0,3.3],["2019-01",315.6,247.0,0,5.4],["2019-02",319.1,250.5,0,3.5],["2019-03",323.8,255.2,0,4.7],["2019-04",320.6,252.1,0,-3.2],["2019-05",322.9,254.4,0,2.3],["2019-07",326.3,257.8,0,3.4],["2019-07",324.1,255.5,0,-2.2],["2019-08",329.5,260.9,0,5.4],["2019-09",335.7,267.2,0,6.3],["2019-10",334.2,265.7,0,-1.5],["2019-11",335.4,266.9,0,1.2],["2019-12",329.3,260.7,0,-6.2],["2020-02",334.0,265.4,0,4.7],["2020-03",304.7,236.1,0,-29.3],["2020-04",319.4,250.9,0,14.7],["2020-05",321.3,252.7,0,1.9],["2020-06",322.2,253.6,0,0.9],["2020-07",328.8,260.3,0,6.7],["2020-08",334.7,266.2,0,5.9],["2020-09",340.9,272.4,0,6.2],["2020-10",342.4,273.8,0,1.5],["2020-11",350.0,281.5,0,7.7],["2020-12",355.0,286.5,0,5.0],["2021-01",352.8,284.3,0,-2.2],["2021-02",345.9,277.4,0,-6.9],["2021-03",351.0,282.4,0,5.1]],"st":[["Oct 25",3431,7200,27400,1192,1042],["Nov 25",12437,53750,26000,1085,4],["Dec 25",20072,48550,25800,985,8],["Jan 26",-5816,-68750,25600,932,2301],["Feb 26",-4573,15400,27400,1127,813],["Mar 26",-12603,-37200,26600,1194,1932],["Apr 26",10284,6800,24800,1385,1243],["May 26",18682,17850,25600,1062,699],["Jun 26",-11773,-47800,25000,981,1931],["Jul 26",-2519,-96000,22800,1104,3018],["Aug 26",7335,34450,26000,1069,374],["Sep 26",5119,1900,25400,910,866],["Oct 26",-11255,-34100,24600,837,1513],["Nov 26",-13434,11950,23200,915,670]],"daily":[["2025-10-02",21.15,19.98],["2025-10-03",20.29,19.82],["2025-10-06",20.41,21.2],["2025-10-08",21.11,21.58],["2025-10-09",21.44,22.53],["2025-10-10",21.43,21.64],["2025-10-13",25.54,20.9],["2025-10-14",26.65,20.58],["2025-10-15",24.71,20.95],["2025-10-16",25.69,21.15],["2025-10-17",28.49,19.97],["2025-10-20",25.31,18.03],["2025-10-21",24.43,17.92],["2025-10-22",23.7,19.43],["2025-10-23",24.45,20.3],["2025-10-24",24.84,20.29],["2025-10-27",23.58,19.96],["2025-10-28",22.62,19.94],["2025-10-30",21.36,19.94],["2025-10-31",20.69,19.26],["2025-11-03",20.52,18.98],["2025-11-04",20.88,19.25],["2025-11-05",20.83,19.45],["2025-11-06",20.29,17.97],["2025-11-07",20.72,18.09],["2025-11-10",21.09,17.47],["2025-11-11",20.25,17.5],["2025-11-12",19.97,17.27],["2025-11-13",20.11,18.08],["2025-11-14",20.78,17.45],["2025-11-17",20.6,18.05],["2025-11-18",21.26,17.24],["2025-11-19",21.55,17.22],["2025-11-20",20.46,17.45],["2025-11-21",22.29,15.37],["2025-11-24",20.16,13.91],["2025-11-25",19.62,13.66],["2025-11-26",18.69,13.86],["2025-11-27",17.66,14.28],["2025-11-28",17.16,14.74],["2025-12-01",17.75,17.91],["2025-12-02",17.59,17.92],["2025-12-03",17.84,17.89],["2025-12-04",17.57,17.96],["2025-12-05",17.0,18.3],["2025-12-08",17.84,17.67],["2025-12-09",17.91,17.7],["2025-12-10",17.8,17.98],["2025-12-11",17.01,18.03],["2025-12-12",16.71,17.16],["2025-12-15",17.14,16.64],["2025-12-16",18.12,16.02],["2025-12-17",16.9,15.88],["2025-12-18",16.82,15.91],["2025-12-19",16.35,15.69],["2025-12-22",16.5,15.67],["2025-12-23",16.05,15.67],["2025-12-24",15.5,16.2],["2025-12-29",17.17,18.61],["2025-12-30",17.51,18.38],["2025-12-31",17.99,19.28],["2026-01-02",19.52,18.63],["2026-01-05",19.53,18.62],["2026-01-06",20.25,18.07],["2026-01-07",20.26,17.79],["2026-01-08",20.45,17.7],["2026-01-09",19.47,18.7],["2026-01-12",20.0,18.18],["2026-01-13",20.51,17.86],["2026-01-14",21.02,18.07],["2026-01-15",20.5,19.0],["2026-01-16",19.68,19.27],["2026-01-19",19.64,19.68],["2026-01-20",19.84,21.39],["2026-01-21",19.41,22.34],["2026-01-22",18.76,22.47],["2026-01-23",18.31,22.99],["2026-01-26",18.76,23.2],["2026-01-27",19.15,24.74],["2026-01-28",21.62,23.08],["2026-01-29",21.13,24.08],["2026-01-30",20.65,23.08],["2026-02-02",22.76,21.9],["2026-02-03",22.01,22.34],["2026-02-04",22.3,23.98],["2026-02-05",22.31,24.0],["2026-02-06",22.92,23.73],["2026-02-09",22.22,23.36],["2026-02-10",21.2,23.9],["2026-02-11",20.84,23.96],["2026-02-12",20.37,23.8],["2026-02-13",22.36,24.06],["2026-02-16",22.81,23.98],["2026-02-20",22.73,26.62],["2026-02-23",22.94,26.65],["2026-02-24",22.82,26.42],["2026-02-25",21.53,27.49],["2026-02-26",22.34,27.05],["2026-02-27",21.32,26.89],["2026-03-02",25.34,25.15],["2026-03-03",25.93,26.07],["2026-03-04",27.89,25.24],["2026-03-05",26.24,27.8],["2026-03-06",25.91,27.42],["2026-03-09",28.43,27.2],["2026-03-10",25.04,25.99],["2026-03-11",24.61,26.18],["2026-03-12",24.36,26.15],["2026-03-13",26.22,26.2],["2026-03-16",24.29,25.76],["2026-03-17",22.77,25.84],["2026-03-18",22.19,25.85],["2026-03-19",23.99,25.29],["2026-03-20",23.48,25.32],["2026-03-23",29.28,21.97],["2026-03-24",27.37,20.21],["2026-03-25",26.07,19.63],["2026-03-26",29.03,18.63],["2026-03-27",28.44,19.08],["2026-03-30",28.91,19.72],["2026-03-31",27.59,19.89],["2026-04-01",25.36,18.9],["2026-04-02",25.51,19.35],["2026-04-08",23.18,15.77],["2026-04-09",23.1,15.49],["2026-04-10",22.1,15.27],["2026-04-13",22.75,14.88],["2026-04-14",20.99,14.5],["2026-04-15",20.65,16.09],["2026-04-16",20.72,15.55],["2026-04-17",20.36,15.45],["2026-04-20",21.71,15.3],["2026-04-21",21.09,15.44],["2026-04-22",20.73,14.98],["2026-04-23",20.16,14.64],["2026-04-24",20.04,15.06],["2026-04-27",20.18,15.65],["2026-04-28",19.6,15.49],["2026-04-29",19.33,15.05],["2026-04-30",20.6,17.3],["2026-05-04",20.24,17.64],["2026-05-05",20.5,18.29],["2026-05-06",20.43,18.01],["2026-05-07",20.56,17.87],["2026-05-08",20.74,17.59],["2026-05-11",21.03,18.24],["2026-05-12",21.27,18.29],["2026-05-13",21.16,19.81],["2026-05-14",20.94,19.89],["2026-05-15",20.51,19.24],["2026-05-18",19.67,19.31],["2026-05-19",19.08,20.0],["2026-05-20",18.74,20.01],["2026-05-21",19.05,20.91],["2026-05-22",17.67,20.83],["2026-05-26",18.11,21.33],["2026-05-27",17.84,21.8],["2026-05-28",18.65,21.92],["2026-05-29",18.33,21.9],["2026-06-01",19.05,21.83],["2026-06-02",20.71,19.99],["2026-06-03",19.86,19.36],["2026-06-04",19.79,18.6],["2026-06-05",19.51,20.13],["2026-06-08",21.54,19.63],["2026-06-09",21.09,19.78],["2026-06-10",22.02,19.18],["2026-06-11",22.43,19.23],["2026-06-12",20.54,18.15],["2026-06-15",19.49,18.66],["2026-06-16",18.94,19.42],["2026-06-17",19.35,21.4],["2026-06-18",20.28,20.73],["2026-06-22",21.03,20.9],["2026-06-23",22.86,20.26],["2026-06-24",22.36,20.5],["2026-06-25",23.25,20.26],["2026-06-26",25.46,19.51],["2026-06-29",23.32,19.83],["2026-06-30",23.65,19.83],["2026-07-02",22.51,19.6],["2026-07-03",21.92,19.26],["2026-07-06",22.17,19.03],["2026-07-07",22.06,19.03],["2026-07-08",23.54,17.86],["2026-07-09",22.17,17.91],["2026-07-10",21.98,18.13],["2026-07-13",22.02,18.63],["2026-07-14",21.63,18.73],["2026-07-15",21.69,18.26],["2026-07-16",22.21,18.06],["2026-07-17",22.72,17.13],["2026-07-20",23.27,14.24],["2026-07-21",22.56,14.24],["2026-07-22",22.11,14.22],["2026-07-23",21.34,14.32],["2026-07-24",21.5,15.89],["2026-07-27",21.47,15.59],["2026-07-28",21.48,15.57],["2026-07-29",21.65,14.4],["2026-07-30",20.76,14.29],["2026-07-31",20.15,14.3],["2026-08-03",19.91,14.79],["2026-08-04",19.2,14.67],["2026-08-05",18.98,14.72],["2026-08-06",19.14,15.56],["2026-08-07",18.45,16.09],["2026-08-10",18.59,15.7],["2026-08-11",18.51,15.09],["2026-08-12",18.46,15.39],["2026-08-13",17.91,15.45],["2026-08-14",17.4,15.0],["2026-08-17",17.91,14.57],["2026-08-18",17.91,14.57],["2026-08-19",18.22,14.66],["2026-08-20",18.32,14.49],["2026-08-21",17.95,14.45],["2026-08-24",19.11,12.25],["2026-08-25",18.5,12.63],["2026-08-26",17.9,12.64],["2026-08-27",17.32,12.83],["2026-08-28",16.83,13.1],["2026-08-31",17.37,13.49],["2026-09-01",17.48,13.09],["2026-09-02",17.39,16.54],["2026-09-03",17.43,16.62],["2026-09-04",16.82,15.39],["2026-09-07",17.82,14.89],["2026-09-08",17.5,15.63],["2026-09-09",17.43,16.76],["2026-09-10",18.13,16.23],["2026-09-11",18.79,16.24],["2026-09-14",18.69,16.21],["2026-09-15",19.11,16.44],["2026-09-16",19.07,16.5],["2026-09-17",19.29,16.9],["2026-09-18",18.81,17.06],["2026-09-21",19.3,19.53],["2026-09-22",18.83,19.66],["2026-09-23",17.93,19.47],["2026-09-24",18.13,19.65],["2026-09-25",18.04,19.51],["2026-09-28",17.75,19.33],["2026-09-29",17.39,19.45],["2026-09-30",16.68,19.38],["2026-10-02",19.14,16.63],["2026-10-05",18.62,17.56],["2026-10-06",18.24,22.03],["2026-10-07",17.73,22.61],["2026-10-08",18.54,22.05],["2026-10-09",17.83,21.23],["2026-10-12",17.96,21.65],["2026-10-13",17.79,22.0],["2026-10-14",17.62,22.78],["2026-10-15",18.56,22.6],["2026-10-16",18.24,22.87],["2026-10-20",19.12,22.86],["2026-10-21",19.82,23.48],["2026-10-22",22.14,21.82],["2026-10-23",21.12,21.72],["2026-10-26",20.5,21.77],["2026-10-27",20.18,21.97],["2026-10-28",19.42,22.34],["2026-10-29",18.94,23.58],["2026-10-30",19.1,23.41],["2026-11-02",19.07,23.4],["2026-11-03",19.06,23.38],["2026-11-04",19.15,22.75],["2026-11-05",21.55,18.58],["2026-11-06",22.01,17.86],["2026-11-09",20.68,18.07],["2026-11-10",19.08,18.11],["2026-11-11",18.7,17.62],["2026-11-12",19.14,17.36],["2026-11-13",19.83,16.36],["2026-11-16",19.4,16.31],["2026-11-17",19.66,null],["2026-11-18",20.32,null],["2026-11-19",21.22,null],["2026-11-20",24.12,null],["2026-11-23",25.0,null],["2026-11-24",23.73,null],["2026-11-25",24.42,null],["2026-11-26",23.61,null],["2026-11-27",22.49,null],["2026-11-30",21.29,null],["2026-12-01",19.57,null],["2026-12-02",19.02,null],["2026-12-03",18.86,null],["2026-12-04",19.85,null],["2026-12-07",19.72,null],["2026-12-08",19.38,null],["2026-12-09",19.07,null],["2026-12-10",18.43,null],["2026-12-11",19.07,null],["2026-12-14",18.48,null],["2026-12-15",18.22,null]],"st2":[["Oct 25",1192.0,1042.0,-75.38],["Nov 25",1085.0,4.0,-826.25],["Dec 25",985.0,8.0,-569.57],["Jan 26",932.0,2301.0,1258.67],["Feb 26",1127.0,813.0,-399.47],["Mar 26",1194.0,1932.0,491.94],["Apr 26",1385.0,1243.0,69.68],["May 26",1062.0,699.0,16.65],["Jun 26",981.0,1931.0,720.54],["Jul 26",1104.0,3018.0,1869.62],["Aug 26",1069.0,374.0,-542.3],["Sep 26",910.0,866.0,64.38],["Oct 26",837.0,1513.0,456.9],["Nov 26",915.0,670.0,-507.68]],"k":0.0383};
+{
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dl=s=>{const [y,m,d]=s.split('-');return (d?(+d)+' ':'')+MON[+m-1]+' '+y};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const f1=(v,d=1)=>(v<0?'−':'')+Math.abs(v).toFixed(d);
+function chart(id,draw){const box=document.getElementById(id),s=box.querySelector('svg'),tip=box.querySelector('.tip');
+  const go=()=>{const W=s.clientWidth,H=s.clientHeight;if(W)draw(s,W,H,tip,box)};const ro=new ResizeObserver(go);ro.observe(s);return go}
+function showTip(tip,box,x,y,html){tip.innerHTML=html;tip.style.opacity=1;const bw=box.clientWidth,tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(0,x-tw/2),bw-tw)+'px';tip.style.top=Math.max(0,y-48)+'px'}
+const hide=t=>t.style.opacity=0;
+function seg(id,cb){const el=document.getElementById(id);el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v)};return ()=>el.querySelector('[aria-pressed=true]').dataset.v}
+
+/* Sticky menu, active link, back-to-top and scroll reveal */
+const nav=document.getElementById('nav'),links=[...document.querySelectorAll('.links a')];
+const onScroll=()=>{const y=scrollY;nav.classList.toggle('stuck',y>40);
+  let cur='';links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<120)cur=a.getAttribute('href')});
+  links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===cur))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+try{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)})}catch(e){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'))}
+
+/* Exhibit 1: daily gap */
+const EP=[['2026-01-19','2026-02-27','priced 21, moved 24','Jan–Feb'],['2026-05-19','2026-06-01','priced 18.5, moved 21','May'],['2026-09-21','2026-11-04','priced 19, moved 22','Sep–Nov']];
+chart('f1',(s,W,H,tip,box)=>{
+  const d=D.daily.filter(r=>r[2]!=null),n=d.length,P={l:30,r:8,t:26,b:62},hi=12,lo=-8;
+  const bw=(W-P.l-P.r)/n,x=i=>P.l+i*bw,y=v=>P.t+(hi-v)*(H-P.t-P.b)/(hi-lo),narrow=W<560,G=css('--green'),R=css('--grey');
+  const idx=t=>{let k=d.findIndex(r=>r[0]>=t);return k<0?n-1:k};let g='';
+  for(let v=-8;v<=12;v+=4)g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity="${v?.1:.5}"/><text x="${P.l-6}" y="${y(v)+4}" font-size="12" fill="currentColor" opacity=".6" text-anchor="end">${v>0?'+'+v:v}</text>`;
+  let last='';d.forEach((r,i)=>{const m=r[0].slice(0,7);if(m!==last&&(+m.slice(5)%(narrow?4:2)===1))g+=`<text x="${x(i)}" y="${H-P.b+16}" font-size="12" fill="currentColor" opacity=".6">${MON[+m.slice(5)-1]} ${m.slice(2,4)}</text>`;last=m});
+  EP.forEach(e=>{const a=idx(e[0]),b=idx(e[1]);g+=`<rect x="${x(a)}" y="${P.t}" width="${x(b+1)-x(a)}" height="${H-P.t-P.b}" fill="${R}" fill-opacity=".14"/>`});
+  d.forEach((r,i)=>{const v=r[1]-r[2];g+=`<rect x="${x(i)}" y="${Math.min(y(v),y(0))}" width="${Math.max(1,bw+.3)}" height="${Math.max(.5,Math.abs(y(v)-y(0)))}" fill="${v>=0?G:R}"/>`});
+  EP.forEach((e,j)=>{const a=idx(e[0]),b=idx(e[1]),cx=(x(a)+x(b+1))/2,row=narrow?0:j%2;const t=narrow?e[3]:e[3]+': '+e[2],hw=t.length*3.3;let tx=cx,an='middle';if(cx+hw>W-P.r){tx=W-P.r;an='end'}else if(cx-hw<P.l){tx=P.l;an='start'}
+    g+=`<text x="${tx}" y="${H-P.b+32+row*16}" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="${an}">${t}</text>`});
+  const pk=d.findIndex(r=>r[0]==='2026-03-26');if(pk>=0){const v=d[pk][1]-d[pk][2];g+=`<text x="${x(pk)+6}" y="${y(v)+4}" font-size="11.5" font-weight="700" fill="currentColor">${narrow?'+10.4':'+10.4 after the March spike'}</text>`}
+  g+=`<line id="cx1" y1="${P.t}" y2="${H-P.b}" stroke="currentColor" stroke-opacity=".4" visibility="hidden"/><rect x="${P.l}" y="0" width="${W-P.l-P.r}" height="${H}" fill="transparent" id="h1"/>`;
+  s.innerHTML=g;const cx=s.querySelector('#cx1'),h=s.querySelector('#h1');
+  h.onpointermove=e=>{const b=s.getBoundingClientRect(),i=Math.floor((e.clientX-b.left-P.l)/bw);if(i<0||i>=n)return;const r=d[i],v=r[1]-r[2];
+    cx.setAttribute('x1',x(i)+bw/2);cx.setAttribute('x2',x(i)+bw/2);cx.setAttribute('visibility','visible');
+    showTip(tip,box,x(i),y(Math.max(v,0)),`<b>${dl(r[0])}</b> · expected ${r[1].toFixed(1)} · actual ${r[2].toFixed(1)} · ${v>=0?'sellers earned':'sellers lost'} ${Math.abs(v).toFixed(1)}`)};
+  h.onpointerleave=()=>{hide(tip);cx.setAttribute('visibility','hidden')};
+});
+
+/* Exhibit 2: regimes */
+const rl=seg('rl',drawR);
+function drawR(){const L=rl(),rows=D.reg[L],k=2;
+  const mx=Math.max(...D.reg.long.concat(D.reg.recent).map(r=>Math.abs(r[k]))),lo=Math.min(0,...D.reg.long.concat(D.reg.recent).map(r=>r[k])),span=mx-lo,z=-lo/span*100;
+  document.getElementById('rg').innerHTML=`<div class="rb">${rows.map(r=>{const v=r[k],w=Math.abs(v)/span*100,neg=v<0,full=z+w>80;
+    return `<span style="font-weight:700;font-family:Raleway,sans-serif">${r[0][0].toUpperCase()+r[0].slice(1)}</span><div class="bar"><i style="left:${neg?z-w:z}%;width:${w}%;background:${neg?'#c2410c':(r[0]==='stressed'?'#017bb5':'#6aa9cf')}"></i><em style="left:${neg?Math.max(0,z-w)+'%':(z+w)+'%'};${neg||full?'transform:translateX(-100%)':''};${!neg&&full?'color:#fff':''}">${f1(v)}% · ${f1(r[1])} pts</em></div><span class="meta">sellers lost on ${r[3]}% of days · ${r[5]} days</span>`}).join('')}</div>`}
+drawR();
+
+/* Exhibit 3: models */
+const MN={naive:['Naive','last month'],implied:['Implied','option market'],har:['HAR','benchmark'],har_iv:['HAR + implied','signal model'],har_iv_down:['HAR + implied + downside','stress-aware']};
+function drawM(){const rows=D.models.all.long,mx=Math.max(...rows.map(r=>r[1])),best=Math.min(...rows.map(r=>r[1]));
+  document.getElementById('mt').innerHTML=rows.map(r=>`<div class="mr ${r[1]===best?'best':''}"><span>${MN[r[0]][0]}<small>${MN[r[0]][1]}</small></span><div class="bar"><i style="width:${r[1]/mx*100}%"></i></div><span class="dm ${r[2]!=null&&r[2]<-2?'sig':''}">${r[1].toFixed(3)} · ${r[2]==null?'base':'t '+f1(r[2],1)}</span></div>`).join('')}
+drawM();
+
+/* Trading costs drive Exhibits 4 and 5 and the summary tiles */
+const cs=document.getElementById('cs'),cost=()=>+cs.value;
+const sharpe=a=>{const m=a.reduce((p,v)=>p+v,0)/a.length,sd=Math.sqrt(a.reduce((p,v)=>p+(v-m)**2,0)/(a.length-1));return sd?m/sd*Math.sqrt(12):0};
+const fmtK=v=>(v<0?'−':'+')+'HK$'+Math.abs(Math.round(v)).toLocaleString();
+function swaps(){const c=cost()*D.k;let A=0,T=0;return D.cum.map(r=>{const p=r[4]-c;A+=p;T+=r[3]?0:p;return [r[0],A,T,r[3],p]})}
+function strads(){const c=cost();return D.st2.map(r=>[r[0],(r[1]-r[2]+r[3]-2*c)*50,(r[1]-r[2]-2*c)*50])}
+const draw4=chart('f4',(s,W,H,tip,box)=>{
+  const c=swaps(),n=c.length,P={l:40,r:8,t:10,b:24};
+  const vals=c.flatMap(r=>[r[1],r[2]]),lo=Math.min(-50,Math.floor(Math.min(...vals)/50)*50),hi=Math.max(100,Math.ceil(Math.max(...vals)/50)*50);
+  const x=i=>P.l+i*(W-P.l-P.r)/(n-1),y=v=>P.t+(hi-v)*(H-P.t-P.b)/(hi-lo);let g='';const step=(hi-lo)>300?100:50;
+  for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity="${v?.1:.5}"/><text x="${P.l-6}" y="${y(v)+4}" font-size="12" fill="currentColor" opacity=".6" text-anchor="end">${v}</text>`;
+  for(let yr=2005;yr<=2021;yr+=(W<560?5:3)){const i=c.findIndex(r=>+r[0].slice(0,4)===yr);if(i>=0)g+=`<text x="${x(i)}" y="${H-6}" font-size="12" fill="currentColor" opacity=".6" text-anchor="middle">${yr}</text>`}
+  const p=k=>c.map((r,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(r[k]).toFixed(1)).join('');
+  g+=`<path d="${p(2)}" fill="none" stroke="${css('--grey')}" stroke-width="2" stroke-dasharray="5 4"/><path d="${p(1)}" fill="none" stroke="${css('--blue')}" stroke-width="2.2"/>`;
+  c.forEach((r,i)=>{if(r[3])g+=`<circle cx="${x(i)}" cy="${y(r[2])}" r="5" fill="${css('--green')}" stroke="var(--bg)" stroke-width="2"/>`});
+  const io=c.findIndex(r=>r[0]==='2008-10');if(io>=0)g+=`<text x="${x(io)+8}" y="${y(c[io][1])+16}" font-size="12" font-weight="700" fill="currentColor">Oct 2008</text>`;
+  s.innerHTML=g;
+});
+const draw5=chart('f5',(s,W,H,tip,box)=>{
+  const d=strads(),n=d.length,P={l:40,r:4,t:10,b:24},lim=30;
+  const bw=(W-P.l-P.r)/n,y=v=>P.t+(lim-Math.max(-lim,Math.min(lim,v/1000)))/(2*lim)*(H-P.t-P.b);let g='';
+  for(let v=-lim;v<=lim;v+=10)g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v*1000)}" y2="${y(v*1000)}" stroke="currentColor" stroke-opacity="${v?.1:.5}"/><text x="${P.l-6}" y="${y(v*1000)+4}" font-size="12" fill="currentColor" opacity=".6" text-anchor="end">${v}</text>`;
+  d.forEach((r,i)=>{const v=r[1];g+=`<rect x="${P.l+i*bw+3}" y="${Math.min(y(v),y(0))}" width="${Math.max(2,bw-6)}" height="${Math.max(1,Math.abs(y(v)-y(0)))}" rx="3" fill="${v>=0?css('--green'):css('--grey')}" data-i="${i}"/>`;
+    if(W>=560||i%3===0)g+=`<text x="${P.l+i*bw+bw/2}" y="${H-6}" font-size="11.5" fill="currentColor" opacity=".6" text-anchor="middle">${r[0]}</text>`});
+  s.innerHTML=g;
+  s.onpointermove=e=>{const t=e.target;if(t.tagName!=='rect'||t.dataset.i==null)return hide(tip);const r=d[+t.dataset.i];
+    showTip(tip,box,+t.getAttribute('x')+bw/2,Math.min(+t.getAttribute('y'),y(0)),`<b>Expiry ${r[0]}</b> · hedged ${fmtK(r[1])} · unhedged ${fmtK(r[2])}`)};
+  s.onpointerleave=()=>hide(tip);
+});
+function tiles(){const st=strads(),sw=swaps(),c=cost();
+  const avg=st.reduce((p,r)=>p+r[1],0)/st.length,un=st.reduce((p,r)=>p+r[2],0)/st.length,wins=st.filter(r=>r[1]>0).length;
+  const sa=sharpe(sw.map(r=>r[4])),stm=sharpe(sw.map(r=>r[3]?0:r[4]));
+  document.getElementById('co').innerHTML=`${c} pts<small>HK$${(c*50).toLocaleString()} per option</small>`;
+  const T=[[fmtK(avg),'average hedged straddle',avg<0],[fmtK(un),'average unhedged straddle',un<0],[`${wins} of ${st.length}`,'hedged straddles profitable',false]];
+  document.getElementById('cv').innerHTML=T.map(t=>`<div><b class="${t[2]?'neg':''}">${t[0]}</b><span>${t[1]}</span></div>`).join('')}
+cs.oninput=()=>{tiles();draw4();draw5()};tiles();
+}
+</script>
+</body>
+</html>

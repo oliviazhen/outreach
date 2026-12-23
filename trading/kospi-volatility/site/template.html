@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kospi volatility premium</title>
+<meta name="claude:search" content="A research page on the volatility risk premium in KOSPI 200 options from 2013 to 2026, comparing the VKOSPI implied volatility index with realised volatility. It shows the premium by year and market regime, which forecasting model predicts volatility best, and a variance swap selling backtest, an overnight early-warning test, and an interactive pre-open sheet that turns last night's US moves into an expected Kospi open and volatility adjustment. Deep navy and periwinkle design with line charts, bar rows and a cost toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--navy:#0e1e3f;--blue:#5471df;--lav:#858eca;--gold:#b28c54;--bg:light-dark(#ffffff,#0a1631);--ink:light-dark(#0e1e3f,#e6eaf7);--mute:light-dark(#4f5a73,#a9b2cf);--panel:light-dark(#f3f5fc,#12224a);--line:light-dark(#dbe1f5,#243766);--loss:light-dark(#9a733c,#d2ad74)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h2{font-weight:300;font-size:clamp(28px,4vw,42px);line-height:1.1;margin:.2em 0 .5em}
+h3{font-weight:600;font-size:18px;margin:0 0 .4em}
+p{max-width:68ch}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.num{font-weight:200;font-size:clamp(34px,4.4vw,52px);line-height:1}
+.small{font-size:13px;color:var(--mute)}
+.kicker{font-weight:600;font-size:14px;color:var(--blue);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.chips button{font:600 14px Montserrat,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips button:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--navy);border-bottom:1px solid #24345e}
+nav .wrap{display:flex;gap:22px;align-items:center;padding:0 max(5vw,16px);min-height:56px;overflow-x:auto}
+nav b{color:#fff;font-weight:700;white-space:nowrap;margin-right:auto}
+nav a{color:#c9d0ee;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+nav a:hover{color:#fff}
+@media(max-width:900px){nav{position:static}}
+</style>
+<nav><div class="wrap"><b>Kospi volatility</b><a href="#premium">Premium</a><a href="#stress">Stress</a><a href="#forecast">Forecasting</a><a href="#trading">Trading</a><a href="#next">Warning</a><a href="#sheet">Sheet</a><a href="#takeaways">Takeaways</a></div></nav>
+
+<style>
+.hero{background:var(--navy);color:#fff}
+.hero .kicker{color:#9fb0f0}
+.hero h1{font-weight:200;font-size:clamp(34px,5.2vw,58px);line-height:1.05;margin:.25em 0 .4em;max-width:20ch}
+.hero p{color:#c9d0ee}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+#heroChart{width:100%;height:clamp(260px,34vw,400px);display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:#c9d0ee;margin-top:6px}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#24345e;margin-top:clamp(28px,4vw,48px);border-top:1px solid #24345e}
+.stats div{background:var(--navy);padding:20px 18px 4px 0}
+.stats .num{color:#fff}.stats .num.bad{color:#e6c38f}
+.stats p{font-size:14px;color:#c9d0ee;margin:.5em 0 0}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="hero band"><div class="wrap">
+ <div class="grid">
+  <div>
+   <p class="kicker">KOSPI 200 options, Aug 2013 to Dec 2026</p>
+   <h1>Kospi options stopped paying volatility sellers in 2024</h1>
+   <p>For a decade options priced slightly more volatility than Korea delivered. Since 2024 the market has moved more than they expected.</p>
+  </div>
+  <div>
+   <svg id="heroChart" role="img" aria-label="Monthly VKOSPI against realised volatility over the following month, 2013 to 2026"></svg>
+   <div class="legend"><span><i style="background:#8ea2f2"></i>VKOSPI (what options priced)</span><span><i style="background:#fff"></i>Realised over the next month</span><span><i style="background:#e6c38f;height:10px;opacity:.7"></i>Realised above implied</span></div>
+  </div>
+ </div>
+ <div class="stats">
+  <div><span class="num">0.9</span><p>vol points: the average premium since 2013, just 5% of implied volatility</p></div>
+  <div><span class="num bad">−4.7</span><p>vol points: the premium in 2026, positive on only 35% of days</p></div>
+  <div><span class="num">0.200</span><p>forecast loss for VKOSPI, the best of five models (lower is better)</p></div>
+  <div><span class="num bad">−59</span><p>vol points: ten years of selling one-month variance swaps, before costs</p></div>
+ </div>
+</div></header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:3.4em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px}
+.track{position:relative;height:22px}
+.track .mid{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--mute);opacity:.5}
+.bar{position:absolute;top:3px;height:16px;border-radius:2px}
+.pos{background:var(--blue)}.neg{background:var(--loss)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<section id="premium" class="band"><div class="wrap two">
+ <div>
+  <p class="kicker">1 · The premium</p>
+  <h2>A thin premium that turned negative</h2>
+  <p>VKOSPI minus the volatility that followed. Positive means sellers came out ahead.</p>
+  <p>Averaged <b>+1.6 points</b> from 2013 to 2023, and <b>−1.4</b> since 2024. Measured in variance, which is what a seller is paid on, a few crashes wipe out the gains entirely.</p>
+ </div>
+ <div>
+  <h3>Average premium by year, vol points</h3>
+  <div class="rows" id="yearRows"></div>
+  <p class="small">2013 from August; 2026 to 19 November.</p>
+ </div>
+</div></section>
+
+<style>
+#stress{background:var(--panel)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 8px}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);padding:18px}
+.card .num{display:block;margin:.15em 0 .1em}
+.card p{margin:.35em 0;font-size:14px}
+.card .worst{color:var(--loss);font-weight:600}
+.split{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.split .t{display:flex;height:20px;border-radius:2px;overflow:hidden}
+.split .u{background:var(--blue)}.split .d{background:var(--loss)}
+</style>
+<section id="stress" class="band"><div class="wrap">
+ <p class="kicker">2 · Stress and direction</p>
+ <h2>Stressed markets pay no more, and the 2026 damage came from both directions</h2>
+ <div class="two">
+  <div>
+   <p>Days split into thirds by last month's volatility. Stressed markets paid no more than normal ones, but lost far more on their worst day.</p>
+   <div class="cards" id="regimeCards"></div>
+  </div>
+  <div>
+   <h3>Share of movement from up days</h3>
+   <p>Sellers usually lose in sell-offs, which is why puts cost more than calls. In 2026, rallies did almost half the damage, including the 20% rise on 31 July. Falls still did slightly more, but the upside stopped being the safe side.</p>
+   <div id="upRows"></div>
+   <p class="small"><span style="color:var(--blue)">■</span> up days &nbsp; <span style="color:var(--loss)">■</span> down days</p>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.score .row{grid-template-columns:11em minmax(0,1fr) 3.6em}
+.score .bar{left:0}
+.best .bar{background:var(--blue)}.other .bar{background:var(--lav);opacity:.75}
+</style>
+<section id="forecast" class="band"><div class="wrap">
+ <p class="kicker">3 · Forecasting</p>
+ <h2>VKOSPI is still the best forecast, even while it runs too low</h2>
+ <div class="two">
+  <div>
+   <p>Five models forecast next month's volatility using only what was known at the time, from 2016 to 2026. Lower score is better.</p>
+   <p>VKOSPI beats the history-based model (t = −2.2), and adding history to VKOSPI never helps. It has run too low since 2024, but every other model missed by more.</p>
+  </div>
+  <div class="score">
+   <div class="chips" id="scoreChips" role="group" aria-label="Days to score"></div>
+   <div class="rows" id="scoreRows"></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+#trading{background:var(--panel)}
+#pnlChart{width:100%;height:clamp(240px,30vw,340px);display:block}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tiles div{background:var(--bg);padding:14px}
+.tiles .num{font-size:clamp(28px,3.4vw,40px)}
+.tiles p{margin:.4em 0 0;font-size:13px;color:var(--mute)}
+.worstlist{width:100%;border-collapse:collapse;font-size:14px}
+.worstlist th,.worstlist td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+.worstlist th:first-child,.worstlist td:first-child{text-align:left}
+.worstlist td.l{color:var(--loss);font-weight:600}
+</style>
+<section id="trading" class="band"><div class="wrap">
+ <p class="kicker">4 · Trading</p>
+ <h2>Selling Kospi variance lost money, and the forecast couldn't avoid it</h2>
+ <p>Sell a one-month variance swap at VKOSPI every month, 120 trades. The timed version only sells when the forecast expects a premium.</p>
+ <div class="chips" id="costChips" role="group" aria-label="Cost per trade"></div>
+ <div class="tiles" id="pnlTiles"></div>
+ <div class="two">
+  <div>
+   <h3>Cumulative profit, vol points</h3>
+   <svg id="pnlChart" role="img" aria-label="Cumulative profit of selling variance swaps every month, always and timed"></svg>
+   <div class="legend" style="color:var(--mute)"><span><i style="background:var(--blue)"></i>Always sell</span><span><i style="background:var(--loss)"></i>Timed by forecast</span></div>
+  </div>
+  <div>
+   <h3>Five worst months</h3>
+   <div class="scroll"><table class="worstlist"><thead><tr><th>Sold on</th><th>VKOSPI</th><th>Realised</th><th>Profit</th></tr></thead><tbody id="worstBody"></tbody></table></div>
+   <p>Selling earned <b>+37 points</b> before 2024 and lost <b>−96</b> after. The forecast skipped only 5 months: the worst losses came when nothing looked wrong.</p>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.jr .row{grid-template-columns:11em minmax(0,1fr) 3.4em}.jr .one{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.6}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:34px 0 6px;border-top:3px solid var(--blue)}
+.tl div{padding:12px 14px 0 0;position:relative}
+.tl div::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--blue)}
+.tl div:nth-child(2)::before{background:var(--loss)}
+.tl b{display:block;font-size:20px;font-weight:300}
+.tl span{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.tl{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--blue);padding-left:16px}.tl div{padding:0 0 14px}.tl div::before{top:4px;left:-25px}}
+</style>
+<section id="next" class="band"><div class="wrap two">
+ <div>
+  <p class="kicker">5 · Early warning</p>
+  <h2>Overnight US moves do warn a Kospi desk</h2>
+  <p>Korea trades while New York is closed, so a US shock lands at the Korean open. After the biggest overnight VIX rises (the top 5%, above 14%), Kospi's next move was <b>1.35 times</b> what VKOSPI had priced, against 0.88 times on other days.</p>
+  <p>Adding the overnight VIX change to the VKOSPI forecast improves it for the next day and week (Diebold–Mariano t = −2.2 and −3.0), and the effect fades by a month. VKOSPI opens only about 1.5 points higher after a jump, which isn't enough: quote Kospi volatility higher at the open after a big VIX rise.</p>
+ </div>
+ <div>
+  <h3>Kospi's next-day move vs what VKOSPI priced</h3>
+  <div class="rows jr" id="jumpRows"></div>
+  <p class="small">1.0 means Kospi moved exactly as much as VKOSPI implied. 162 jump days, Aug 2013 – Dec 2026.</p>
+  <div class="tl">
+   <div><b>4 pm New York</b><span>US market closes; VIX moves</span></div>
+   <div><b>6 am Seoul</b><span>same moment in Korea, market shut</span></div>
+   <div><b>9 am Seoul</b><span>Kospi opens and has to catch up</span></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+#sheet{background:var(--navy);color:#fff}
+#sheet h2,#sheet h3{color:#fff}#sheet .kicker{color:#9fb0f0}#sheet p{color:#c9d0ee}
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);margin-top:18px}
+@media(max-width:860px){.sheet{grid-template-columns:minmax(0,1fr)}}
+.inp{display:grid;gap:14px}
+.inp label{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;align-items:center;gap:10px;font-size:15px;color:#e6eaf7}
+.inp input{font:16px Montserrat,sans-serif;min-height:44px;padding:0 12px;border-radius:4px;border:1px solid #3a4c80;background:#13244a;color:#fff;width:100%;text-align:right}
+.inp input:focus-visible{outline:3px solid var(--lav);outline-offset:1px}
+#sheet .chips button{color:#fff;border-color:#3a4c80}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#24345e}
+@media(max-width:600px){.out{grid-template-columns:minmax(0,1fr)}}
+.out div{background:var(--navy);padding:16px 14px}
+.out .num{color:#fff;display:block;font-size:clamp(28px,3vw,40px)}
+.out p{margin:.4em 0 0;font-size:13px}
+#flag{display:inline-block;margin-top:14px;padding:8px 16px;border-radius:22px;font-weight:700;font-size:15px}
+#flag.normal{background:#24345e;color:#c9d0ee}#flag.caution{background:#e6c38f;color:#0e1e3f}#flag.alert{background:#ff8d7a;color:#0e1e3f}
+.bt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(24px,4vw,40px);border-top:1px solid #24345e;padding-top:18px}
+@media(max-width:760px){.bt{grid-template-columns:minmax(0,1fr)}}
+.bt .num{color:#fff}
+.bt p{margin:.4em 0 0;font-size:14px}
+</style>
+<section id="sheet" class="band"><div class="wrap">
+ <p class="kicker">6 · The pre-open sheet</p>
+ <h2>A sheet a Kospi trader could read before 9 am Seoul</h2>
+ <p>Type in last night's US moves. The sheet gives the expected open, how big today's move should be against what VKOSPI priced, and how many vol points to add.</p>
+ <div class="sheet">
+  <div>
+   <div class="chips" id="presets" role="group" aria-label="Example nights"></div>
+   <div class="inp">
+    <label for="inSp">S&amp;P 500 overnight, %<input id="inSp" type="number" step="0.1" inputmode="decimal" value="0"></label>
+    <label for="inVix">VIX overnight, %<input id="inVix" type="number" step="1" inputmode="decimal" value="0"></label>
+    <label for="inFx">USD/KRW overnight, %<input id="inFx" type="number" step="0.1" inputmode="decimal" value="0"></label>
+   </div>
+   <p class="small" id="stateNote" style="color:#9aa6cf"></p>
+  </div>
+  <div>
+   <div class="out">
+    <div><span class="num" id="oGap">–</span><p>expected KOSPI 200 open vs last close</p></div>
+    <div><span class="num" id="oMove">–</span><p>expected move vs what VKOSPI priced</p></div>
+    <div><span class="num" id="oAdj">–</span><p>vol points to add at the open</p></div>
+   </div>
+   <span id="flag" class="normal">Normal</span>
+  </div>
+ </div>
+ <div class="bt" id="btTiles"></div>
+ <p class="small" style="color:#9aa6cf">Backtest: 2,525 mornings from Sep 2016, each sheet built only from earlier days. Losses are those of a short at-the-money option position hedged daily.</p>
+</div></section>
+
+<style>
+#takeaways{background:var(--blue);color:#fff}
+#takeaways h2{color:#fff}
+.close{font-size:clamp(18px,2vw,22px);line-height:1.5;font-weight:300;color:#eef1ff;max-width:60ch;margin:0}
+</style>
+<section id="takeaways" class="band"><div class="wrap">
+ <h2>What this means for a Kospi options desk</h2>
+ <p class="close">The premium is thin, about 5% of implied volatility, and stressed markets don't pay extra for their risk. VKOSPI is still the best forecast, but realised volatility has run above it since 2024, and in 2026 the upside, usually the safe side for sellers, stopped being safe: calls were likely priced too cheaply. The clearest warning comes overnight: a big rise in the US VIX means Kospi will move more than VKOSPI prices at the open, and a simple pre-open sheet catches a large share of those days.</p>
+</div></section>
+
+<style>
+footer{background:var(--navy);color:#c9d0ee;font-size:14px}
+footer p{margin:.4em 0}
+footer details{margin-top:10px}
+footer summary{cursor:pointer;color:#fff;font-weight:600;min-height:44px;display:flex;align-items:center}
+</style>
+<footer class="band"><div class="wrap">
+ <p>Data: KOSPI 200, VKOSPI, VIX, S&amp;P 500 and USD/KRW daily closes from Investing.com, 2013 to Dec 2026. T-stats are Newey-West; index closes stand in for futures. Code: <a href="https://github.com/oliviazhen/outreach/tree/main/trading/kospi-volatility" style="color:#fff">github.com/oliviazhen/outreach</a></p>
+ <p class="small" style="color:#9aa6cf">Independent student research. Not affiliated with or endorsed by any trading firm. Not investment advice.</p>
+</div></footer>
+
+<script>
+{
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.body).getPropertyValue(n).trim();
+const fmt = (x, d = 1) => (x < 0 ? "−" : "") + Math.abs(x).toFixed(d);
+const NS = "http://www.w3.org/2000/svg";
+
+/* hero chart: monthly VKOSPI vs realised, gap shaded */
+const hero = $("heroChart");
+function drawHero() {
+  const w = hero.clientWidth, h = hero.clientHeight, m = {l: 34, r: 8, t: 10, b: 24};
+  const M = D.monthly, n = M.length, ymax = 100;
+  const x = i => m.l + i * (w - m.l - m.r) / (n - 1);
+  const y = v => m.t + (1 - Math.min(v, ymax) / ymax) * (h - m.t - m.b);
+  let s = "";
+  for (const g of [20, 40, 60, 80]) s += `<line x1="${m.l}" x2="${w - m.r}" y1="${y(g)}" y2="${y(g)}" stroke="#24345e"/><text x="${m.l - 6}" y="${y(g) + 4}" fill="#8b96bf" font-size="11" text-anchor="end">${g}</text>`;
+  for (let i = 0; i < n - 1; i++) {
+    const a = M[i], b = M[i + 1];
+    if (a.rv_fwd > a.iv || b.rv_fwd > b.iv)
+      s += `<polygon points="${x(i)},${y(a.iv)} ${x(i + 1)},${y(b.iv)} ${x(i + 1)},${y(Math.max(b.rv_fwd, b.iv))} ${x(i)},${y(Math.max(a.rv_fwd, a.iv))}" fill="#e6c38f" opacity=".55"/>`;
+  }
+  const path = k => M.map((r, i) => (i ? "L" : "M") + x(i).toFixed(1) + "," + y(r[k]).toFixed(1)).join("");
+  s += `<path d="${path("rv_fwd")}" fill="none" stroke="#fff" stroke-width="1.4"/>`;
+  s += `<path d="${path("iv")}" fill="none" stroke="#8ea2f2" stroke-width="2.2"/>`;
+  for (const yr of [2014, 2016, 2018, 2020, 2022, 2024, 2026]) {
+    const i = M.findIndex(r => r.date === yr + "-01");
+    if (i >= 0) s += `<text x="${x(i)}" y="${h - 6}" fill="#8b96bf" font-size="11" text-anchor="middle">${yr}</text>`;
+  }
+  hero.innerHTML = s;
+}
+
+/* premium by year */
+const maxY = Math.max(...D.years.map(r => Math.abs(r.vrp)));
+$("yearRows").innerHTML = D.years.map(r => {
+  const wd = Math.abs(r.vrp) / maxY * 50, left = r.vrp >= 0 ? 50 : 50 - wd;
+  return `<div class="row"><span>${r.year}</span><div class="track"><span class="mid"></span><span class="bar ${r.vrp >= 0 ? "pos" : "neg"}" style="left:${left}%;width:${wd}%"></span></div><span class="v">${fmt(r.vrp)}</span></div>`;
+}).join("");
+
+/* regimes */
+const names = {calm: "Calm", normal: "Normal", stressed: "Stressed"};
+$("regimeCards").innerHTML = D.regimes.map(r => `<div class="card"><h3>${names[r.regime]}</h3><span class="num">${fmt(r.vrp, 2)}</span><p>average premium</p><p class="worst">Worst day ${fmt(r.worst_vrp)}</p></div>`).join("");
+
+/* up/down split */
+const U = D.updown;
+const ups = [["All days", U.all_days], ["Worst days, before 2024", U.worst_days_pre2024], ["Worst days, 2026", U.worst_days_2026], ["All days, 2025", D.years.find(r => r.year === 2025).up_share]];
+$("upRows").innerHTML = ups.map(([l, v]) => `<div class="split"><span>${l}</span><div class="t"><span class="u" style="width:${v * 100}%"></span><span class="d" style="width:${100 - v * 100}%"></span></div><span>${Math.round(v * 100)}%</span></div>`).join("");
+
+/* forecast scorecard */
+const MODELS = [["implied", "VKOSPI"], ["har_iv", "HAR + VKOSPI"], ["har_iv_down", "+ downside"], ["naive", "Last month"], ["har", "HAR (history)"]];
+const GROUPS = [["all", "All days"], ["calm", "Calm"], ["normal", "Normal"], ["stressed", "Stressed"], ["2016-23", "2016–23"], ["2024-26", "2024–26"]];
+let grp = "all";
+function drawScore() {
+  const r = D.scorecard.find(s => s.group === grp), mx = Math.max(...MODELS.map(([k]) => r[k])), best = Math.min(...MODELS.map(([k]) => r[k]));
+  $("scoreRows").innerHTML = MODELS.map(([k, l]) => `<div class="row ${r[k] === best ? "best" : "other"}"><span>${l}</span><div class="track"><span class="bar" style="width:${r[k] / mx * 100}%"></span></div><span class="v">${r[k].toFixed(3)}</span></div>`).join("");
+  $("scoreChips").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.g === grp));
+}
+$("scoreChips").innerHTML = GROUPS.map(([g, l]) => `<button type="button" data-g="${g}">${l}</button>`).join("");
+$("scoreChips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { grp = b.dataset.g; drawScore(); } });
+drawScore();
+
+/* trading */
+const T = D.trades;
+let cost = 0;
+const pnlChart = $("pnlChart");
+function series(c) {
+  let a = 0, t = 0;
+  return T.map(r => { a += r.pnl - c; t += r.trade ? r.pnl - c : 0; return {d: r.date, a, t}; });
+}
+function stats(p) {
+  const mean = p.reduce((s, v) => s + v, 0) / p.length;
+  const sd = Math.sqrt(p.reduce((s, v) => s + (v - mean) ** 2, 0) / (p.length - 1));
+  return {total: p.reduce((s, v) => s + v, 0), sharpe: mean / sd * Math.sqrt(12)};
+}
+function drawPnl() {
+  const S = series(cost), w = pnlChart.clientWidth, h = pnlChart.clientHeight, m = {l: 40, r: 8, t: 10, b: 24};
+  const vals = S.flatMap(p => [p.a, p.t]), lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
+  const x = i => m.l + i * (w - m.l - m.r) / (S.length - 1), y = v => m.t + (hi - v) / (hi - lo) * (h - m.t - m.b);
+  const ink = css("--mute"), line = css("--line");
+  let s = "";
+  const step = (hi - lo) > 300 ? 100 : 50;
+  for (let g = Math.ceil(lo / step) * step; g <= hi; g += step) s += `<line x1="${m.l}" x2="${w - m.r}" y1="${y(g)}" y2="${y(g)}" stroke="${g === 0 ? ink : line}" ${g === 0 ? 'stroke-width="1.2"' : ""}/><text x="${m.l - 6}" y="${y(g) + 4}" fill="${ink}" font-size="11" text-anchor="end">${g}</text>`;
+  const path = k => S.map((p, i) => (i ? "L" : "M") + x(i).toFixed(1) + "," + y(p[k]).toFixed(1)).join("");
+  s += `<path d="${path("t")}" fill="none" stroke="${css("--loss")}" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+  s += `<path d="${path("a")}" fill="none" stroke="${css("--blue")}" stroke-width="2.2"/>`;
+  for (const yr of [2017, 2019, 2021, 2023, 2025]) {
+    const i = S.findIndex(p => p.d.startsWith(yr));
+    if (i >= 0) s += `<text x="${x(i)}" y="${h - 6}" fill="${ink}" font-size="11" text-anchor="middle">${yr}</text>`;
+  }
+  pnlChart.innerHTML = s;
+  const A = stats(T.map(r => r.pnl - cost)), B = stats(T.map(r => r.trade ? r.pnl - cost : 0));
+  const tiles = [[fmt(A.total, 0), "total, always selling"], [fmt(A.sharpe, 2), "Sharpe ratio, always"], [fmt(B.total, 0), "total, timed (5 months skipped)"], [fmt(B.sharpe, 2), "Sharpe ratio, timed"]];
+  $("pnlTiles").innerHTML = tiles.map(([v, l]) => `<div><span class="num">${v}</span><p>${l}</p></div>`).join("");
+  $("costChips").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.c === cost));
+}
+$("costChips").innerHTML = [0, 1, 3].map(c => `<button type="button" data-c="${c}">${c === 0 ? "No costs" : c + " vol point" + (c > 1 ? "s" : "") + " per trade"}</button>`).join("");
+$("costChips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { cost = +b.dataset.c; drawPnl(); } });
+$("worstBody").innerHTML = [...T].sort((a, b) => a.pnl - b.pnl).slice(0, 5).map(r => {
+  const dt = new Date(r.date + "T00:00:00").toLocaleDateString("en-AU", {day: "numeric", month: "short", year: "numeric"});
+  return `<tr><td>${dt}</td><td>${r.strike.toFixed(1)}</td><td>${r.realised.toFixed(1)}</td><td class="l">${fmt(r.pnl)}</td></tr>`;
+}).join("");
+
+/* early warning: next-day move vs implied */
+const J = D.vix.jump, jmax = 1.5;
+$("jumpRows").innerHTML = [["After a big VIX rise", J.ratio_jump, "neg"], ["All other days", J.ratio_other, "pos"]].map(([l, v, c]) =>
+  `<div class="row"><span>${l}</span><div class="track"><span class="bar ${c}" style="left:0;width:${v / jmax * 100}%"></span><span class="one" style="left:${100 / jmax}%"></span></div><span class="v">${v.toFixed(2)}×</span></div>`).join("");
+
+/* pre-open sheet */
+const P = D.preopen, L = P.live;
+const ln1 = v => Math.log(1 + v / 100);
+function runSheet() {
+  const sp = +$("inSp").value || 0, vx = +$("inVix").value || 0, fx = +$("inFx").value || 0;
+  const dsp = 100 * ln1(sp), dvx = ln1(vx), dfx = 100 * ln1(fx);
+  const gap = L.gap.const + L.gap.dsp * dsp + L.gap.dvix * 100 * dvx + L.gap.dfx * dfx;
+  const har = k => ["rv_d", "rv_w", "rv_m", "iv"].reduce((s, c) => s + k[c] * L.logvar[c], k.const);
+  const vb = Math.sqrt(Math.exp(har(L.base) + L.corr_base));
+  const vo = Math.sqrt(Math.exp(har(L.over) + L.over.abs_sp * Math.abs(dsp) + L.over.dvix * dvx + L.over.abs_fx * Math.abs(dfx) + L.corr_over));
+  const adj = vo - vb, flag = adj >= L.alert ? "alert" : adj >= L.caution ? "caution" : "normal";
+  $("oGap").textContent = (gap >= 0 ? "+" : "−") + Math.abs(gap).toFixed(2) + "%";
+  $("oMove").textContent = (vo / L.iv).toFixed(2) + "×";
+  $("oAdj").textContent = (adj >= 0 ? "+" : "−") + Math.abs(adj).toFixed(1);
+  const f = $("flag"); f.className = flag; f.textContent = flag[0].toUpperCase() + flag.slice(1);
+}
+const PRE = [["Quiet night", 0.3, -3, 0.1], ["Night before 5 Aug 2024", -1.84, 25.8, -0.9], ["Big US sell-off", -4, 45, 1.2], ["Big US rally", 3, -20, -0.8]];
+$("presets").innerHTML = PRE.map((p, i) => `<button type="button" data-i="${i}">${p[0]}</button>`).join("");
+$("presets").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const p = PRE[+b.dataset.i];
+  $("inSp").value = p[1]; $("inVix").value = p[2]; $("inFx").value = p[3]; runSheet(); });
+["inSp", "inVix", "inFx"].forEach(id => $(id).addEventListener("input", runSheet));
+$("stateNote").textContent = `Applied to Kospi as of ${new Date(L.date + "T00:00:00").toLocaleDateString("en-AU", {day: "numeric", month: "short", year: "numeric"})}, VKOSPI ${L.iv.toFixed(1)}. Caution above +${L.caution.toFixed(1)} vol points, alert above +${L.alert.toFixed(1)}.`;
+runSheet();
+const B = P.backtest, pc = v => Math.round(v * 100) + "%";
+$("btTiles").innerHTML = [
+  [pc(B.gap_sign_hit), "of mornings with a gap over 0.5%, the sheet called its direction"],
+  [pc(B.alert.share_of_gamma_losses), `of a hedged seller's losses fell on alert mornings, just ${pc(B.alert.share_of_days)} of days`],
+  [B.alert.avg_move_x.toFixed(2) + "×", `what VKOSPI priced, on alert days; ${B.normal_avg_move_x.toFixed(2)}× on normal days`]
+].map(([v, l]) => `<div><span class="num">${v}</span><p>${l}</p></div>`).join("");
+
+const heroRO = new ResizeObserver(drawHero); heroRO.observe(hero);
+const pnlRO = new ResizeObserver(drawPnl); pnlRO.observe(pnlChart);
+const themeMO = new MutationObserver(drawPnl); themeMO.observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

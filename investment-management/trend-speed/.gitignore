@@ -1,0 +1,12 @@
+# Investing.com data is not redistributed: download it yourself (see data_raw/README.md)
+data_raw/*.csv
+data_clean/
+.DS_Store
+__pycache__/
+.pytest_cache/
+
+# Large and recreated by the pipeline (python pipeline.py)
+outputs/pnl_market.csv
+
+# Netlify copy of the dashboard (drag-and-drop, not part of the repo)
+netlify/

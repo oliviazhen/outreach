@@ -1,0 +1,10 @@
+test,layer,strategy,units,trades,mean,stdev,sharpe,hit_rate,worst,best,max_drawdown,total
+variance swap,long,always,vol pts per unit vega,200,1.7549,9.5436,0.6370,0.7900,-95.3298,19.3022,-121.0834,350.9748
+variance swap,long,timed,vol pts per unit vega,200,1.4121,9.4331,0.5186,0.7400,-95.3298,19.3022,-131.8905,282.4182
+variance swap,long,"always, stressed entries only",vol pts per unit vega,65,2.8715,14.6030,0.6812,0.8615,-95.3298,19.3022,-121.0834,186.6463
+variance swap,recent,always,vol pts per unit vega,13,1.2110,2.6877,1.5608,0.6923,-4.7099,6.5122,-4.7099,15.7425
+variance swap,recent,timed,vol pts per unit vega,13,1.2110,2.6877,1.5608,0.6923,-4.7099,6.5122,-4.7099,15.7425
+variance swap,recent,"always, stressed entries only",vol pts per unit vega,4,2.1998,3.1262,2.4376,0.7500,-0.9725,6.5122,-0.9725,8.7993
+delta-hedged straddle,recent,always,HK$ per straddle,14,1099.0795,11611.9876,0.3279,0.5000,-13434.0565,20071.6686,-26526.4533,15387.1126
+delta-hedged straddle,recent,timed,HK$ per straddle,14,1099.0795,11611.9876,0.3279,0.5000,-13434.0565,20071.6686,-26526.4533,15387.1126
+delta-hedged straddle,recent,"always, unhedged",HK$ per straddle,14,-6142.8571,44271.0265,-0.4807,0.6429,-96000.0000,53750.0000,-209700.0000,-86000.0000

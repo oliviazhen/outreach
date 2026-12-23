@@ -1,0 +1,6 @@
+# Investing.com data is not redistributed: download it yourself (see data_raw/README.md)
+data_raw/*.csv
+data_clean/
+.DS_Store
+__pycache__/
+.pytest_cache/

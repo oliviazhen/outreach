@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trend speed and the 2024–25 drawdown</title>
+<style>
+  :root {
+    --ink: #16202b; --ink2: #4b5563; --muted: #8a94a3; --line: #e4e7ec; --band: #f6f7f9;
+    --accent: #2b5fd9; --pos: #0f8a6b; --neg: #c2413b; --grey: #b3bac5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color: var(--ink); line-height: 1.55; font-size: 16px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  header { background: var(--ink); color: #fff; padding: 56px 0 44px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: #a9b6c7; margin: 0 0 12px; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 0 0 12px; max-width: 760px; }
+  .lede { color: #c9d3df; margin: 0; max-width: 700px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 34px; }
+  .stat .num { font-size: 30px; white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat .lbl { font-size: 13px; color: #a9b6c7; }
+  section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  section:nth-of-type(even) { background: var(--band); }
+  h2 { font-size: 24px; margin: 0 0 6px; }
+  .n { color: var(--accent); margin-right: 8px; }
+  .read { color: var(--ink2); margin: 0 0 22px; font-size: 15px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .ctitle { font-weight: 600; font-size: 14px; margin: 0 0 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-weight: 600; color: var(--ink2); border-bottom: 1px solid var(--line); padding: 8px 10px; font-size: 14px; }
+  td { border-bottom: 1px solid var(--line); padding: 9px 10px; }
+  .r { text-align: right; }
+  tr.best td { font-weight: 700; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em; }
+  .up { background: #e2f3ee; color: var(--pos); } .down { background: #f8e4e3; color: var(--neg); } .mix { background: #eceff3; color: var(--ink2); }
+  .tip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px; padding: 6px 9px; border-radius: 6px; opacity: 0; z-index: 9; }
+  .btab { display: grid; grid-template-columns: 1.5fr 1.3fr 80px; gap: 8px 14px; align-items: center; font-size: 15px; }
+  .btab .h { font-size: 13px; color: var(--ink2); font-weight: 600; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .btab .bar { height: 22px; position: relative; }
+  .btab .bar span { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+  .btab .bar b { position: absolute; top: 2px; font-size: 13px; }
+  .btab .best { font-weight: 700; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .col h4 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .tile { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; background: #fff; border: 1px solid var(--line); font-size: 14px; }
+  .tile .ar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 16px; flex: none; }
+  .tile.t-down .ar { background: #f8e4e3; color: var(--neg); } .tile.t-up .ar { background: #e2f3ee; color: var(--pos); } .tile.t-mix .ar { background: #eceff3; color: var(--ink2); }
+  .tile small { display: block; color: var(--muted); font-size: 12px; }
+  @media (max-width: 760px) { .tiles { grid-template-columns: 1fr 1fr; } }
+  .mgrid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 22px; align-items: start; }
+  .mgrid .tiles { grid-template-columns: repeat(3, 1fr); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+  .tile { cursor: pointer; transition: border-color .1s; }
+  .tile.sel { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+  .tile .tag { margin-left: auto; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; }
+  .tag.hold { background: #e2f3ee; color: var(--pos); } .tag.review { background: #fdf1e2; color: #b45309; }
+  .kv { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .kv:last-child { border: 0; }
+  .gbar { position: relative; height: 12px; border-radius: 6px; background: linear-gradient(90deg, #f4b8b8, #fde2c4 45%, #e2f3ee); margin: 14px 0 6px; }
+  .gbar i { position: absolute; top: -5px; width: 4px; height: 22px; background: var(--ink); border-radius: 2px; }
+  .glab { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+  .big { font-size: 26px; font-weight: 700; }
+  @media (max-width: 860px) { .mgrid { grid-template-columns: 1fr; } .mgrid .tiles { grid-template-columns: 1fr 1fr; } }
+  .paper-wrap { display: grid; grid-template-columns: 170px 1fr; gap: 24px; }
+  .toc { position: sticky; top: 20px; align-self: start; display: flex; flex-direction: column; gap: 2px; }
+  .toc a { font-size: 13px; color: var(--ink2); text-decoration: none; padding: 5px 10px; border-left: 2px solid var(--line); }
+  .toc a.on { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
+  .progress { height: 3px; background: var(--line); margin-top: 12px; border-radius: 2px; }
+  #pbar { height: 3px; width: 0; background: var(--accent); border-radius: 2px; }
+  .paper { background: #fff; border: 1px solid var(--line); border-radius: 10px; height: 640px; overflow-y: auto; padding: 32px 44px;
+    font-family: "Latin Modern Roman", "CMU Serif", Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.6; }
+  .paper .pauthor { text-align: center; font-size: 14px; color: var(--ink2); margin: 0 0 22px; }
+  .paper .pauthor a { color: var(--accent); }
+  .paper h4 { font-size: 17px; margin: 26px 0 8px; }
+  .paper .abs { font-size: 14.5px; margin: 0 24px; }
+  .paper li { margin-bottom: 6px; }
+  .paper .refs { font-size: 14px; }
+  .eq { text-align: center; margin: 14px 0; overflow-x: auto; font-size: 17px; }
+  .ptab { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0 8px; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+  .ptab th { font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--ink); padding: 6px 8px; text-align: right; }
+  .ptab td { border: 0; padding: 5px 8px; text-align: right; }
+  .ptab th:first-child, .ptab td:first-child { text-align: left; }
+  .tcap { font-size: 13.5px; margin: 20px 0 6px; font-style: italic; }
+  @media (max-width: 820px) { .paper-wrap { grid-template-columns: 1fr; } .toc { display: none; } .paper { padding: 22px; } }
+  footer { background: var(--ink); color: #a9b6c7; padding: 30px 0; font-size: 13px; }
+  footer a { color: #fff; }
+  @media (max-width: 760px) { .grid2, .stats { grid-template-columns: 1fr; } h1 { font-size: 28px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="eyebrow">Systematic futures · trend-following research</p>
+  <h1>Which trend speeds caused the 2024–25 drawdown, and which drove the recovery?</h1>
+  <p class="lede">Five trend speeds, from 2-week to 12-month trends, on 12 futures and currency markets, 2008–2026. Same risk for every speed, after costs.</p>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<section id="morning"><div class="wrap">
+  <h2>Morning check</h2>
+  <p class="read">The slow trend in each market at the <span id="m-day"></span> close. Click a market for the evidence behind its call.</p>
+  <div class="mgrid">
+    <div>
+      <div id="m-tiles" class="tiles"></div>
+    </div>
+    <aside>
+      <div class="card" id="m-detail"></div>
+      <div class="card"><p class="ctitle">Drawdown gauge · slowest speed</p><div id="m-gauge"></div></div>
+      <div class="card"><p class="ctitle">Changed since yesterday</p><div id="m-changes"></div></div>
+    </aside>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="n">1</span>Slow trends lost most in the drawdown, then led the recovery</h2>
+  <p class="read">Each line is one speed: its return in the drawdown (left) and in the recovery (right). Lines that cross have swapped places.</p>
+  <div id="c-slope" style="max-width:640px"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="n">2</span>The losses came from bonds and currencies</h2>
+  <p class="read">How the slowest speed's 2024–25 loss builds up, one asset class at a time (% points; they add to −9.9, about the −10.0% compounded loss).</p>
+  <div id="c-cls" style="max-width:680px"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="n">3</span>Mixing speeds didn't beat the slowest speed on its own</h2>
+  <p class="read">Each mix sets its weights from past data only and runs at the same risk.</p>
+  <div id="t-blends" style="max-width:760px"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="n">4</span>Cutting slow trends when short-term trends turn against them doesn't pay</h2>
+  <p class="read">Return a year for the slowest speed when positions are cut on disagreement, by size of cut (after costs, same risk). Grey dot: the same cuts on random days.</p>
+  <div id="c-warn" style="max-width:720px"></div>
+</div></section>
+
+<section id="paper"><div class="wrap">
+  <h2 style="margin-bottom:22px">Signal Speed and the 2024–25 Trend-Following Drawdown: Attribution, Blending and an Early-Warning Test</h2>
+  <div class="paper-wrap">
+    <aside class="toc" id="toc">
+      <a href="#p-abs">Abstract</a><a href="#p-1">1 Motivation</a><a href="#p-2">2 Data</a><a href="#p-3">3 Method</a>
+      <a href="#p-4">4 Assumptions</a><a href="#p-5">5 Results</a><a href="#p-6">6 Discussion</a><a href="#p-7">7 Limitations</a><a href="#p-ref">References</a>
+      <div class="progress"><div id="pbar"></div></div>
+    </aside>
+    <article class="paper" id="paper-body">
+      <p class="pauthor">Olivia Zhen · Bachelor of Advanced Computing and Commerce, University of Sydney · December 2026 · <a href="report.pdf">PDF</a></p>
+
+      <h4 id="p-abs">Abstract</h4>
+      <p class="abs">I study how the speed of a trend signal shaped the 2024–25 trend-following drawdown and the recovery that followed. Five
+      moving-average crossover speeds, from about two weeks to a year, are traded on 12 futures and currency markets from October 2008 to
+      December 2026, with volatility-scaled positions, equal risk per asset class, a 10% volatility target per speed and asset-class trading
+      costs. In the drawdown the slowest speeds lost about 10%, against 1.3% for the fastest, with losses concentrated in bonds and
+      currencies. The same slow speeds led the recovery (+12.3%), and over the full sample they are the only speeds that pay after costs
+      (Sharpe 0.46 against −0.52). Blending speeds softens drawdowns but does not beat the slowest speed. A natural early-warning rule,
+      cutting slow positions when fast signals turn against them, fails: disagreement does not predict slow-trend losses (<i>t</i> = 0.24), and
+      acting on it lowers returns. The work ends in a daily morning check that applies this evidence market by market.</p>
+
+      <h4 id="p-1">1 Motivation</h4>
+      <p>Trend-following funds had one of their hardest stretches on record in 2024–25, then recovered. For a systematic firm the practical
+      question is not whether trend-following works in general, but which signal <i>speeds</i> caused the losses, whether they can be combined
+      better, and whether the losses could have been seen coming. Fast signals react to reversals quickly but trade often and are fooled by
+      noise; slow signals ride long trends but are slow to exit when a trend turns.</p>
+
+      <h4 id="p-2">2 Data</h4>
+      <p>Daily Investing.com prices, January 2008 – 18 December 2026, for 12 markets: equity index futures (S&amp;P 500, Nikkei 225, ASX 200,
+      Euro Stoxx 50), bond futures (US 10-year T-Note, Euro Bund), commodities (gold, WTI crude, copper) and currencies (AUD/USD, Japanese yen,
+      EUR/USD). Gold, AUD/USD and EUR/USD use spot prices, as the free futures files had missing days.</p>
+      <ul>
+        <li><b>Roll jumps</b> are removed for the two bond futures (12 and 32 quarterly rolls). A broader filter was rejected because it also removed real events.</li>
+        <li><b>One bad print</b> is replaced: the ASX 200 future on 14 January 2025.</li>
+        <li><b>Weekend and unfinished sessions</b> are dropped.</li>
+      </ul>
+
+      <h4 id="p-3">3 Method</h4>
+      <p><b>Risk scaling.</b> Each market's volatility is an exponentially weighted average of squared returns (span 60 days), annualised and
+      lagged one day; its size targets 10% a year. After scaling, every market runs at 10.2–10.4%.</p>
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>w</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>t</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>10</mn><mi mathvariant="normal">%</mi></mrow><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mover accent="true"><mi>σ</mi><mo>^</mo></mover><mrow><mi>i</mi><mo separator="true">,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo separator="true">,</mo><mtext> </mtext><mn>2</mn><mi mathvariant="normal">%</mi><mo stretchy="false">)</mo></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mi>w</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>t</mi></mrow></msub><mo>≤</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">w_{i,t} = \frac{10\%}{\max(\hat\sigma_{i,t-1},\,2\%)}, \qquad w_{i,t} \le 5</annotation></semantics></math></span></div>
+      <p><b>Signals.</b> For speeds (2,8), (4,16), (8,32), (16,64) and (32,128) days, with <i>p</i> the log price, scaled so the average
+      absolute signal is 1 from past data only:</p>
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>t</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">W</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi></mrow><mi>f</mi></msub><mo stretchy="false">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>−</mo><msub><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">W</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi></mrow><mi>s</mi></msub><mo stretchy="false">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mi>σ</mi><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mtext>signal</mtext><mrow><mi>i</mi><mo separator="true">,</mo><mi>t</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">p</mi></mrow><mo stretchy="false">(</mo><msub><mi>κ</mi><mi>t</mi></msub><mtext> </mtext><msub><mi>x</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>t</mi></mrow></msub><mo separator="true">,</mo><mtext> </mtext><mo>−</mo><mn>2</mn><mo separator="true">,</mo><mtext> </mtext><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x_{i,t} = \frac{\mathrm{EWMA}_f(p_i) - \mathrm{EWMA}_s(p_i)}{\sigma(\Delta p_i)}, \qquad \text{signal}_{i,t} = \mathrm{clip}(\kappa_t\, x_{i,t},\,-2,\,2)</annotation></semantics></math></span></div>
+      <p><b>Positions, P&amp;L and costs.</b> <i>a<sub>i</sub></i> gives each asset class a quarter of the risk; <i>L<sub>t</sub></i> scales each
+      speed to 10% a year; costs are 1 bp (bonds), 2 bp (equities, currencies) and 4 bp (commodities) per unit traded.</p>
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>q</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>t</mi></mrow></msub><mo>=</mo><msub><mtext>signal</mtext><mrow><mi>i</mi><mo separator="true">,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mtext> </mtext><msub><mi>w</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>t</mi></mrow></msub><mtext> </mtext><msub><mi>a</mi><mi>i</mi></msub><mtext> </mtext><msub><mi>L</mi><mi>t</mi></msub><mo separator="true">,</mo><mspace width="2em"/><msub><mtext>P&amp;L</mtext><mi>t</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>q</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>t</mi></mrow></msub><mtext> </mtext><msub><mi>r</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>t</mi></mrow></msub><mo>−</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>c</mi><mi>i</mi></msub><mtext> </mtext><mi mathvariant="normal">∣</mi><msub><mi>q</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>t</mi></mrow></msub><mo>−</mo><msub><mi>q</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">q_{i,t} = \text{signal}_{i,t-1}\, w_{i,t}\, a_i\, L_t, \qquad \text{P\&amp;L}_t = \sum_i q_{i,t}\, r_{i,t} - \sum_i c_i\, |q_{i,t} - q_{i,t-1}|</annotation></semantics></math></span></div>
+      <p><b>Blends and the early-warning test.</b> Blends reset weights every 21 days from the previous three years. The warning measures how
+      strongly the fast signals point against the slowest position, and is tested on the next 21 days (Newey–West <i>t</i>) and as a rule that
+      cuts positions, against a placebo with the same cuts on random days:</p>
+      <div class="eq"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mtext>conflict</mtext><mrow><mi>i</mi><mo separator="true">,</mo><mi>t</mi></mrow></msub><mo>=</mo><mi>max</mi><mo>⁡</mo><mtext> ⁣</mtext><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><mn>0</mn><mo separator="true">,</mo><mtext>  </mtext><mo>−</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">n</mi></mrow><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><msubsup><mi>s</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>t</mi></mrow><mtext>very slow</mtext></msubsup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mo>⋅</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><msubsup><mi>s</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>t</mi></mrow><mtext>very fast</mtext></msubsup><mo>+</mo><msubsup><mi>s</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>t</mi></mrow><mtext>fast</mtext></msubsup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo></mrow><annotation encoding="application/x-tex">\text{conflict}_{i,t} = \max\!\Big(0,\; -\mathrm{sign}\big(s^{\text{very slow}}_{i,t}\big) \cdot \tfrac12\big(s^{\text{very fast}}_{i,t} + s^{\text{fast}}_{i,t}\big)\Big)</annotation></semantics></math></span></div>
+
+      <h4 id="p-4">4 Assumptions</h4>
+      <ol>
+        <li>Positions are set at the previous close and traded at the next close; no intraday execution.</li>
+        <li>Costs are fixed per asset class; no market impact or roll slippage.</li>
+        <li>The 12 markets stand in for a broader systematic book.</li>
+        <li>Blend costs are charged speed by speed, without netting offsetting trades.</li>
+      </ol>
+
+      <h4 id="p-5">5 Results</h4>
+      <p class="tcap">Table 1. Annual returns by speed, Oct 2008 – Dec 2026 (each at about 10% volatility)</p>
+      <table class="ptab">
+        <tr><th>Speed</th><th>Avg holding</th><th>Gross</th><th>Costs</th><th>Net</th><th>Sharpe</th><th>Worst drawdown</th></tr>
+        <tr><td>Very fast (2/8)</td><td>5 days</td><td>−1.1%</td><td>4.4%</td><td>−5.5%</td><td>−0.52</td><td>−70%</td></tr>
+        <tr><td>Fast (4/16)</td><td>9 days</td><td>0.3%</td><td>2.3%</td><td>−2.0%</td><td>−0.19</td><td>−43%</td></tr>
+        <tr><td>Medium (8/32)</td><td>18 days</td><td>1.8%</td><td>1.3%</td><td>0.5%</td><td>0.05</td><td>−30%</td></tr>
+        <tr><td>Slow (16/64)</td><td>34 days</td><td>4.2%</td><td>0.8%</td><td>3.4%</td><td>0.33</td><td>−25%</td></tr>
+        <tr><td>Very slow (32/128)</td><td>56 days</td><td>5.3%</td><td>0.6%</td><td>4.7%</td><td>0.46</td><td>−19%</td></tr>
+      </table>
+      <p class="tcap">Table 2. Total return (%) by period, net of costs</p>
+      <table class="ptab">
+        <tr><th>Speed</th><th>2008 crisis</th><th>2009 reversal</th><th>2022</th><th>2024–25 drawdown</th><th>Recovery</th></tr>
+        <tr><td>Very fast</td><td>2.2</td><td>−7.9</td><td>5.2</td><td>−1.3</td><td>−19.9</td></tr>
+        <tr><td>Fast</td><td>3.4</td><td>−1.7</td><td>12.9</td><td>−4.6</td><td>−12.8</td></tr>
+        <tr><td>Medium</td><td>4.3</td><td>0.6</td><td>13.1</td><td>−8.6</td><td>−2.3</td></tr>
+        <tr><td>Slow</td><td>4.3</td><td>1.0</td><td>14.2</td><td>−10.8</td><td>5.7</td></tr>
+        <tr><td>Very slow</td><td>3.4</td><td>−4.4</td><td>18.7</td><td>−10.0</td><td>12.3</td></tr>
+      </table>
+      <p class="tcap">Table 3. 2024–25 drawdown by asset class (% points, equal risk per class)</p>
+      <table class="ptab">
+        <tr><th>Speed</th><th>Equities</th><th>Bonds</th><th>Commodities</th><th>Currencies</th></tr>
+        <tr><td>Very fast</td><td>−0.1</td><td>2.7</td><td>−1.1</td><td>−2.1</td></tr>
+        <tr><td>Medium</td><td>−2.8</td><td>−3.2</td><td>−1.8</td><td>−0.6</td></tr>
+        <tr><td>Very slow</td><td>−1.8</td><td>−6.7</td><td>4.4</td><td>−5.8</td></tr>
+      </table>
+      <p class="tcap">Table 4. Walk-forward blends, Nov 2011 – Dec 2026, each at 10% a year</p>
+      <table class="ptab">
+        <tr><th>Blend</th><th>Annual return</th><th>Sharpe</th><th>Worst drawdown</th><th>2024–25 drawdown</th></tr>
+        <tr><td>Equal weight</td><td>−0.6%</td><td>−0.06</td><td>−32%</td><td>−7.0%</td></tr>
+        <tr><td>Past 3-year Sharpe</td><td>1.8%</td><td>0.17</td><td>−25%</td><td>−10.5%</td></tr>
+        <tr><td>Last year's winners</td><td>−1.4%</td><td>−0.13</td><td>−41%</td><td>−10.2%</td></tr>
+        <tr><td>Very slow alone (hindsight)</td><td>4.7%</td><td>0.46</td><td>−18%</td><td>−9.3%</td></tr>
+      </table>
+      <p class="tcap">Table 5. Slow trend's next 21 days after each level of disagreement</p>
+      <table class="ptab">
+        <tr><th>Fast vs slow signals</th><th>Share of days</th><th>Next 21 days (risk units)</th><th><i>t</i></th></tr>
+        <tr><td>Agree</td><td>59%</td><td>0.057</td><td>2.37</td></tr>
+        <tr><td>Mild disagreement</td><td>27%</td><td>0.054</td><td>1.96</td></tr>
+        <tr><td>Strong disagreement</td><td>14%</td><td>0.079</td><td>2.04</td></tr>
+        <tr><td>Strong minus agree</td><td></td><td>0.011</td><td>0.24</td></tr>
+      </table>
+      <p class="tcap">Table 6. Cutting the slowest speed on disagreement (after costs, at 10%)</p>
+      <table class="ptab">
+        <tr><th>Rule</th><th>Annual return</th><th>Sharpe</th><th>2024–25 drawdown</th><th>Recovery</th></tr>
+        <tr><td>No cut</td><td>4.7%</td><td>0.46</td><td>−9.4%</td><td>12.3%</td></tr>
+        <tr><td>Cut up to 50%</td><td>3.8%</td><td>0.37</td><td>−9.1%</td><td>9.0%</td></tr>
+        <tr><td>Cut up to 100%</td><td>2.6%</td><td>0.25</td><td>−8.8%</td><td>5.1%</td></tr>
+        <tr><td>Placebo: same cuts, random days</td><td>4.0%</td><td>0.39</td><td>−11.3%</td><td>8.2%</td></tr>
+      </table>
+
+      <h4 id="p-6">6 Discussion</h4>
+      <p>The 2024–25 drawdown was a slow-trend event: positions held for months were caught by reversals in bonds and currencies, while
+      commodity trends still paid. The same speeds led the recovery, and over 18 years the slow speeds are the only ones that earn more than
+      they pay in costs, consistent with long-horizon evidence on time-series momentum (Moskowitz, Ooi &amp; Pedersen, 2012; Hurst, Ooi &amp;
+      Pedersen, 2017). The new result is the failed warning: when fast signals turn against a slow trend, it is usually a pullback inside a
+      continuing trend, so cutting on it sells at the wrong time. Slow-trend drawdowns are better met by sizing and patience than by short-term
+      overrides, which is the rule the morning check applies.</p>
+
+      <h4 id="p-7">7 Limitations and further work</h4>
+      <p>12 markets, fixed costs and daily data; free continuous futures prices splice contracts, and only the bond rolls are corrected. Further
+      work: a wider market set, intraday execution costs, and other warning signals such as trend crowding across many markets at once.</p>
+
+      <h4 id="p-ref">References</h4>
+      <ol class="refs">
+        <li>Hurst, B., Ooi, Y. H. &amp; Pedersen, L. H. (2017). A century of evidence on trend-following investing. <i>Journal of Portfolio Management</i>, 44(1).</li>
+        <li>Levine, A. &amp; Pedersen, L. H. (2016). Which trend is your friend? <i>Financial Analysts Journal</i>, 72(4).</li>
+        <li>Moskowitz, T. J., Ooi, Y. H. &amp; Pedersen, L. H. (2012). Time series momentum. <i>Journal of Financial Economics</i>, 104(2).</li>
+        <li>Newey, W. K. &amp; West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. <i>Econometrica</i>, 55(3).</li>
+      </ol>
+    </article>
+  </div>
+</div></section>
+
+
+<footer><div class="wrap">
+  Independent student project using public Investing.com data · not investment advice ·
+  <a href="https://github.com/oliviazhen/outreach/tree/main/investment-management/trend-speed">Code on GitHub</a>
+</div></footer>
+<div class="tip" id="tip"></div>
+
+<script>
+const D = __DATA__;
+const SP = ["very fast", "fast", "medium", "slow", "very slow"];
+const LAB = { "very fast": "Very fast", fast: "Fast", medium: "Medium", slow: "Slow", "very slow": "Very slow" };
+const $ = id => document.getElementById(id);
+const pct = (v, d = 1) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d) + "%";
+const P = (p, s) => D.periods.find(r => r.period === p && r.speed === s);
+const tip = $("tip");
+
+$("stats").innerHTML = [
+  [pct(P("2024-25 drawdown", "very slow")["return %"]), "slowest speed, 2024–25 drawdown"],
+  [pct(P("2024-25 drawdown", "very fast")["return %"]), "fastest speed, same period"],
+  [pct(P("Recovery", "very slow")["return %"]), "slowest speed, recovery"],
+  ["$" + D.growth["very slow"].at(-1).toFixed(2) + " / $" + D.growth["very fast"].at(-1).toFixed(2),
+   "$1 since 2008: slowest / fastest, after costs"],
+].map(([n, l]) => `<div class="stat"><div class="num">${n}</div><div class="lbl">${l}</div></div>`).join("");
+
+/* one simple bar chart: green above zero, red below, value labels on every bar */
+function bars(el, rows, opt = {}) {
+  const W = 460, H = opt.h || 230, L = 10, R = 10, T = 22, B = 30, n = rows.length, bw = (W - L - R) / n;
+  const vals = rows.flatMap(r => [r.v, r.g ?? 0, 0]), max = Math.max(...vals), min = Math.min(...vals);
+  const pad = (max - min) * 0.12, hi = max + pad, lo = min - pad;
+  const y = v => T + (H - T - B) * (hi - v) / (hi - lo);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
+  s += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="#9aa3af"/>`;
+  rows.forEach((r, i) => {
+    const cx = L + i * bw + bw / 2, w = bw * (r.g != null ? 0.3 : 0.56);
+    if (r.g != null) {                                    // grey "before costs" bar beside the coloured one
+      s += `<rect x="${cx - w - 2}" y="${Math.min(y(r.g), y(0))}" width="${w}" height="${Math.abs(y(r.g) - y(0))}" rx="3" fill="var(--grey)" data-tip="${r.label} before costs: ${pct(r.g)}"/>`;
+      s += `<text x="${cx - w / 2 - 2}" y="${r.g >= 0 ? y(r.g) - 5 : y(r.g) + 13}" font-size="11" fill="#8a94a3" text-anchor="middle">${pct(r.g)}</text>`;
+    }
+    const x0 = r.g != null ? cx + 2 : cx - w / 2;
+    s += `<rect x="${x0}" y="${Math.min(y(r.v), y(0))}" width="${w}" height="${Math.max(Math.abs(y(r.v) - y(0)), 1)}" rx="3"
+           fill="${r.v >= 0 ? "var(--pos)" : "var(--neg)"}" data-tip="${r.label}${r.g != null ? " after costs" : ""}: ${pct(r.v)}"/>`;
+    s += `<text x="${x0 + w / 2}" y="${r.v >= 0 ? y(r.v) - 5 : y(r.v) + 14}" font-size="12" font-weight="600" fill="#16202b" text-anchor="middle">${pct(r.v)}</text>`;
+    s += `<text x="${cx}" y="${H - 9}" font-size="12" fill="#4b5563" text-anchor="middle">${r.label}</text>`;
+  });
+  el.innerHTML = s + "</svg>";
+  el.querySelectorAll("[data-tip]").forEach(b => {
+    b.onmousemove = e => { tip.textContent = b.dataset.tip; tip.style.opacity = 1; tip.style.left = e.clientX + 12 + "px"; tip.style.top = e.clientY - 30 + "px"; };
+    b.onmouseleave = () => tip.style.opacity = 0;
+  });
+}
+
+/* 1: slope chart, drawdown -> recovery, one line per speed */
+(function () {
+  const W = 600, H = 330, L = 150, R = 150, T = 30, B = 30;
+  const pts = SP.map(sp => ({ s: sp, a: P("2024-25 drawdown", sp)["return %"], b: P("Recovery", sp)["return %"] }));
+  const vals = pts.flatMap(p => [p.a, p.b, 0]), hi = Math.max(...vals) + 2, lo = Math.min(...vals) - 2;
+  const y = v => T + (H - T - B) * (hi - v) / (hi - lo), shades = ["#9cc0f2", "#5f9bec", "#257de0", "#1a5aa8", "#0e3366"];
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
+  s += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="#c9ced6" stroke-dasharray="4 4"/>`;
+  s += `<text x="${L}" y="16" font-size="13" font-weight="600" text-anchor="middle" fill="#16202b">2024–25 drawdown</text>`;
+  s += `<text x="${W - R}" y="16" font-size="13" font-weight="600" text-anchor="middle" fill="#16202b">Recovery</text>`;
+  const spread = arr => { arr.sort((p, q) => p.y - q.y); arr.forEach((e, j) => { if (j && e.y - arr[j - 1].y < 15) e.y = arr[j - 1].y + 15; }); return arr; };
+  pts.forEach((p, i) => {
+    s += `<line x1="${L}" y1="${y(p.a)}" x2="${W - R}" y2="${y(p.b)}" stroke="${shades[i]}" stroke-width="3" data-tip="${LAB[p.s]}: ${pct(p.a)} → ${pct(p.b)}"/>`;
+    s += `<circle cx="${L}" cy="${y(p.a)}" r="5" fill="${shades[i]}"/><circle cx="${W - R}" cy="${y(p.b)}" r="5" fill="${shades[i]}"/>`;
+  });
+  spread(pts.map((p, i) => ({ y: y(p.a), t: `${LAB[p.s]}  ${pct(p.a)}`, c: shades[i] }))).forEach(e =>
+    s += `<text x="${L - 12}" y="${e.y + 4}" font-size="12" text-anchor="end" fill="#16202b">${e.t}</text>`);
+  spread(pts.map((p, i) => ({ y: y(p.b), t: `${pct(p.b)}  ${LAB[p.s]}`, c: shades[i] }))).forEach(e =>
+    s += `<text x="${W - R + 12}" y="${e.y + 4}" font-size="12" fill="#16202b">${e.t}</text>`);
+  $("c-slope").innerHTML = s + "</svg>"; hover($("c-slope"));
+})();
+
+/* 2: waterfall, asset classes adding up to the very slow speed's loss */
+(function () {
+  const vs = D.classes.find(r => r.period === "2024-25 drawdown" && r.speed === "very slow");
+  const steps = ["Bonds", "Currencies", "Equities", "Commodities"].map(c => ({ c, v: vs[c] }));
+  const total = steps.reduce((a, x) => a + x.v, 0);
+  const W = 640, H = 260, L = 10, R = 10, T = 26, B = 34, n = steps.length + 1, bw = (W - L - R) / n;
+  let run = 0; const ends = [0]; steps.forEach(x => ends.push(run += x.v));
+  const lo = Math.min(...ends, total) - 1.5, hi = Math.max(...ends, 0) + 1.5;
+  const y = v => T + (H - T - B) * (hi - v) / (hi - lo);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img"><line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="#9aa3af"/>`;
+  run = 0;
+  steps.forEach((x, i) => {
+    const a = run, b = run += x.v, cx = L + i * bw + bw / 2, w = bw * 0.56;
+    s += `<rect x="${cx - w / 2}" y="${y(Math.max(a, b))}" width="${w}" height="${Math.abs(y(a) - y(b))}" rx="3" fill="${x.v >= 0 ? "var(--pos)" : "var(--neg)"}" data-tip="${x.c}: ${pct(x.v)} points"/>`;
+    s += `<line x1="${cx + w / 2}" x2="${cx + bw - w / 2}" y1="${y(b)}" y2="${y(b)}" stroke="#9aa3af" stroke-dasharray="3 3"/>`;
+    s += `<text x="${cx}" y="${x.v >= 0 ? y(b) - 6 : y(b) + 15}" font-size="12" font-weight="600" text-anchor="middle">${pct(x.v)}</text>`;
+    s += `<text x="${cx}" y="${H - 10}" font-size="12" fill="#4b5563" text-anchor="middle">${x.c}</text>`;
+  });
+  const cx = L + steps.length * bw + bw / 2, w = bw * 0.56;
+  s += `<rect x="${cx - w / 2}" y="${y(0)}" width="${w}" height="${y(total) - y(0)}" rx="3" fill="#16202b" data-tip="Total: ${pct(total)}"/>`;
+  s += `<text x="${cx}" y="${y(total) + 15}" font-size="12" font-weight="700" text-anchor="middle">${pct(total)}</text>`;
+  s += `<text x="${cx}" y="${H - 10}" font-size="12" font-weight="700" fill="#16202b" text-anchor="middle">Total</text>`;
+  $("c-cls").innerHTML = s + "</svg>"; hover($("c-cls"));
+})();
+
+/* 4: table with built-in bars */
+(function () {
+  const NAME = { "equal weight": "Equal mix of all five", "past Sharpe": "Favour the best 3-year record",
+                 "recent winners": "Chase last year's winners", "very slow alone": "Slowest speed on its own" };
+  const vals = D.blends.map(b => b["annual return %"]), m = Math.max(...vals.map(Math.abs)) * 1.15;
+  let h = `<div class="btab"><div class="h">Approach</div><div class="h">Return a year</div><div class="h" style="text-align:right">Worst fall</div>`;
+  D.blends.forEach(b => {
+    const v = b["annual return %"], w = 50 * Math.abs(v) / m, best = b.blend === "very slow alone" ? "best" : "";
+    h += `<div class="${best}">${NAME[b.blend]}</div><div class="bar">
+      <span style="${v >= 0 ? `left:50%;width:${w}%` : `left:${50 - w}%;width:${w}%`};background:${v >= 0 ? "var(--pos)" : "var(--neg)"}"></span>
+      <span style="left:50%;width:1px;background:#9aa3af"></span>
+      <b style="${v >= 0 ? `left:calc(${50 + w}% + 6px)` : `right:calc(${50 + w}% + 6px)`}">${pct(v)}</b></div>
+      <div class="${best}" style="text-align:right">${pct(b["max drawdown %"], 0)}</div>`;
+  });
+  $("t-blends").innerHTML = h + "</div>";
+})();
+
+/* morning check */
+(function () {
+  const M = D.morning, g = D.gauge;
+  $("m-day").textContent = D.last_day;
+  const ar = r => r["slow trend"] === "long" ? "↑" : "↓";
+  $("m-tiles").innerHTML = M.map((r, i) => `<div class="tile ${r["slow trend"] === "long" ? "t-up" : "t-down"}" data-i="${i}">
+     <div class="ar">${ar(r)}</div><div>${r.name}<small>${r["slow trend"] === "long" ? "Long" : "Short"}${r.disagreement === "none" ? "" : " · " + r.disagreement + " disagreement"}</small></div>
+     <span class="tag ${r.call}">${r.call}</span></div>`).join("");
+  function show(i) {
+    const r = M[i];
+    [...$("m-tiles").children].forEach((t, j) => t.classList.toggle("sel", j === i));
+    const why = r.disagreement === "none"
+      ? "Fast and slow signals agree, so there is nothing to second-guess."
+      : `After ${r["similar past days"].toLocaleString()} past days with ${r.disagreement} disagreement in this market, the slow trend was still right ${r["slow trend right after %"]}% of the time over the next month.`;
+    $("m-detail").innerHTML = `<p class="ctitle">${r.name}</p>
+      <div class="big" style="color:${r.call === "hold" ? "var(--pos)" : "#b45309"}">${r.call === "hold" ? "Hold" : "Review"}</div>
+      <p style="font-size:14px;color:var(--ink2);margin:6px 0 10px">${why}</p>
+      <div class="kv"><span>Slow trend</span><b>${r["slow trend"]} (${r["slow signal"] > 0 ? "+" : ""}${r["slow signal"]})</b></div>
+      <div class="kv"><span>Fast signals</span><b>${r["fast signal"] > 0 ? "+" : ""}${r["fast signal"]}</b></div>
+      <div class="kv"><span>Disagreement</span><b>${r.disagreement}</b></div>
+      <div class="kv"><span>Slow trend right afterwards</span><b>${r["slow trend right after %"]}%</b></div>`;
+  }
+  $("m-tiles").onclick = e => { const t = e.target.closest(".tile"); if (t) show(+t.dataset.i); };
+  const pick = M.findIndex(r => r.disagreement !== "none"); show(pick < 0 ? 0 : pick);
+
+  const worst = g["worst ever %"], now = g["current drawdown %"], pos = Math.min(100, 100 * now / worst);
+  $("m-gauge").innerHTML = `<div class="big">${now}%</div>
+    <div style="font-size:13px;color:var(--ink2)">below the ${g["peak date"]} peak · worse than ${Math.round(g["worse than % of days"])}% of days since 2008</div>
+    <div class="gbar"><i style="left:calc(${100 - pos}% - 2px)"></i></div>
+    <div class="glab"><span>Worst ever ${worst}%</span><span>At peak 0%</span></div>
+    <p style="font-size:13px;color:var(--ink2);margin:10px 0 0">${Math.abs(now) < Math.abs(worst) / 2 ? "Within the normal range: hold." : "A deep drawdown by its own history: review sizing."}</p>`;
+
+  $("m-changes").innerHTML = D.changes.length
+    ? D.changes.map(c => `<div class="kv"><span>${c.market}</span><span style="color:var(--ink2)">${c.change.replace("->", "→")}</span></div>`).join("")
+    : `<p style="font-size:14px;color:var(--ink2);margin:0">Nothing changed.</p>`;
+})();
+
+/* 5: cut size vs return, with the placebo */
+(function () {
+  const W = 700, H = 260, L = 50, R = 20, T = 20, B = 40;
+  const pts = D.warning.filter(r => r.rule.startsWith("very slow") || r.rule.startsWith("cut")).map(r =>
+    ({ x: r.rule.startsWith("very slow") ? 0 : +r.rule.match(/\d+/)[0], v: r["annual return %"], dd: r["2024-25 drawdown %"], rec: r["Recovery %"] }));
+  const pl = D.warning.find(r => r.rule.startsWith("placebo"));
+  const lo = 0, hi = Math.max(...pts.map(p => p.v)) * 1.2;
+  const x = v => L + 30 + (W - L - R - 60) * v / 100, y = v => T + (H - T - B) * (hi - v) / (hi - lo);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
+  [0, 1, 2, 3, 4, 5].filter(v => v <= hi).forEach(v => s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#eceff3"/><text x="${L - 8}" y="${y(v) + 4}" font-size="11" fill="#8a94a3" text-anchor="end">${v}%</text>`);
+  pts.forEach(p => s += `<text x="${x(p.x)}" y="${H - 14}" font-size="12" fill="#4b5563" text-anchor="middle">${p.x === 0 ? "No cut" : "Cut " + p.x + "%"}</text>`);
+  s += `<path d="${pts.map((p, i) => (i ? "L" : "M") + x(p.x) + "," + y(p.v)).join("")}" fill="none" stroke="#0e3366" stroke-width="2.5"/>`;
+  pts.forEach(p => s += `<circle cx="${x(p.x)}" cy="${y(p.v)}" r="6" fill="#0e3366" data-tip="${p.x === 0 ? "No cut" : "Cut " + p.x + "%"}: ${pct(p.v)} a year · drawdown ${pct(p.dd)} · recovery ${pct(p.rec)}"/>` +
+    `<text x="${x(p.x)}" y="${y(p.v) - 12}" font-size="12" font-weight="600" text-anchor="middle">${pct(p.v)}</text>`);
+  s += `<circle cx="${x(50)}" cy="${y(pl["annual return %"])}" r="6" fill="var(--grey)" data-tip="Same cuts on random days: ${pct(pl["annual return %"])} a year"/>` +
+       `<text x="${x(50) + 12}" y="${y(pl["annual return %"]) + 4}" font-size="11" fill="#8a94a3">random days</text>`;
+  $("c-warn").innerHTML = s + "</svg>"; hover($("c-warn"));
+})();
+
+
+/* paper: contents and reading progress */
+(function () {
+  const body = $("paper-body"), links = [...document.querySelectorAll("#toc a")];
+  links.forEach(a => a.onclick = e => { e.preventDefault();
+    body.scrollTo({ top: document.querySelector(a.getAttribute("href")).offsetTop - body.offsetTop - 12, behavior: "smooth" }); });
+  body.addEventListener("scroll", () => {
+    $("pbar").style.width = (100 * body.scrollTop / (body.scrollHeight - body.clientHeight)) + "%";
+    let cur = links[0];
+    links.forEach(a => { if (document.querySelector(a.getAttribute("href")).offsetTop - body.offsetTop - 40 <= body.scrollTop) cur = a; });
+    links.forEach(a => a.classList.toggle("on", a === cur));
+  });
+  links[0].classList.add("on");
+})();
+
+function hover(el) {
+  el.querySelectorAll("[data-tip]").forEach(b => {
+    b.onmousemove = e => { tip.textContent = b.dataset.tip; tip.style.opacity = 1; tip.style.left = e.clientX + 12 + "px"; tip.style.top = e.clientY - 30 + "px"; };
+    b.onmouseleave = () => tip.style.opacity = 0;
+  });
+}
+</script>
+</body>
+</html>

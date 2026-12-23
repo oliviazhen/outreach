@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\title{Signal Speed and the 2024--25 Trend-Following Drawdown:\\Attribution, Blending and an Early-Warning Test}
+\author{Olivia Zhen\\\small Bachelor of Advanced Computing and Commerce, University of Sydney}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+I study how the speed of a trend signal shaped the 2024--25 trend-following drawdown and the recovery that
+followed. Five moving-average crossover speeds, from about two weeks to a year, are traded on 12 futures and
+currency markets from October 2008 to December 2026, with volatility-scaled positions, equal risk per asset class,
+a 10\% volatility target per speed and asset-class trading costs. In the drawdown (May 2024 -- May 2025) the slowest
+speeds lost about 10\%, against 1.3\% for the fastest, with losses concentrated in bonds and currencies. The same slow
+speeds led the recovery (+12.3\%), and over the full sample they are the only speeds that pay after costs (Sharpe 0.46
+against $-0.52$). Blending speeds from past data softens drawdowns but does not beat the slowest speed. A natural
+early-warning rule, cutting slow positions when fast signals turn against them, fails: disagreement does not predict
+slow-trend losses ($t = 0.24$), and acting on it lowers returns. The work ends in a daily ``morning check'' that applies
+this evidence market by market.
+\end{abstract}
+
+\section{Motivation}
+Trend-following funds had one of their hardest stretches on record in 2024--25, then recovered. For a systematic
+firm the practical question is not whether trend-following works in general, but which signal \emph{speeds}
+caused the losses, whether they can be combined better, and whether the losses could have been seen coming.
+Speed matters because it trades off two things: fast signals react to reversals quickly but trade often and are
+fooled by noise; slow signals ride long trends but are slow to exit when a trend turns.
+
+\section{Data}
+Daily prices from Investing.com, January 2008 to 18 December 2026, for 12 markets in four asset classes:
+equity index futures (S\&P~500, Nikkei~225, ASX~200, Euro Stoxx~50), bond futures (US 10-year T-Note, Euro Bund),
+commodities (gold, WTI crude, copper) and currencies (AUD/USD, Japanese yen, EUR/USD). Gold, AUD/USD and EUR/USD use
+spot prices, because the free futures files had missing days. Three cleaning steps matter:
+\begin{itemize}
+  \item \textbf{Roll jumps} are removed for the two bond futures, which jump at almost every quarterly contract roll
+  (12 and 32 days). A broader filter was rejected because it also removed real events.
+  \item \textbf{One bad print} is replaced: the ASX~200 future on 14 January 2025 (7,098 between 8,171 and 8,200).
+  \item \textbf{Weekend and unfinished sessions} are dropped.
+\end{itemize}
+
+\section{Method}
+\subsection{Risk scaling}
+Each market's volatility is an exponentially weighted average of squared returns (span 60 days), annualised and
+lagged one day. Its size targets 10\% a year:
+\begin{equation}
+  w_{i,t} = \frac{10\%}{\max(\hat\sigma_{i,t-1},\,2\%)}, \qquad w_{i,t} \le 5 .
+\end{equation}
+After scaling, every market runs at 10.2--10.4\% a year.
+
+\subsection{Signals}
+For speed $(f, s) \in \{(2,8), (4,16), (8,32), (16,64), (32,128)\}$ days, with $p$ the log price:
+\begin{equation}
+  x_{i,t} = \frac{\mathrm{EWMA}_f(p_i) - \mathrm{EWMA}_s(p_i)}{\sigma(\Delta p_i)}, \qquad
+  \text{signal}_{i,t} = \operatorname{clip}(\kappa_t\, x_{i,t},\,-2,\,2),
+\end{equation}
+where $\kappa_t$ scales the average absolute signal to 1 using only past data.
+
+\subsection{Positions, P\&L and costs}
+\begin{equation}
+  q_{i,t} = \text{signal}_{i,t-1} \cdot w_{i,t} \cdot a_i \cdot L_t, \qquad
+  \text{P\&L}_t = \sum_i q_{i,t}\, r_{i,t} - \sum_i c_i\, |q_{i,t} - q_{i,t-1}| .
+\end{equation}
+Here $a_i$ gives each asset class a quarter of the risk, split evenly within the class, and $L_t$ scales each speed's
+portfolio to 10\% a year from its own past volatility. Costs $c_i$ per unit traded are 1~bp for bonds, 2~bp for
+equities and currencies and 4~bp for commodities.
+
+\subsection{Blends and the early-warning test}
+Blends reset weights every 21 days from the previous three years: equal weight, past 3-year Sharpe (negative set to
+zero), and last year's winners. The early-warning test measures how strongly the fast signals point against the
+slowest position,
+\begin{equation}
+  \text{conflict}_{i,t} = \max\!\Big(0,\; -\operatorname{sign}(\text{signal}^{\text{very slow}}_{i,t}) \cdot
+  \tfrac12\big(\text{signal}^{\text{very fast}}_{i,t} + \text{signal}^{\text{fast}}_{i,t}\big)\Big),
+\end{equation}
+and tests whether it predicts the slow trend's next 21 days (Newey--West $t$-statistics, 21 lags), and whether cutting
+positions in proportion to it helps after costs, against a placebo making the same cuts on random days.
+
+\section{Assumptions}
+\begin{enumerate}
+  \item Positions are set at the previous close and traded at the next close; no intraday execution.
+  \item Costs are fixed per asset class; there is no market impact and no slippage on rolls.
+  \item The 12 markets stand in for a broader systematic book.
+  \item Blend costs are charged speed by speed, so trades that offset across speeds are not netted.
+\end{enumerate}
+
+\section{Results}
+\subsection{By speed}
+\begin{table}[H]\centering\small
+\begin{tabular}{lcccccc}\toprule
+Speed & Avg holding & Gross & Costs & Net & Sharpe & Worst drawdown \\\midrule
+Very fast (2/8)   & 5 days  & $-1.1\%$ & 4.4\% & $-5.5\%$ & $-0.52$ & $-70\%$ \\
+Fast (4/16)       & 9 days  & 0.3\%    & 2.3\% & $-2.0\%$ & $-0.19$ & $-43\%$ \\
+Medium (8/32)     & 18 days & 1.8\%    & 1.3\% & 0.5\%    & 0.05    & $-30\%$ \\
+Slow (16/64)      & 34 days & 4.2\%    & 0.8\% & 3.4\%    & 0.33    & $-25\%$ \\
+Very slow (32/128)& 56 days & 5.3\%    & 0.6\% & 4.7\%    & 0.46    & $-19\%$ \\\bottomrule
+\end{tabular}
+\caption{Annual returns, October 2008 -- December 2026. Every speed runs at about 10\% volatility.}
+\end{table}
+
+\subsection{By regime}
+\begin{table}[H]\centering\small
+\begin{tabular}{lccccc}\toprule
+Speed & 2008 crisis & 2009 reversal & 2022 & 2024--25 drawdown & Recovery \\\midrule
+Very fast & 2.2  & $-7.9$ & 5.2  & $-1.3$  & $-19.9$ \\
+Fast      & 3.4  & $-1.7$ & 12.9 & $-4.6$  & $-12.8$ \\
+Medium    & 4.3  & 0.6    & 13.1 & $-8.6$  & $-2.3$ \\
+Slow      & 4.3  & 1.0    & 14.2 & $-10.8$ & 5.7 \\
+Very slow & 3.4  & $-4.4$ & 18.7 & $-10.0$ & 12.3 \\\bottomrule
+\end{tabular}
+\caption{Total return (\%) by period, net of costs. Periods fixed in advance.}
+\end{table}
+
+\subsection{By asset class}
+\begin{table}[H]\centering\small
+\begin{tabular}{lccccc}\toprule
+2024--25 drawdown & Equities & Bonds & Commodities & Currencies \\\midrule
+Very fast & $-0.1$ & 2.7    & $-1.1$ & $-2.1$ \\
+Medium    & $-2.8$ & $-3.2$ & $-1.8$ & $-0.6$ \\
+Very slow & $-1.8$ & $-6.7$ & 4.4    & $-5.8$ \\\bottomrule
+\end{tabular}
+\caption{Contribution by asset class (\% points). Each class carries equal risk.}
+\end{table}
+
+\subsection{Blending}
+\begin{table}[H]\centering\small
+\begin{tabular}{lcccc}\toprule
+Blend & Annual return & Sharpe & Worst drawdown & 2024--25 drawdown \\\midrule
+Equal weight            & $-0.6\%$ & $-0.06$ & $-32\%$ & $-7.0\%$ \\
+Past 3-year Sharpe      & 1.8\%    & 0.17    & $-25\%$ & $-10.5\%$ \\
+Last year's winners     & $-1.4\%$ & $-0.13$ & $-41\%$ & $-10.2\%$ \\
+Very slow alone (hindsight) & 4.7\% & 0.46   & $-18\%$ & $-9.3\%$ \\\bottomrule
+\end{tabular}
+\caption{Walk-forward blends, November 2011 -- December 2026, each scaled to 10\% a year.}
+\end{table}
+
+\subsection{Early-warning test}
+\begin{table}[H]\centering\small
+\begin{tabular}{lccc}\toprule
+Fast vs slow signals & Share of days & Slow trend, next 21 days & $t$ \\\midrule
+Agree               & 59\% & 0.057 & 2.37 \\
+Mild disagreement   & 27\% & 0.054 & 1.96 \\
+Strong disagreement & 14\% & 0.079 & 2.04 \\
+Strong minus agree  &      & 0.011 & 0.24 \\\bottomrule
+\end{tabular}
+\caption{Risk-adjusted return of following the slowest trend after each level of disagreement.}
+\end{table}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lcccc}\toprule
+Rule & Annual return & Sharpe & 2024--25 drawdown & Recovery \\\midrule
+No cut                       & 4.7\% & 0.46 & $-9.4\%$ & 12.3\% \\
+Cut up to 50\% on conflict   & 3.8\% & 0.37 & $-9.1\%$ & 9.0\% \\
+Cut up to 100\% on conflict  & 2.6\% & 0.25 & $-8.8\%$ & 5.1\% \\
+Placebo (same cuts, random days) & 4.0\% & 0.39 & $-11.3\%$ & 8.2\% \\\bottomrule
+\end{tabular}
+\caption{Slowest speed with positions cut on disagreement, after costs and re-targeted to 10\%.}
+\end{table}
+
+\section{Discussion}
+The 2024--25 drawdown was a slow-trend event: positions held for months were caught by reversals in bonds and
+currencies, while commodity trends still paid. The same speeds then led the recovery, and over 18 years the slow speeds
+are the only ones that earn more than they pay in costs, consistent with long-horizon evidence on time-series momentum
+(Moskowitz, Ooi and Pedersen, 2012; Hurst, Ooi and Pedersen, 2017). The new result is the failed warning: when fast
+signals turn against a slow trend, it is usually a pullback inside a continuing trend, so cutting on it sells at the wrong
+time. Slow-trend drawdowns are therefore better met by sizing and patience than by short-term overrides, which is the
+rule the morning check applies.
+
+\section{Limitations and further work}
+The sample is 12 markets with fixed costs and daily data; free continuous futures prices splice contracts, and only the
+bond rolls are corrected. Further work: a wider market set, intraday execution costs, and other warning signals such as
+trend crowding or extension across many markets at once.
+
+\begin{thebibliography}{9}
+\bibitem{hurst} Hurst, B., Ooi, Y.\,H. and Pedersen, L.\,H. (2017). A century of evidence on trend-following investing.
+\emph{Journal of Portfolio Management}, 44(1), 15--29.
+\bibitem{levine} Levine, A. and Pedersen, L.\,H. (2016). Which trend is your friend? \emph{Financial Analysts Journal}, 72(4), 51--66.
+\bibitem{mop} Moskowitz, T.\,J., Ooi, Y.\,H. and Pedersen, L.\,H. (2012). Time series momentum. \emph{Journal of Financial
+Economics}, 104(2), 228--250.
+\bibitem{nw} Newey, W.\,K. and West, K.\,D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation
+consistent covariance matrix. \emph{Econometrica}, 55(3), 703--708.
+\end{thebibliography}
+
+\end{document}

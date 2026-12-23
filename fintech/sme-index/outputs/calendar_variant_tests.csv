@@ -1,0 +1,4 @@
+,in_sample_r2,t_weekdays,t_days,oos_r2,dm_t,dm_p,n_oos
+weekdays,0.32,11.57,-7.74,0.3,2.46,0.0137,47.0
+weekdays_easter,0.152,4.24,-3.49,0.138,1.32,0.1861,47.0
+weekdays_holidays,0.09,3.57,-2.36,0.049,0.74,0.4572,47.0

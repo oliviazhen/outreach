@@ -1,0 +1,16 @@
+layer,model,term,coef,t_nw,r2,n
+long,har,const,0.0222,3.8906,0.3424,4976
+long,har,rv_d,0.0569,3.1760,0.3424,4976
+long,har,rv_w,0.1305,1.3861,0.3424,4976
+long,har,rv_m,0.3796,3.3801,0.3424,4976
+long,har_iv,const,-0.0029,-0.3626,0.4555,4976
+long,har_iv,rv_d,0.0019,0.0881,0.4555,4976
+long,har_iv,rv_w,0.0544,0.7405,0.4555,4976
+long,har_iv,rv_m,-0.1388,-1.4234,0.4555,4976
+long,har_iv,iv2,0.9662,3.9052,0.4555,4976
+long,har_iv_down,const,-0.0019,-0.2413,0.4587,4976
+long,har_iv_down,rv_d,-0.0033,-0.1418,0.4587,4976
+long,har_iv_down,rv_w,0.0425,0.5787,0.4587,4976
+long,har_iv_down,rv_m,-0.3367,-2.2171,0.4587,4976
+long,har_iv_down,down_m,0.4205,1.8172,0.4587,4976
+long,har_iv_down,iv2,0.9479,3.9453,0.4587,4976

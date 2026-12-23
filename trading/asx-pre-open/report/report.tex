@@ -1,0 +1,204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\sisetup{group-separator={,}}
+
+\title{Overnight US Information and the ASX~200:\\A Walk-Forward Pre-Open Sheet for Options Desks}
+\author{Olivia Zhen\\\small Bachelor of Advanced Computing and Commerce, University of Sydney}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+I test whether overnight moves in the S\&P~500, the US VIX and AUD/USD, all observed before the 10~am Sydney
+open, help an ASX~200 options desk anticipate the day ahead. Two models are estimated walk-forward on
+2,743--2,765 trading days from 2016 to 2026: a linear model of the day's return and a log-variance model of the
+day's realised variance. The return model calls the direction of the day correctly 66.7\% of the time
+(against 54.6\% for always predicting a rise) and 83.9\% of the time on the 12.9\% of mornings with a predicted
+move above 0.5\%. Adding overnight information to ASX history and the ASX~200 VIX lowers variance-forecast
+loss (QLIKE) by 8.0\% (Diebold--Mariano $t=-5.85$). Mornings flagged ``alert'' (the top 3\% of overnight
+volatility adjustments) make up 4.2\% of days but 34.1\% of the losses of a delta-hedged short at-the-money
+option position, compared with 24.0\% for a simple rule based on the overnight VIX change.
+\end{abstract}
+
+\section{Motivation}
+An options market maker quotes volatility from the open. On the ASX, the most important news of the night
+usually arrives through the US session, which closes at about 7--8~am Sydney time, two to three hours before
+the ASX opens. The ASX~200 VIX, however, is set at the previous afternoon's close and cannot reflect that
+session. The question this project asks is practical: \emph{before the open, which way is the ASX likely to
+move, how far relative to what the VIX priced, and is tonight unusual enough to warrant caution?}
+
+The aim is a tool rather than a trading strategy: a one-page pre-open sheet, with every number tested only on
+information that would have been available at the time.
+
+\section{Data}
+Daily closing prices from Investing.com, January 2013 to 18 December 2026: the S\&P/ASX~200 index, the
+S\&P/ASX~200 VIX, the S\&P~500, the CBOE VIX and AUD/USD. Three cleaning decisions matter:
+\begin{itemize}
+  \item \textbf{The ASX~200 ``open'' is not used.} It equals the previous close on 94\% of days, because
+  constituents open in alphabetical groups over the first ten minutes. All ASX returns are therefore close to close.
+  \item \textbf{One ASX VIX value is replaced.} On 12 March 2020 the index reads 23.0, down 36\% on a day the ASX
+  fell 7.4\%, before returning to 42.3. It is replaced by the average of the adjacent days (39.1). The likely
+  cause, not confirmed against an official source, is option quotes disappearing during the pandemic sell-off.
+  \item \textbf{Non-trading rows are dropped.} The VIX file contains 80 rows on days the ASX was closed (mostly
+  Sundays in 2013--15, consistent with UTC time-stamping); the latest, unfinished session is excluded.
+\end{itemize}
+
+\section{Method}
+\subsection{Timing}
+Let $t$ index ASX trading days. For each overnight series $P$ the overnight move is
+\begin{equation}
+  m_t = \log P_{\tau(t)} - \log P_{\tau(t-1)}, \qquad \tau(t) = \max\{\,s : s < t\,\},
+\end{equation}
+where $s$ runs over the series' own dates. Every close dated before day $t$ is known at the ASX open on day $t$;
+after an ASX holiday the move accumulates all missed US sessions. A unit test checks that no close dated on or
+after $t$ is ever used.
+
+\subsection{Direction model}
+With $r_t$ the ASX close-to-close log return in per cent,
+\begin{equation}
+  r_t = \alpha + \beta_1\, m^{\text{SP}}_t + \beta_2\, m^{\text{VIX}}_t + \beta_3\, m^{\text{AUD}}_t + \varepsilon_t,
+\end{equation}
+estimated by ordinary least squares. A ``strong call'' is $|\hat r_t| > 0.5\%$.
+
+\subsection{Size model}
+Let $\sigma^2_t = 252\,(100\, r_t)^2$ be the day's annualised variance. Following the log-HAR form of
+Corsi \cite{corsi}, the base model is
+\begin{equation}
+  \log \sigma^2_t = \gamma_0 + \gamma_d \log RV^{(d)}_{t-1} + \gamma_w \log RV^{(w)}_{t-1}
+                  + \gamma_m \log RV^{(m)}_{t-1} + \gamma_v \log \text{VIX}^2_{t-1} + u_t,
+\end{equation}
+where $RV^{(d,w,m)}$ are realised variances over the last 1, 5 and 22 days. The overnight model adds
+$|m^{\text{SP}}_t|$, $m^{\text{VIX}}_t$ and $|m^{\text{AUD}}_t|$: sizes for the S\&P and AUD, a signed change for the VIX.
+Forecasts are returned to levels with Duan's smearing estimator \cite{duan},
+$\hat\sigma^2_t = \exp(\hat y_t)\cdot \tfrac1n\sum_i e^{\hat u_i}$, since the normal-error correction
+$\exp(s^2/2)$ overstated daily variance by about a factor of two.
+
+The \emph{vol adjustment} is $\hat\sigma^{\text{over}}_t - \hat\sigma^{\text{base}}_t$ in vol points. A morning is
+flagged \emph{caution} or \emph{alert} if its adjustment exceeds the 90th or 97th percentile of the adjustments
+on the training days.
+
+\subsection{Walk-forward estimation}
+Both models are refitted every 21 trading days on all earlier days (an expanding window from January 2013),
+after an initial three-year window. Forecasts for day $t$ use only rows dated before $t$, including the flag
+thresholds.
+
+\subsection{Evaluation}
+Direction is scored by the hit rate and by out-of-sample $R^2$ against the expanding historical mean
+\cite{campbell}. Variance forecasts are scored by QLIKE \cite{patton}, with Diebold--Mariano tests
+\cite{dm} using a Newey--West variance. The economic test is the daily P\&L, in vol points, of a short
+at-the-money option delta-hedged at the close:
+\begin{equation}
+  \text{P\&L}_t = \frac{\text{VIX}^2_{t-1}/252 - (100\,r_t)^2}{2\,\text{VIX}_{t-1}},
+\end{equation}
+the daily form of a variance-swap payoff \cite{carrwu}: the variance priced minus the variance realised.
+
+\section{Assumptions}
+\begin{enumerate}
+  \item The relationships are linear (in returns, or in log variance) and stable enough to estimate on an
+  expanding window; month-to-month coefficients support this, though the S\&P/VIX split shifts because the
+  two inputs are highly correlated.
+  \item The option seller trades at the VIX level, hedges once a day at the close, and pays no transaction costs.
+  \item The ASX~200 VIX at the previous close is the market's price for the next day's variance.
+  \item Investing.com closes are accurate apart from the one corrected value.
+\end{enumerate}
+
+\section{Results}
+\subsection{Direction}
+\begin{table}[h]\centering\small
+\begin{tabular}{lcccc}\toprule
+Model & Hit rate & Hit rate, strong calls & Strong calls & Out-of-sample $R^2$ \\\midrule
+Overnight (S\&P, VIX, AUD) & 66.7\% & 83.9\% & 12.9\% & 9.4\% \\
+S\&P only                  & 66.6\% & 83.1\% & 10.9\% & 6.8\% \\
+Always up                  & 54.6\% & --     & --     & --    \\\bottomrule
+\end{tabular}
+\caption{Direction of the ASX~200 day, walk-forward, Jan 2016 -- Dec 2026 (2,765 days).}
+\end{table}
+
+\noindent Both hit rates are far above chance: 1,843 of 2,762 days against a 54.6\% base rate ($z=12.8$), and
+298 of 355 strong calls against 50\% ($z=12.8$). The strong-call hit rate is between 67\% (2020) and 95\% (2022)
+in every year (Figure~\ref{fig:year}). The latest coefficients are $\hat\beta = (0.142,\,-0.028,\,0.051)$: the
+VIX and AUD barely change the direction call, but raise $R^2$ from 6.8\% to 9.4\%.
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=12cm, height=5cm, ymin=0, ymax=1, bar width=14pt,
+  symbolic x coords={2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026}, xtick=data,
+  yticklabel={\pgfmathparse{\tick*100}\pgfmathprintnumber{\pgfmathresult}\%},
+  ylabel={Strong calls right}, ymajorgrids, major grid style={gray!25}, axis line style={gray!60},
+  tick label style={font=\small}, label style={font=\small}]
+\addplot[fill=teal!70!black, draw=none] coordinates {(2016,0.738) (2017,0.900) (2018,0.800) (2019,0.914)
+  (2020,0.674) (2021,0.867) (2022,0.952) (2023,0.929) (2024,0.920) (2025,0.886) (2026,0.878)};
+\draw[dashed] (axis cs:2016,0.546) -- (axis cs:2026,0.546);
+\end{axis}
+\end{tikzpicture}
+\caption{Share of strong direction calls that were right, by year. Dashed: always predicting a rise (54.6\%).}
+\label{fig:year}
+\end{figure}
+
+\subsection{Size}
+Over the 2,743 test days, QLIKE is 1.332 for the ASX VIX alone, 1.311 for the base model and 1.205 with
+overnight information, an 8.0\% reduction on the base ($t=-5.85$). Forecasts are close to calibrated on
+average (expected 0.93$\times$ the VIX-implied move, actual 0.87$\times$).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lccc}\toprule
+Flag & Share of days & Expected move & Actual move \\\midrule
+Normal  & 87.5\% & 0.80$\times$ & 0.80$\times$ \\
+Caution & 8.3\%  & 1.18$\times$ & 1.16$\times$ \\
+Alert   & 4.2\%  & 3.00$\times$ & 1.93$\times$ \\\bottomrule
+\end{tabular}
+\caption{Moves as a multiple of the ASX VIX's one-day move (scaled so 1.00 = as priced).}
+\end{table}
+
+\noindent Flagged mornings are much rougher, but the model overstates alert-day size (3.00$\times$ expected
+against 1.93$\times$): the flag is reliable, the predicted size on alert days is an upper estimate.
+
+\subsection{Option seller}
+\begin{table}[h]\centering\small
+\begin{tabular}{lcccc}\toprule
+Warning rule & Share of days & Share of losses & Losses vs random & Average move \\\midrule
+Alert (top 3\%)            & 4.2\%  & 34.1\% & 8.1$\times$ & 1.93$\times$ \\
+Caution or alert (top 10\%) & 12.5\% & 51.4\% & 4.1$\times$ & 1.42$\times$ \\
+US VIX up $>14\%$ overnight & 4.9\%  & 24.0\% & 4.9$\times$ & 1.64$\times$ \\\bottomrule
+\end{tabular}
+\caption{Share of a delta-hedged short ATM option position's losses falling on flagged mornings.}
+\end{table}
+
+\noindent Selling at the ASX VIX roughly broke even over the period (+7 vol points in total), so the losses the
+flags anticipate are economically important. Alerts captured a large share of losses in 2018 (67\%), 2020 (59\%),
+2022 (41\%) and 2025 (37\%), and fired on almost no losing days in the calm years 2017 and 2023.
+
+\section{Limitations and further work}
+The data are daily, so the sheet is a pre-open risk input rather than an intraday strategy, and the ASX index
+offers no usable opening gap. The option P\&L ignores transaction costs and vega exposure. Caution-or-alert fired
+on 12.5\% of test days rather than 10\%, because recent years have had larger overnight moves than the training
+years. Natural extensions are the ASX SPI~200 futures, which trade overnight and would allow the opening gap to be
+modelled directly, and intraday data to separate the open from the rest of the session.
+
+\begin{thebibliography}{9}
+\bibitem[Campbell and Thompson(2008)]{campbell} Campbell, J.\,Y. and Thompson, S.\,B. (2008). Predicting excess
+stock returns out of sample: can anything beat the historical average? \emph{Review of Financial Studies}, 21(4), 1509--1531.
+\bibitem[Carr and Wu(2009)]{carrwu} Carr, P. and Wu, L. (2009). Variance risk premiums. \emph{Review of Financial
+Studies}, 22(3), 1311--1341.
+\bibitem[Corsi(2009)]{corsi} Corsi, F. (2009). A simple approximate long-memory model of realized volatility.
+\emph{Journal of Financial Econometrics}, 7(2), 174--196.
+\bibitem[Diebold and Mariano(1995)]{dm} Diebold, F.\,X. and Mariano, R.\,S. (1995). Comparing predictive accuracy.
+\emph{Journal of Business \& Economic Statistics}, 13(3), 253--263.
+\bibitem[Duan(1983)]{duan} Duan, N. (1983). Smearing estimate: a nonparametric retransformation method.
+\emph{Journal of the American Statistical Association}, 78(383), 605--610.
+\bibitem[Patton(2011)]{patton} Patton, A.\,J. (2011). Volatility forecast comparison using imperfect volatility
+proxies. \emph{Journal of Econometrics}, 160(1), 246--256.
+\end{thebibliography}
+
+\end{document}

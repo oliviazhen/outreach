@@ -4,18 +4,18 @@ Hi, I'm Olivia. I study computational data science and finance at the University
 
 ## Trading
 
-- **[ASX 200 pre-open sheet](https://github.com/oliviazhen/expo):** uses the overnight US session to forecast the direction and size of the ASX's move that day.
-- **[Kospi volatility](https://github.com/oliviazhen/kospivol):** tests whether Kospi 200 options price volatility correctly, and forecasts what comes next.
-- **[Hang Seng volatility](https://github.com/oliviazhen/HangSeng_Eclipse):** tests whether the premium earned by selling Hang Seng options can be forecast.
-- **[NZ electricity prices](https://github.com/oliviazhen/nzgap):** measures when New Zealand's two reference power prices split apart, and tests warning signs of market stress.
+- **[ASX 200 pre-open sheet](trading/asx-pre-open):** uses the overnight US session to forecast the direction and size of the ASX's move that day.
+- **[Kospi volatility](trading/kospi-volatility):** tests whether Kospi 200 options price volatility correctly, and forecasts what comes next.
+- **[Hang Seng volatility](trading/hang-seng-volatility):** tests whether the premium earned by selling Hang Seng options can be forecast.
+- **[NZ electricity prices](trading/nz-electricity):** measures when New Zealand's two reference power prices split apart, and tests warning signs of market stress.
 
 ## Fintech
 
-- **[Battery rebate forecast](https://github.com/oliviazhen/plenti):** forecasts how the April 2027 rebate cut will affect home battery installs and green lending.
-- **[SME index](https://github.com/oliviazhen/smeindex):** separates real change in a small-business index from calendar effects and sampling error.
+- **[Battery rebate forecast](fintech/battery-rebate):** forecasts how the April 2027 rebate cut will affect home battery installs and green lending.
+- **[SME index](fintech/sme-index):** separates real change in a small-business index from calendar effects and sampling error.
 
 ## Investment management
 
-- **[Trend speed](https://github.com/oliviazhen/epoch):** compares five trend-following speeds across 12 markets to see which drove the 2024–25 drawdown and recovery.
+- **[Trend speed](investment-management/trend-speed):** compares five trend-following speeds across 12 markets to see which drove the 2024–25 drawdown and recovery.
 
 *Independent student work, not affiliated with any company. Not investment advice.*

@@ -1,0 +1,223 @@
+{
+  "1_data": {
+    "months": 66,
+    "start": "2021-06-30",
+    "end": "2026-11-30",
+    "series": 16,
+    "revision_mean_abs": 0.169,
+    "revision_max_abs": 0.62
+  },
+  "2_calendar": {
+    "variant_tests": {
+      "weekdays": {
+        "in_sample_r2": 0.32,
+        "t_weekdays": 11.57,
+        "t_days": -7.74,
+        "oos_r2": 0.3,
+        "dm_t": 2.46,
+        "dm_p": 0.0137,
+        "n_oos": 47
+      },
+      "weekdays_easter": {
+        "in_sample_r2": 0.152,
+        "t_weekdays": 4.24,
+        "t_days": -3.49,
+        "oos_r2": 0.138,
+        "dm_t": 1.32,
+        "dm_p": 0.1861,
+        "n_oos": 47
+      },
+      "weekdays_holidays": {
+        "in_sample_r2": 0.09,
+        "t_weekdays": 3.57,
+        "t_days": -2.36,
+        "oos_r2": 0.049,
+        "dm_t": 0.74,
+        "dm_p": 0.4572,
+        "n_oos": 47
+      }
+    },
+    "chosen": "weekdays",
+    "post_covid": {
+      "r2": 0.491,
+      "t_weekdays": 9.23
+    },
+    "national": {
+      "series": "national",
+      "r2": 0.32,
+      "b_weekdays": 0.812,
+      "t_weekdays": 11.57,
+      "b_days": -0.798,
+      "t_days": -7.74,
+      "sd_raw_change": 1.81,
+      "sd_adj_change": 0.91
+    }
+  },
+  "3_sampling": {
+    "national_se_level": 0.408,
+    "national_se_change": 0.333,
+    "national_se_month": 0.707,
+    "se_level_range": [
+      0.312,
+      0.714
+    ],
+    "observed_sd_change": 1.81,
+    "min_n_for_1pt_gap": 3842,
+    "min_n_for_2pt_gap": 960
+  },
+  "4_trend": {
+    "params_adjusted": {
+      "sigma2_level": 0.042,
+      "sigma2_noise": 4.635
+    },
+    "signal_to_noise": 0.009,
+    "segments_level_variance_floored": [
+      "established",
+      "corporate",
+      "nsw",
+      "vic",
+      "qld",
+      "wa",
+      "sa",
+      "construction",
+      "retail",
+      "accommodation_food",
+      "rental_real_estate",
+      "professional"
+    ],
+    "lr_test_noise_equals_sampling": {
+      "lr": 45.11,
+      "df": 1
+    },
+    "ljung_box_p_adjusted_model": {
+      "lag3": 0.134,
+      "lag6": 0.392
+    },
+    "ljung_box_p_raw_model": {
+      "lag3": 0.0,
+      "lag6": 0.0
+    },
+    "noise_decomposition": {
+      "var_change_published": 3.28,
+      "var_change_calendar_adjusted": 0.836,
+      "var_change_sampling_assumed": 0.111,
+      "share_calendar": 0.745,
+      "share_sampling": 0.034,
+      "share_other": 0.221
+    },
+    "latest_national": {
+      "input": 48.51,
+      "trend": 49.66,
+      "trend_se": 0.65,
+      "trend_lo95": 48.39,
+      "trend_hi95": 50.93,
+      "z_vs_50": -0.52,
+      "trend_change": -0.01,
+      "z_change": -0.03,
+      "realtime_trend": 49.66,
+      "realtime_se": 0.65
+    },
+    "months_with_significant_move": 0,
+    "months_trend_sig_below_50": 0,
+    "months_trend_sig_above_50": 0
+  },
+  "5_abs": {
+    "hsi_discretionary|full|published": {
+      "corr_lag0": 0.501,
+      "best_lag": 3,
+      "corr_best": 0.585
+    },
+    "hsi_discretionary|full|calendar_adjusted": {
+      "corr_lag0": 0.639,
+      "best_lag": 2,
+      "corr_best": 0.718
+    },
+    "hsi_discretionary|full|trend": {
+      "corr_lag0": 0.533,
+      "best_lag": 5,
+      "corr_best": 0.767
+    },
+    "hsi_discretionary|full|calendar_adjusted_6m": {
+      "corr_lag0": 0.789,
+      "best_lag": -1,
+      "corr_best": 0.824
+    },
+    "hsi_discretionary|post_covid|published": {
+      "corr_lag0": 0.339,
+      "best_lag": -1,
+      "corr_best": 0.454
+    },
+    "hsi_discretionary|post_covid|calendar_adjusted": {
+      "corr_lag0": 0.516,
+      "best_lag": -1,
+      "corr_best": 0.552
+    },
+    "hsi_discretionary|post_covid|trend": {
+      "corr_lag0": 0.606,
+      "best_lag": -3,
+      "corr_best": 0.673
+    },
+    "hsi_discretionary|post_covid|calendar_adjusted_6m": {
+      "corr_lag0": 0.548,
+      "best_lag": -3,
+      "corr_best": 0.651
+    },
+    "hours_worked|full|published": {
+      "corr_lag0": 0.355,
+      "best_lag": 0,
+      "corr_best": 0.355
+    },
+    "hours_worked|full|calendar_adjusted": {
+      "corr_lag0": 0.363,
+      "best_lag": 1,
+      "corr_best": 0.381
+    },
+    "hours_worked|full|trend": {
+      "corr_lag0": 0.165,
+      "best_lag": 5,
+      "corr_best": 0.505
+    },
+    "hours_worked|full|calendar_adjusted_6m": {
+      "corr_lag0": 0.314,
+      "best_lag": 2,
+      "corr_best": 0.388
+    },
+    "hours_worked|post_covid|published": {
+      "corr_lag0": 0.035,
+      "best_lag": -1,
+      "corr_best": -0.209
+    },
+    "hours_worked|post_covid|calendar_adjusted": {
+      "corr_lag0": -0.075,
+      "best_lag": -1,
+      "corr_best": -0.271
+    },
+    "hours_worked|post_covid|trend": {
+      "corr_lag0": 0.051,
+      "best_lag": 6,
+      "corr_best": -0.383
+    },
+    "hours_worked|post_covid|calendar_adjusted_6m": {
+      "corr_lag0": -0.055,
+      "best_lag": 4,
+      "corr_best": -0.242
+    }
+  },
+  "6_charts": {
+    "charts": [
+      "fig1_national_signal.png",
+      "fig2_noise_decomposition.png",
+      "fig3_segments_latest.png",
+      "fig4_abs_correlation.png"
+    ]
+  },
+  "7_export": {
+    "files": [
+      "index_series.json",
+      "calendar_tests.json",
+      "noise_decomposition.json",
+      "abs_correlations.json"
+    ],
+    "index_rows": 1056
+  }
+}

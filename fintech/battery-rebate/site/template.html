@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>April battery rush forecast</title>
+<meta name="claude:search" content="An outside-in analysis of how the April 2027 cut to Australia's home battery rebate will move monthly battery installs and a green lender's renewable loan originations. Uses public Clean Energy Regulator postcode data to measure the rush and dip around the May 2026 cut, shows installs times average battery size equals total capacity for any month, and forecasts by state with quarterly originations cards and sensitivity sliders.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8eef6);--mute:light-dark(#506078,#9fb0c6);--sky:light-dark(#4fb3e8,#14476e);--skyink:light-dark(#0b1d33,#f2f7fc);--line:light-dark(#dbe3ec,#22344b);--panel:light-dark(#f2f6fa,#11243a);--org:#ff7a1a;--good:light-dark(#0f7a52,#4fd39a);--bad:light-dark(#c0392b,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.mute{color:var(--mute)}.small{font-size:13px}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:var(--sky);color:var(--skyink)}
+#top .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+#top h1{font-size:clamp(30px,4.6vw,46px);max-width:22ch}
+.count{text-align:right}.count b{display:block;font:700 clamp(40px,6vw,64px)/1 Outfit,sans-serif}
+.count span{font-size:15px}
+</style>
+<header id="top" class="band"><div class="wrap">
+<div><h1>The last rebate cut tells us what April will look like</h1>
+</div>
+</div></header>
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:0 max(4vw,16px);overflow-x:auto}
+.tabs a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 14px;color:var(--mute);font-weight:600;text-decoration:none;border-bottom:3px solid transparent}
+.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--org)}
+.view[hidden]{display:none}
+.nextbtn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+</style>
+<nav class="tabs" aria-label="Sections"><a href="#market" data-v="market">The market</a><a href="#plenti" data-v="plenti">What it means for Plenti</a></nav>
+
+<style>
+#data{background:var(--panel)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--org);height:36px;margin:0}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:15px;align-items:baseline}
+.row output{font-weight:700;color:var(--org)}
+#data h2{font-size:clamp(28px,4vw,40px);max-width:24ch;margin-bottom:10px}
+#data .lead{max-width:70ch;font-size:17px;margin:0 0 18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px;margin:18px 0 8px}
+.facts b{display:block;font:700 clamp(30px,4vw,40px)/1 Outfit,sans-serif}
+.facts span{font-size:14px;color:var(--mute);display:block;margin-top:4px;max-width:30ch}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin:24px 0 0}
+.eq button{text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:44px}
+.eq button[aria-pressed=true]{border-color:var(--org);box-shadow:inset 0 0 0 1.5px var(--org)}
+.eq span{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.eq b{display:block;font:700 clamp(22px,3vw,30px)/1.15 Outfit,sans-serif}
+.eq small{font-size:13px;color:var(--mute)}
+.eq i{font:700 26px Outfit,sans-serif;font-style:normal;color:var(--org)}
+@media(max-width:600px){.eq{grid-template-columns:minmax(0,1fr)}.eq i{text-align:center;line-height:1}}
+.bar2{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:20px 0 6px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:22px;overflow:hidden}
+.seg button{min-height:40px;padding:0 14px;border:0;background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#hist{display:block;width:100%;height:340px}
+#hist text{font:12px Inter,sans-serif;fill:var(--mute)}
+.lg{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:4px}.lg i{display:inline-block;width:20px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.fc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(20px,4vw,44px);margin-top:30px}
+@media(max-width:860px){.fc{grid-template-columns:minmax(0,1fr)}}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.qcard{background:var(--bg);border-radius:12px;padding:14px 16px}
+.qcard h4{margin:0;font:600 14px Inter,sans-serif}.qcard .sm{font-size:13px;color:var(--mute)}
+.qcard b{display:block;font:700 30px/1.1 Outfit,sans-serif;margin:6px 0 2px}
+.qcard em{font-style:normal;font-weight:700}
+.up{color:var(--org)}.dn{color:var(--bad)}
+.how{font-size:14px;color:var(--mute);margin-top:16px;max-width:75ch}
+.how summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:44px;display:flex;align-items:center}
+</style>
+<section id="data" class="band view" data-v="market"><div class="wrap">
+<div class="chips" id="regions" style="margin-bottom:6px" role="group" aria-label="Region"></div>
+<div class="facts" id="facts"></div>
+<div class="eq" id="eq" role="group" aria-label="Choose what the chart shows">
+<button type="button" data-m="inst"><span>Installs</span><b id="eqI"></b><small id="eqIr"></small></button>
+<i aria-hidden="true">×</i>
+<button type="button" data-m="size"><span>Average battery size</span><b id="eqS"></b><small id="eqSr"></small></button>
+<i aria-hidden="true">=</i>
+<button type="button" data-m="cap"><span>Total capacity installed</span><b id="eqC"></b><small id="eqCr"></small></button>
+</div>
+<p class="small mute" id="eqTxt" style="margin:8px 0 4px"></p>
+<svg id="hist" tabindex="0" role="img" aria-label="Monthly battery installs with forecast to June 2027"></svg>
+<div class="lg" id="lg"><span><i style="background:var(--ink)"></i>Recorded</span><span><i style="background:var(--org)"></i>Forecast</span><span><i style="background:var(--org);opacity:.25;height:10px"></i>Range</span><span><i style="background:var(--mute)"></i>Still being filed</span></div>
+<p style="margin:28px 0 0"><a class="nextbtn" href="#plenti">Next: what it means for Plenti →</a></p>
+
+
+</div></section>
+<style>
+#pl{background:var(--panel)}
+#pl h2{font-size:clamp(28px,4vw,40px);max-width:26ch;margin-bottom:10px}
+#pl .lead{max-width:68ch;font-size:17px;margin:0 0 6px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(20px,4vw,48px);margin-top:24px}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.qb{margin-bottom:18px}
+.qb .lab{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px;margin-bottom:6px}
+.qb .lab b{font:700 22px Outfit,sans-serif}
+.track{position:relative;height:34px;background:var(--bg);border-radius:8px}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--org);border-radius:8px;transition:width .3s}
+.wh{position:absolute;top:50%;height:2px;background:var(--ink);opacity:.75}
+.wh::before,.wh::after{content:"";position:absolute;top:-6px;width:2px;height:14px;background:var(--ink)}.wh::before{left:0}.wh::after{right:0}
+.base{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed var(--ink)}
+.tr{width:100%;border-collapse:collapse;margin-top:8px;background:var(--bg);border-radius:12px;overflow:hidden}
+.tr th,.tr td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);font-size:15px;white-space:nowrap}
+.tr th:first-child,.tr td:first-child{text-align:left;color:var(--mute);font-weight:500;white-space:normal}
+.tr thead th{font:600 15px Inter,sans-serif;color:var(--ink)}
+.tr .op td:first-child{color:var(--org);font-weight:700}
+.tr .tot td{font:700 18px Outfit,sans-serif}.tr .tot td:first-child{font:600 15px Inter,sans-serif;color:var(--ink)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.tr th,.tr td{padding:8px 6px;font-size:13px}.tr .tot td{font-size:15px}}
+.reset{min-height:44px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;margin-top:14px}
+</style>
+<section id="pl" class="band view" data-v="plenti" hidden><div class="wrap">
+<h2>What it means for Plenti's renewable lending</h2>
+<p class="small mute" style="margin:0">Australia-wide, by financial quarter</p>
+<div class="pgrid">
+<div>
+<div id="qbars"></div>
+<p class="small mute" style="margin:-4px 0 24px">Dashed line: no change · Whisker: range</p>
+<h3 style="font:600 22px Outfit,sans-serif;margin:0 0 4px">From batteries to dollars</h3>
+<div class="scroll"><table class="tr" id="qtable"></table></div>
+</div>
+<div>
+<div class="row"><label for="react">Buyer reaction vs 2026</label><output id="reactO"></output></div>
+<input id="react" type="range" min="40" max="160" step="5" value="100" style="margin-bottom:18px">
+<div class="row"><label for="perInst">Lending per battery installed</label><output id="perInstO"></output></div>
+<input id="perInst" type="range" min="400" max="1400" step="10" value="870">
+<p class="small mute" style="margin:2px 0 0">$870 = $204m ÷ 234,168 batteries, Apr–Sep 2026</p>
+<button class="reset" id="reset" type="button">Reset</button>
+</div>
+</div>
+<details class="how"><summary>How the forecast is built</summary>
+<p>Normal demand before the cut is the average of October, November 2025 and February 2026. December and January are left out for the earlier step-down and holidays, and March and April for the rush. The new normal is the July–August 2026 average. September is left out as partly filed, and October is only about half filed. The rush is the extra installs in March and April 2026 above normal. The dip is the shortfall in May and June below the new normal.</p>
+<p>For 2027 each effect is scaled by the dollars at stake for a battery of the region's current average size, using the published rebate rules. The December rush uses the response to the 1 January 2026 step-down. The February–March rush and the April–May dip use the 1 May 2026 response, scaled by the March and April 2027 cuts. The new level uses the full cut from December to April. The same steps run twice: once on installs and once on total capacity (installs × average size), since capacity tracks loan dollars more closely. Capacity is turned into dollars at Plenti's ratio of about $870 per battery spread over today's 25.5 kWh average, so both methods agree at today's size. The range applies the strongest and weakest responses among NSW, VIC, QLD and SA, relative to the national figure. Seasonality is not modelled, since the program has run less than 18 months. WA's response was much smaller, which is consistent with its own state rebate cushioning the change.</p>
+</details>
+<p style="margin:28px 0 0"><a class="nextbtn" href="#market">← Back to the market</a></p>
+</div></section>
+
+<script>
+{
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const REG=[['AUS','Australia'],['NSW','NSW'],['VIC','VIC'],['QLD','QLD'],['SA','SA'],['WA','WA']];
+const st={r:'AUS',m:'cap',sel:9};
+const fmt=v=>Math.round(v).toLocaleString('en-AU');
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const sum=a=>a.reduce((s,x)=>s+x,0);
+const pctTxt=v=>(v>0?'+':v<0?'−':'')+Math.abs(v*100).toFixed(0)+'%';
+const mon=i=>{const mm=(6+i)%12,yy=2025+Math.floor((6+i)/12);return MS[mm]+' '+yy};
+const stc=(S,f,w,cap)=>{const k=Math.min(S,cap);return Math.floor(Math.min(k,14)*f+Math.max(0,Math.min(k,28)-14)*f*w+1e-9)};
+// installs in Australia Apr-Sep 2026 and capacity (kWh), for the lending ratio
+const AI=D.series.AUS.inst,AK=D.series.AUS.kwh;
+const calInst=sum(AI.slice(9,15)),calKwh=sum(AK.slice(9,15));
+// measure one monthly series (installs, or capacity in MWh)
+function meas(v){
+  const pre=avg([v[3],v[4],v[7]]),post=avg([v[12],v[13]]);
+  const rush=(v[8]-pre)+(v[9]-pre);
+  return{v,pre,post,rush,rushM:rush/pre,shareFirst:(v[8]-pre)/rush,dip1:(post-v[10])/post,dip2:(post-v[11])/post,level:post/pre-1,
+    dec:v[5]/avg([v[3],v[4]])-1,jan:v[6]/pre-1};
+}
+function region(r){
+  const i=D.series[r].inst,k=D.series[r].kwh,c=k.map(x=>x/1000);
+  return{I:meas(i),C:meas(c),inst:i,cap:c,
+    sizeFeb:k[7]/i[7],sizeNow:(k[12]+k[13]+k[14])/(i[12]+i[13]+i[14])};
+}
+// how big each 2027 step is, against its 2026 equivalent, in dollars for today's average battery
+function stakes(R){
+  const S=R.sizeNow;
+  const may26=(Math.floor(S*8.4)-stc(S,6.8,.6,50))*37;
+  const jan26=(Math.floor(R.sizeFeb*9.3)-Math.floor(R.sizeFeb*8.4))*37;
+  const s0=stc(S,6.8,.6,50),s1=stc(S,5.7,.6,50),s3=stc(S,5.0,.3,25);
+  return{may26,jan:(s0-s1)*37,rush:(s1-s3)*37,total:(s0-s3)*37,kDec:(s0-s1)*37/jan26,kRush:(s1-s3)*37/may26,kLvl:(s0-s3)*37/may26};
+}
+// Oct 2026 .. Jun 2027 (9 months) for one measured series
+function forecast(M,K,u){
+  const B=M.post,B2=B*(1+M.level*K.kLvl*u),E=M.rushM*K.kRush*u*B;
+  return{B,f:[B,B,B*(1+M.dec*K.kDec*u),B*(1+M.jan),B+E*M.shareFirst,B+E*(1-M.shareFirst),B2*(1-M.dip1*K.kRush*u),B2*(1-M.dip2*K.kRush*u),B2]};
+}
+const E4=['NSW','VIC','QLD','SA'].map(r=>region(r).I.rushM),A=region('AUS').I.rushM;
+const relLo=Math.min(...E4)/A,relHi=Math.max(...E4)/A;
+
+$('regions').innerHTML=REG.map(([k,t])=>'<button class="chip" type="button" data-r="'+k+'">'+t+'</button>').join('');
+$('regions').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.r=b.dataset.r;render()}});
+$('eq').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.m=b.dataset.m;render()}});
+$('hist').addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t){st.sel=+t.dataset.i;render()}});
+$('hist').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){st.sel=Math.max(0,Math.min(23,st.sel+(e.key==='ArrowLeft'?-1:1)));render();e.preventDefault()}});
+['react','perInst'].forEach(id=>$(id).addEventListener('input',render));
+const ro=new ResizeObserver(()=>render());ro.observe($('hist'));
+
+let cur={};
+function render(){
+  document.querySelectorAll('#regions button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===st.r));
+  document.querySelectorAll('#eq button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.m));
+  const R=region(st.r),K=stakes(R),u=+$('react').value/100,per=+$('perInst').value;
+  const sizeAUS=region('AUS').sizeNow,perKwh=per/sizeAUS;
+  $('reactO').textContent=Math.round(u*100)+'%';$('perInstO').textContent='$'+per;
+  const FI=forecast(R.I,K,u),FC=forecast(R.C,K,u);
+  const LI=forecast(R.I,K,u*relLo),HI=forecast(R.I,K,u*relHi),LC=forecast(R.C,K,u*relLo),HC=forecast(R.C,K,u*relHi);
+  // full 24-month series: recorded Jul 2025..Sep 2026 (0..14), forecast Oct 2026..Jun 2027 (15..23)
+  const inst=[...R.inst.slice(0,15),...FI.f],cap=[...R.cap.slice(0,15),...FC.f];
+  cur={R,FI,FC,LI,HI,LC,HC,inst,cap};
+  // facts
+  const cRush=R.cap[9]/R.C.pre,iRush=R.inst[9]/R.I.pre;
+  $('facts').innerHTML=[
+   ['+'+fmt(R.I.rush),'extra installs before the May 2026 cut'],
+   [cRush.toFixed(1)+'×','normal capacity in April 2026'],
+   [pctTxt(R.C.level),'capacity since the cut'],
+   [fmt(Math.max(FC.f[4],FC.f[5]))+' MWh','forecast peak, '+(FC.f[5]>=FC.f[4]?'March':'February')+' 2027']
+  ].map(([b,s])=>'<div><b>'+b+'</b><span>'+s+'</span></div>').join('');
+  // equation strip for the selected month
+  const i=st.sel,fc=i>=15,sz=cap[i]*1000/inst[i],szN=R.C.pre*1000/R.I.pre;
+  $('eqI').textContent=fmt(inst[i]);$('eqS').textContent=sz.toFixed(1)+' kWh';$('eqC').textContent=fmt(cap[i])+' MWh';
+  $('eqIr').textContent=(inst[i]/R.I.pre).toFixed(1)+'× normal';$('eqSr').textContent=(sz/szN).toFixed(1)+'× normal';$('eqCr').textContent=(cap[i]/R.C.pre).toFixed(1)+'× normal';
+  $('eqTxt').textContent=mon(i)+(fc?' (forecast)':i===14?' (still being filed)':'');
+  // Plenti view: always Australia-wide
+  const RA=region('AUS'),KA=stakes(RA);
+  const FIA=forecast(RA.I,KA,u),FCA=forecast(RA.C,KA,u),LCA=forecast(RA.C,KA,u*relLo),HCA=forecast(RA.C,KA,u*relHi);
+  const Q=[['Q3 FY27','Oct–Dec 2026',0],['Q4 FY27','Jan–Mar 2027',3],['Q1 FY28','Apr–Jun 2027',6]];
+  const q=(f,i)=>sum(f.slice(i,i+3)),dol=mwh=>mwh*1000*perKwh/1e6,m$=v=>'$'+v.toFixed(0)+'m';
+  const rows=Q.map(([n,lab,k])=>{const c=q(FCA.f,k),ci=q(FIA.f,k),lo=dol(Math.min(q(LCA.f,k),q(HCA.f,k))),hi=dol(Math.max(q(LCA.f,k),q(HCA.f,k)));
+    return{n,lab,c,ci,d:dol(c),lo,hi,base:dol(FCA.B*3),ch:c/(FCA.B*3)-1,cnt:ci*per/1e6}});
+  const top=Math.max(...rows.map(r=>Math.max(r.hi,r.d,r.base)))*1.08;
+  const W=v=>(v/top*100).toFixed(2)+'%';
+  const chTxt=v=>'<span class="'+(Math.abs(v)<0.005?'':v>0?'up':'dn')+'">'+pctTxt(Math.abs(v)<0.005?0:v)+'</span>';
+  $('qbars').innerHTML=rows.map(r=>'<div class="qb"><div class="lab"><span><b>'+r.n+'</b> · '+r.lab+'</span><span><b>'+m$(r.d)+'</b> '+chTxt(r.ch)+'</span></div><div class="track"><div class="fill" style="width:'+W(r.d)+'"></div><div class="wh" style="left:'+W(r.lo)+';width:calc('+W(r.hi)+' - '+W(r.lo)+')"></div><div class="base" style="left:'+W(r.base)+'" title="No change: '+m$(r.base)+'"></div></div></div>').join('');
+  const td=f=>rows.map(r=>'<td>'+f(r)+'</td>').join('');
+  $('qtable').innerHTML='<thead><tr><th></th>'+rows.map(r=>'<th>'+r.n+'</th>').join('')+'</tr></thead><tbody>'+
+    '<tr><td>Batteries installed</td>'+td(r=>fmt(r.ci))+'</tr>'+
+    '<tr class="op"><td>× Average size</td>'+td(r=>(r.c*1000/r.ci).toFixed(1)+' kWh')+'</tr>'+
+    '<tr><td>= Capacity installed</td>'+td(r=>fmt(r.c)+' MWh')+'</tr>'+
+    '<tr class="op"><td>× Lent per kWh</td>'+td(()=>'$'+perKwh.toFixed(0))+'</tr>'+
+    '<tr class="tot"><td>= Renewable originations</td>'+td(r=>m$(r.d))+'</tr>'+
+    '<tr><td>No change</td>'+td(r=>m$(r.base))+'</tr>'+
+    '<tr><td>Counting batteries only</td>'+td(r=>m$(r.cnt))+'</tr></tbody>';
+  draw();
+}
+function draw(){
+  const {R,inst,cap,LI,HI,LC,HC}=cur,m=st.m;
+  const svg=$('hist'),W=svg.clientWidth||700,Hh=svg.clientHeight||340,l=72,r=14,t=24,b=30,N=24;
+  const x=i=>l+(W-l-r)*i/(N-1);
+  const val=m==='inst'?inst:m==='cap'?cap:inst.map((v,i)=>cap[i]*1000/v);
+  const lo=m==='inst'?LI.f:m==='cap'?LC.f:LC.f.map((v,k)=>v*1000/LI.f[k]);
+  const hi=m==='inst'?HI.f:m==='cap'?HC.f:HC.f.map((v,k)=>v*1000/HI.f[k]);
+  const max=Math.max(...val,...lo,...hi)*1.12;
+  const y=v=>t+(Hh-t-b)*(1-v/max);
+  const tick=v=>m==='size'?v.toFixed(0)+' kWh':m==='cap'?(v>=1000?(v/1000).toFixed(1)+' GWh':v.toFixed(0)+' MWh'):(v>=1000?(v/1000).toFixed(0)+'k':v.toFixed(0));
+  let g='';
+  for(let k=0;k<=4;k++){const v=max*k/4;g+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="'+(l-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+tick(v)+'</text>'}
+  for(let i=0;i<N;i+=W<520?6:3){const mm=(6+i)%12,yy=2025+Math.floor((6+i)/12);g+='<text x="'+x(i)+'" y="'+(Hh-8)+'" text-anchor="middle">'+MS[mm]+(mm===0||i===0?' '+String(yy).slice(2):'')+'</text>'}
+  [[6,'1 Jan 2026'],[10,'1 May 2026'],[21,'1 Apr 2027']].forEach(([i,tx])=>{const xi=x(i-0.5);if(W<620&&i!==21)tx='';g+='<line x1="'+xi+'" x2="'+xi+'" y1="'+t+'" y2="'+(Hh-b)+'" stroke="var(--mute)" stroke-dasharray="3 4"/><text x="'+(i===21?xi-4:xi+4)+'" y="'+(t-8)+'" text-anchor="'+(i===21?'end':'start')+'">'+tx+'</text>'});
+  // selected month highlight
+  const xs=x(st.sel),cw=(W-l-r)/(N-1);
+  g+='<rect x="'+(xs-cw/2)+'" y="'+t+'" width="'+cw+'" height="'+(Hh-t-b)+'" fill="var(--org)" opacity=".1"/>';
+  // range + forecast
+  let a='M'+x(15)+' '+y(hi[0]);hi.forEach((v,k)=>a+='L'+x(15+k)+' '+y(v));for(let k=lo.length-1;k>=0;k--)a+='L'+x(15+k)+' '+y(lo[k]);
+  g+='<path d="'+a+'Z" fill="var(--org)" opacity=".18"/>';
+  g+='<path d="'+val.slice(14).map((v,k)=>(k?'L':'M')+x(14+k)+' '+y(v)).join('')+'" fill="none" stroke="var(--org)" stroke-width="3" stroke-dasharray="7 5"/>';
+  // recorded
+  g+='<path d="'+val.slice(0,15).map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join('')+'" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>';
+  // October 2026 partial filing
+  const oct=m==='inst'?R.inst[15]:m==='cap'?R.cap[15]:R.cap[15]*1000/R.inst[15];
+  g+='<path d="M'+x(14)+' '+y(val[14])+'L'+x(15)+' '+y(oct)+'" stroke="var(--mute)" stroke-width="3" stroke-dasharray="2 5" fill="none"/><circle cx="'+x(15)+'" cy="'+y(oct)+'" r="4" fill="var(--mute)"/>';
+  // selected point
+  g+='<circle cx="'+xs+'" cy="'+y(val[st.sel])+'" r="6" fill="var(--org)" stroke="var(--bg)" stroke-width="2"/>';
+  // tap targets
+  for(let i=0;i<N;i++)g+='<rect data-i="'+i+'" x="'+(x(i)-cw/2)+'" y="'+t+'" width="'+cw+'" height="'+(Hh-t-b)+'" fill="transparent" style="cursor:pointer"><title>'+mon(i)+'</title></rect>';
+  svg.innerHTML=g;
+  svg.setAttribute('aria-label',({inst:'Installs a month',size:'Average battery size',cap:'Total capacity installed a month'})[m]+', recorded and forecast to June 2027. Selected: '+mon(st.sel)+'. Use left and right arrow keys to move.');
+}
+const views=document.querySelectorAll('.view');
+function route(){const h=location.hash==='#plenti'?'plenti':'market';views.forEach(v=>v.hidden=v.dataset.v!==h);document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});render()}
+addEventListener('hashchange',()=>{route();const t=document.querySelector('.tabs');if(t&&scrollY>t.offsetTop)scrollTo(0,t.offsetTop)});
+$('reset').addEventListener('click',()=>{$('react').value=100;$('perInst').value=870;for(const id of['react','perInst'])$(id).dispatchEvent(new Event('input',{bubbles:true}))});
+route();
+}
+</script>
+
+
+
+
+
+
+<style>
+footer{background:var(--ink);color:var(--bg)}
+footer p{font-size:13px;max-width:90ch;margin:.3em 0}footer a{color:inherit}
+</style>
+<footer class="band"><div class="wrap">
+
+<p>Independent analysis, not affiliated with Plenti. Sources: <a href="https://cer.gov.au/markets/reports-and-data/small-scale-installation-postcode-data">CER small-scale installation postcode data (batteries, to 31 Oct 2026)</a> · <a href="https://cer.gov.au/news-and-media/news/2026/december/changes-announced-to-cheaper-home-batteries-program">Clean Energy Regulator, 11 Dec 2026</a> · <a href="https://solarcalculator.com.au/blog/cheaper-home-batteries-program-cut/">SolarCalculator, rebate schedule</a></p>
+</div></footer>
+
+
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
